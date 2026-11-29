@@ -43,12 +43,12 @@ const measures = [
 const people = [
   { who: 'Surgeons', line: 'Every case and every outcome in one place, from the fibre kit to the 12-month review, ready for an audit, a meeting or a poster.' },
   { who: 'Patients', line: 'One letter and about two minutes on their own phone. No app to install, no name asked.' },
-  { who: 'Trusts', line: 'Runs in the Trust’s own Microsoft 365. Records stay with the Trust, and only aggregate counts leave it, with small counts suppressed.' },
+  { who: 'Trusts', line: 'Runs in the Trust’s own systems. Records stay with the Trust, and only aggregate counts leave it, with small counts suppressed.' },
 ];
 
 type Mark = 'yes' | 'no' | 'unk';
 const compare: { f: string; v: [Mark, Mark, Mark] }[] = [
-  { f: 'Runs inside the Trust’s own Microsoft 365', v: ['no', 'no', 'yes'] },
+  { f: 'Runs inside the Trust’s own systems', v: ['no', 'no', 'yes'] },
   { f: 'Collects PROMs', v: ['yes', 'yes', 'yes'] },
   { f: 'Scans the fibre kit’s GS1 code into the record', v: ['unk', 'unk', 'yes'] },
   { f: 'Patient QR check-in from home', v: ['unk', 'unk', 'yes'] },

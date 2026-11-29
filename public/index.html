@@ -82,7 +82,7 @@
   </aside>
 
   <div class="wrap hero-copy">
-    <span class="kicker" data-reveal style="--d:0s"><span class="dot"></span>iOS · Android · Web · Free</span>
+    <span class="kicker" data-reveal style="--d:0s"><span class="dot"></span>iOS · Android · Free</span>
     <h1 class="js-words"><span class="w" style="--wi:0">Smarter</span> <span class="w" style="--wi:1">on-call.</span><br><span class="accent"><span class="w" style="--wi:2">Better</span> <span class="w" style="--wi:3">decisions.</span></span></h1>
     <p class="hero-sub" data-reveal style="--d:.25s">The urology reference I wanted in my pocket at 2am.</p>
     <div class="hero-cta" data-reveal style="--d:.4s">
@@ -112,18 +112,21 @@
 <section class="section" id="app" aria-labelledby="app-h">
   <div class="wrap">
     <div class="seclabel" data-reveal style="--d:0s"><span class="num">01</span><span class="txt">The app</span><span class="rule"></span></div>
-    <h2 class="h-section" id="app-h" data-reveal style="--d:.06s">Six things, reachable in <span class="accent">seconds.</span></h2>
+    <div class="split">
+      <h2 class="h-section" id="app-h" data-reveal style="--d:.06s">Six things, reachable in <span class="accent">seconds.</span></h2>
+      <p class="voice-lead voice" data-reveal style="--d:.12s">Laid out by the question you have just been asked, not by textbook chapter.</p>
+    </div>
 
     <div class="cards-3" style="margin-top:56px">
-      <article class="card" data-reveal style="--d:0s;--accent:var(--teal-500)">
-        <span class="glyph" aria-hidden="true">🩺</span><span class="tag">Reference</span>
-        <h3>Procedures</h3>
-        <p>Consent risks, operative steps, post-op orders, ward round checklists.</p>
-      </article>
-      <article class="card" data-reveal style="--d:.06s;--accent:var(--cat-oncall)">
+      <article class="card" data-reveal style="--d:0s;--accent:var(--cat-oncall)">
         <span class="glyph" aria-hidden="true">🚨</span><span class="tag" style="color:var(--cat-oncall)">On call</span>
         <h3>Emergencies</h3>
         <p>Haematuria, retention, torsion, priapism, penile fracture, paraphimosis, catheter trouble.</p>
+      </article>
+      <article class="card" data-reveal style="--d:.06s;--accent:var(--teal-500)">
+        <span class="glyph" aria-hidden="true">🩺</span><span class="tag">Reference</span>
+        <h3>Procedures</h3>
+        <p>16 guides: consent risks, operative steps, post-op orders, ward round checklists.</p>
       </article>
       <article class="card" data-reveal style="--d:.12s;--accent:var(--cat-oncology)">
         <span class="glyph" aria-hidden="true">💊</span><span class="tag" style="color:var(--cat-oncology)">Prescribing</span>
@@ -183,6 +186,7 @@
       </div>
     </div>
     <div class="shot-caps" aria-hidden="true"><span>Emergencies</span><span>Procedures</span><span>Calculators</span></div>
+    <p class="shots-hint" aria-hidden="true">Swipe for procedures and calculators →</p>
     <p class="caveat section-caveat" data-reveal style="--d:.1s">A reference aid for clinicians in training. It does not replace local guidelines, senior review or your own judgement.</p>
   </div>
 </section>
@@ -208,11 +212,7 @@
       <div class="scene-title"><img class="scene-logo" src="assets/uroref-mark.svg" alt="" width="44" height="44"><h3 id="sc1-h"><a href="https://uroref.com/">UroRef</a></h3></div>
       <p class="tagline voice">Smarter on-call. Better decisions.</p>
       <p class="scene-body">Pathways, procedures, doses and calculators in one place. The core works with no signal.</p>
-      <div class="pills"><span class="pill">Offline core</span><span class="pill">iOS · Android · Web</span><span class="pill">On-device state</span><span class="pill">No account</span></div>
-      <a class="btn btn-md btn-primary scene-try" href="/try/" data-emu-trigger aria-haspopup="dialog">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg>
-        See it on a phone
-      </a>
+      <div class="pills"><span class="pill">Offline core</span><span class="pill">iOS · Android</span><span class="pill">On-device state</span><span class="pill">No account</span></div>
     </div>
     <figure class="scene-fig" data-reveal style="--d:.1s">
       <span class="scene-frame-ghost ghost-r"></span>
@@ -574,35 +574,6 @@
     <p class="ur-footer-small">Content is provided for professional reference and education only and is not medical advice.</p>
   </div>
 </footer>
-
-<div class="emu-backdrop" data-emu-backdrop hidden></div>
-<div class="emu-panel" role="dialog" aria-modal="true" aria-label="UroRef on a phone" data-emu-panel hidden>
-  <div class="emu-head">
-    <span class="mono-label emu-title">UroRef · on a phone</span>
-    <button class="emu-close" type="button" data-emu-close aria-label="Close the phone preview">
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-    </button>
-  </div>
-  <div class="emu-stage">
-    <div class="emu-shell" aria-hidden="false">
-      <span class="emu-island" aria-hidden="true"></span>
-      <span class="emu-sidebtn emu-sidebtn-a" aria-hidden="true"></span>
-      <span class="emu-sidebtn emu-sidebtn-b" aria-hidden="true"></span>
-      <span class="emu-sidebtn emu-sidebtn-c" aria-hidden="true"></span>
-      <div class="emu-screen" role="group" aria-label="UroRef app preview">
-        <div class="emu-loading" aria-hidden="true">
-          <span class="emu-mark"><b>Uro</b><span>Ref</span><i>●</i></span>
-          <span class="emu-loadtxt">Loading the app</span>
-        </div>
-        <iframe class="emu-iframe" data-emu-src="/app-demo/" title="UroRef app running in a phone-sized frame" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-modals" referrerpolicy="strict-origin"></iframe>
-      </div>
-    </div>
-  </div>
-  <div class="emu-foot">
-    <span class="emu-note" role="note" aria-label="Safe-use notice"><b>Educational reference only.</b> Do not enter patient-identifiable or confidential information.</span>
-    <a class="emu-open-full" href="/try/">Open full size ↗</a>
-  </div>
-</div>
 
 <script src="js/site.js" defer></script>
 </body>

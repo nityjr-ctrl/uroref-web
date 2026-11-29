@@ -9,7 +9,7 @@ export default defineConfig({
     '/connect': '/nity',
     '/ecosystem': '/showcase',
   },
-  integrations: [mdx(), sitemap({ filter: (page) => !page.includes('/contiregistry') && !page.includes('/echolaser') && !page.includes('/bsmgirftapp') && !page.includes('/perovialregistry') })],
+  integrations: [mdx(), sitemap({ filter: (page) => !page.includes('/contiregistry') && !page.includes('/echolaser') && !page.includes('/bsmgirftapp') && !page.includes('/perovialregistry') && !page.includes('/aau2026') })],
   vite: {
     plugins: [tailwindcss()],
   },

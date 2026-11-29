@@ -1096,3 +1096,6 @@ html.no-motion .float-btn:hover,html[data-mode="easy"] .float-btn:hover{transfor
 @media(max-width:360px){
   .shot{height:490px}
 }
+.also-inside{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:26px}
+.also-inside .mono-label{color:var(--text-muted)}
+.also-inside .pills{margin:0}

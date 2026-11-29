@@ -52,7 +52,7 @@ Shared neutrals are deep navy `#061725`, primary navy `#0A2540`, and white `#FFF
 ## Use
 
 - Use an SVG wherever the destination accepts vectors.
-- Use the transparent 1600 px lockup PNGs in Claude Design, presentation software, social artwork, or documents.
+- Use the transparent 1600 px lockup PNGs in design tools, presentation software, social artwork, or documents.
 - Use the 1024 px square PNGs for tiles, profile cards, app-style displays, and QR landing pages.
 - Keep enough clear space around a logo: at least one quarter of the square mark's width.
 - Do not recolour individual anatomical or spatial elements independently.

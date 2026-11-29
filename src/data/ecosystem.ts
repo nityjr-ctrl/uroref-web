@@ -43,7 +43,7 @@ export const ecosystemProjects: EcosystemProject[] = [
     longDescription:
       'A quick-reference publication and app for common real-world urology questions, designed to orient a learner and make the original source easier to reach.',
     stage: 'deployed',
-    stageLabel: 'Deployed · education only',
+    stageLabel: 'Live · education only',
     href: 'https://uroref.com/',
     localHref: '/',
     external: false,
@@ -53,7 +53,6 @@ export const ecosystemProjects: EcosystemProject[] = [
     safetyNotice:
       'Follow local policy, senior advice and clinical judgement. Do not enter patient-identifiable information into connected features.',
     demoLinks: [
-      { label: 'Try UroRef on a phone', href: '/try/' },
       { label: 'Browse evidence-led Deep Dives', href: '/deep-dives' },
     ],
     searchTerms: ['on call', 'guidelines', 'deep dives', 'clinical reference', 'trainee', 'Ariadne'],
@@ -69,7 +68,7 @@ export const ecosystemProjects: EcosystemProject[] = [
     longDescription:
       'A public-research-data teaching prototype that connects MRI slices, sector anatomy, mental rotation and browser-based 3D exploration.',
     stage: 'prototype',
-    stageLabel: 'Live teaching prototype',
+    stageLabel: 'Prototype · teaching only',
     href: 'https://prostateview.com/v2/',
     localHref: '/prostateview/v2/',
     external: true,
@@ -96,7 +95,7 @@ export const ecosystemProjects: EcosystemProject[] = [
     longDescription:
       'A spatial teaching experience for discussing collecting-system orientation, calyceal search and endourology anatomy without using it to plan a real procedure.',
     stage: 'research',
-    stageLabel: 'Research / education prototype',
+    stageLabel: 'Prototype · research and education',
     href: 'https://calyxview.com/',
     external: true,
     featured: true,
@@ -116,7 +115,7 @@ export const ecosystemProjects: EcosystemProject[] = [
     longDescription:
       'A teaching atlas that helps a learner rehearse anatomy, complications and first-response thinking before a viva or supervised procedure.',
     stage: 'prototype',
-    stageLabel: 'Live teaching project',
+    stageLabel: 'Live · teaching only',
     href: 'https://uroops3d.com/',
     external: true,
     featured: true,
@@ -136,7 +135,7 @@ export const ecosystemProjects: EcosystemProject[] = [
     longDescription:
       'A visual training prototype for recognising, describing and rehearsing cystoscopic views without patient imaging or patient data.',
     stage: 'prototype',
-    stageLabel: 'Educational prototype',
+    stageLabel: 'Prototype · education only',
     href: 'https://cystosight.netlify.app/',
     external: true,
     featured: true,

@@ -437,10 +437,10 @@
 <!-- ================= STATS ================= -->
 <div class="stats" id="evaluation">
   <div class="wrap stats-grid">
-    <div class="stat rv"><div class="num"><span data-n="950">0</span><sup>+</sup></div><small>Combined downloads*</small></div>
-    <div class="stat rv" style="--d:.08s"><div class="num"><span data-n="16">0</span></div><small>Urology procedures</small></div>
-    <div class="stat rv" style="--d:.16s"><div class="num"><span data-n="31">0</span></div><small>BAUS patient leaflets</small></div>
-    <div class="stat rv" style="--d:.24s"><div class="num"><span data-n="3.1" data-dec="1">0</span> <span class="ar">&rarr;</span> <span data-n="4.4" data-dec="1">0</span></div><small>Mean self-rated confidence / 5&dagger;</small></div>
+    <div class="stat rv"><div class="num"><span data-n="950">950</span><sup>+</sup></div><small>Combined downloads*</small></div>
+    <div class="stat rv" style="--d:.08s"><div class="num"><span data-n="16">16</span></div><small>Urology procedures</small></div>
+    <div class="stat rv" style="--d:.16s"><div class="num"><span data-n="31">31</span></div><small>BAUS patient leaflets</small></div>
+    <div class="stat rv" style="--d:.24s"><div class="num"><span data-n="3.1" data-dec="1">3.1</span> <span class="ar">&rarr;</span> <span data-n="4.4" data-dec="1">4.4</span></div><small>Mean self-rated confidence / 5&dagger;</small></div>
   </div>
   <div class="wrap">
     <p style="margin:28px 0 0;color:var(--text-muted);font-size:13px;line-height:1.65;max-width:92ch">* 527 App Store first-time downloads plus 439 Google Play installs (966 in total), read from App Store Connect and Google Play Console on 25 November 2026. Downloads do not represent verified unique users, active users or trainee status.<br>&dagger; Early feedback from a three-site quality-improvement evaluation. Participating trainees' mean self-rated confidence across common urology on-call presentations increased from 3.1 to 4.4 out of 5 after using UroRef. This preliminary, self-reported measure did not assess clinical competence, patient safety or patient outcomes.</p>
@@ -902,9 +902,9 @@
 <footer class="ur-footer" role="contentinfo">
   <div class="ur-footer-inner">
     <p class="ur-footer-label">UROREF · THE UROREF PROJECT</p>
-    <p class="ur-footer-name"><strong>Nityanandan G</strong> &nbsp;·&nbsp; <a href="mailto:nity@uroref.com">nity@uroref.com</a></p>
+    <p class="ur-footer-name"><strong>Nity G</strong> &nbsp;·&nbsp; <a href="mailto:nity@uroref.com">nity@uroref.com</a></p>
     <p class="ur-footer-small ur-footer-links">UroRef projects: <span class="ur-footer-current">UroRef</span> (urology reference for trainees) · <a href="https://prostateview.com/">ProstateView</a> (prostate MRI to 3D) · <a href="https://calyxview.com/">CalyxView</a> (ureter-to-calyx navigation) · <a href="https://uroops3d.com/">UroOps3D</a> (procedure and complications atlas) · <a href="https://cystosight.netlify.app/">CystoSight</a> (cystoscopy and bladder cancer drills)</p>
-    <p class="ur-footer-small">&copy; 2026 UroRef Ltd. All rights reserved. All content on this site, including its text, bullet points, logos, images and AI-generated imagery, drill cards, 3D models, and underlying code, was created by Nityanandan G and is the property of UroRef Ltd. It may not be reproduced, copied, or used to train AI systems without prior written permission.</p>
+    <p class="ur-footer-small">&copy; 2026 UroRef Ltd. All rights reserved. All content on this site, including its text, bullet points, logos, images and AI-generated imagery, drill cards, 3D models, and underlying code, was created by Nity G and is the property of UroRef Ltd. It may not be reproduced, copied, or used to train AI systems without prior written permission.</p>
     <p class="ur-footer-small">UroRef Ltd is a company registered in England and Wales (company number 17504491). Registered office: 71-75 Shelton Street, Covent Garden, London WC2H 9JQ, United Kingdom. ProstateView is a trading name of UroRef Ltd.</p>
     <p class="ur-footer-small">Content is provided for professional reference and education only and is not medical advice.</p>
   </div>
@@ -931,7 +931,7 @@
     (function tick(t){const p=Math.min((t-t0)/dur,1),v=end*(1-Math.pow(1-p,3));
       el.textContent=v.toFixed(dec);if(p<1)requestAnimationFrame(tick)})(t0);
   })},{threshold:.6});
-  document.querySelectorAll('[data-n]').forEach(el=>cio.observe(el));
+  document.querySelectorAll('[data-n]').forEach(el=>{if(!reduce)el.textContent=(0).toFixed(parseInt(el.dataset.dec||'0'));cio.observe(el)});
 
   // cursor glow on feature cards
   document.querySelectorAll('.card,.mini').forEach(c=>{

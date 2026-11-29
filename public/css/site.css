@@ -400,6 +400,8 @@ html[data-mode="easy"] .hero-bg img{display:none}
 .hero h1 .w{display:inline-block}
 .hero-sub{font-family:var(--font-voice);font-style:var(--voice-style);font-size:clamp(18px,2vw,22px);line-height:1.5;color:var(--text-secondary);max-width:36ch}
 .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px}
+.hero-cta .btn-quiet{padding-left:6px;padding-right:6px}
+.hero-fine{margin-top:22px;max-width:44ch;font-size:var(--size-small);line-height:1.6;color:var(--text-secondary)}
 
 /* headline word cascade (home only, JS-driven) */
 .js-words .w{opacity:0;transform:translateY(.55em) rotate(1.2deg);filter:blur(4px)}
@@ -461,6 +463,9 @@ html.no-motion .js-words .w{opacity:1;transform:none;filter:none;animation:none}
 }
 .stat b sup{font-size:.55em;color:var(--teal-500);font-weight:700}
 .stat b span{display:inline}
+.stat b.stat-pair{white-space:nowrap}
+.stat b .stat-arrow{display:inline-block;margin:0 .22em;font-size:.6em;font-weight:700;color:var(--teal-500);vertical-align:.18em}
+@media(max-width:420px){.stat b.stat-pair{font-size:30px;line-height:34px}}
 .stat > span{
   display:block;margin-top:9px;
   font-family:var(--font-label);font-size:var(--size-label);
@@ -473,6 +478,8 @@ html.no-motion .js-words .w{opacity:1;transform:none;filter:none;animation:none}
   padding:2px 0 2px 14px;max-width:820px;
 }
 .stats-caveat{margin-top:30px}
+.caveat a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.caveat a:hover{color:var(--text-primary)}
 
 /* ------------------------------------------------ sections */
 .section{padding:var(--section-y) 0}

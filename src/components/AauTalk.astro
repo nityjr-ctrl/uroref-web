@@ -14,8 +14,10 @@ interface Props {
   length: string;
   notes: string[];
   link?: { href: string; label: string };
+  subtitles?: boolean;
 }
-const { paper, session, title, authors, affiliation, slug, length, notes, link } = Astro.props;
+const { paper, session, title, authors, affiliation, slug, length, notes, link, subtitles = true } = Astro.props;
+const narration = subtitles ? 'narrated, with subtitles on screen' : 'narrated by the presenter on screen';
 const video = `/aau2026/${slug}.mp4`;
 const poster = `/aau2026/${slug}.jpg`;
 ---
@@ -30,10 +32,10 @@ const poster = `/aau2026/${slug}.jpg`;
 
     <section class="aau-film" aria-labelledby="aau-film-title">
       <h2 id="aau-film-title" class="aau-sr">Recorded presentation</h2>
-      <video controls playsinline preload="metadata" poster={poster} aria-label={`Recorded presentation, ${length}, narrated, with subtitles on screen`}>
+      <video controls playsinline preload="metadata" poster={poster} aria-label={`Recorded presentation, ${length}, ${narration}`}>
         <source src={video} type="video/mp4" />
       </video>
-      <p class="aau-note">{length}. Narrated by Nityanandan G, with subtitles on screen. <a href={video} download>Download the video</a> to play it without a connection.</p>
+      <p class="aau-note">{length}. {subtitles ? 'Narrated by Nityanandan G, with subtitles on screen.' : 'Presented on screen by Nityanandan G.'} <a href={video} download>Download the video</a> to play it without a connection.</p>
     </section>
 
     <section class="aau-about" aria-labelledby="aau-about-title">

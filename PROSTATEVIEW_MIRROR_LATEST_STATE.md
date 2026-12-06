@@ -14,11 +14,7 @@ Authoritative ProstateView source repo:
 nityjr-ctrl/prostateview-web
 ```
 
-Authoritative handover file in the ProstateView source repo:
-
-```text
-LATEST_VERSION_AND_CLAUDE_HANDOVER.md
-```
+Authoritative handover file: the latest-version handover note in the ProstateView source repo.
 
 Latest UroRef mirror functional baseline commit:
 

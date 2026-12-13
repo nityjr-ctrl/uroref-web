@@ -50,6 +50,14 @@ const authoredHtml = (await walk(root))
 const errors = [];
 let checked = 0;
 
+// The packaged app preview was retired and must not be published again (file or directory).
+try {
+  await stat(path.join(root, 'app-demo'));
+  errors.push('Retired app preview is present in the output: /app-demo/');
+} catch {
+  // absent, as required
+}
+
 for (const required of requiredPaths) {
   if (!await exists(path.join(root, required))) errors.push(`Missing required presentation asset: /${required.replaceAll('\\', '/')}`);
 }

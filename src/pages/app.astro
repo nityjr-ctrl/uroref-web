@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 const APP_STORE_URL = 'https://apps.apple.com/app/uroref/id6761680168';
 const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.nityg.uroref';
 ---
-<Base title="Download UroRef" description="UroRef — the urology quick reference app for trainees. Available now on iOS and Android.">
+<Base title="Download UroRef" description="UroRef is the urology quick-reference app for trainees. Available on iOS and Android.">
 
   <!-- Hero -->
   <section class="u-hero" style="padding: 5.5rem 1.5rem 4.5rem; text-align: center;">
@@ -15,7 +15,7 @@ const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.nityg.
         UroRef on your phone.
       </h1>
       <p style="color: rgba(255,255,255,0.72); font-size: 1.15rem; margin: 0 auto 0.75rem; line-height: 1.6; max-width: 600px;">
-        Procedures. On-call emergency algorithms. Urology drug doses. Calculators. Ask Ariadne. Direct links to BAUS patient information.
+        Procedures, on-call emergency algorithms, urology drug doses and calculators, with Ask Ariadne and direct links to BAUS patient information.
       </p>
       <p style="color: rgba(255,255,255,0.5); font-size: 0.9rem; margin: 0;">
         Available now on iOS and Android.
@@ -26,7 +26,7 @@ const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.nityg.
   <!-- Download CTAs -->
   <section style="padding: 4rem 1.5rem; max-width: 800px; margin: 0 auto; text-align: center;">
     <h2 style="font-size: 1.5rem; font-weight: 700; color: var(--text-primary); margin: 0 0 0.75rem;">Get UroRef</h2>
-    <p style="color: var(--text-secondary); margin: 0 0 2.5rem;">950+ combined downloads across the App Store and Google Play as of 25 November 2026. Free for trainees. Offline core · optional online AI and site-aware tools · no account required. Do not enter patient-identifiable information into connected features. <a href="/privacy">How data is handled</a>.</p>
+    <p class="get-lead">950+ combined downloads across the App Store and Google Play as of 25 November 2026. Free for trainees, with no account required. The core reference works offline; the online AI and site-aware tools are optional.</p>
 
     <div class="badge-row">
       <!-- iOS App Store -->
@@ -61,7 +61,35 @@ const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.nityg.
         gap: 1rem;
         justify-content: center;
         flex-wrap: wrap;
-        margin-bottom: 3rem;
+        margin-bottom: 1.75rem;
+      }
+      .get-lead {
+        color: var(--text-secondary);
+        max-width: 58ch;
+        margin: 0 auto 2rem;
+        line-height: 1.6;
+      }
+      .get-note {
+        color: var(--text-muted);
+        font-size: 0.875rem;
+        line-height: 1.6;
+        max-width: 58ch;
+        margin: 0 auto;
+      }
+      .get-note a, .get-more a {
+        color: var(--teal-500);
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 3px;
+      }
+      .get-note a:hover, .get-more a:hover { color: var(--teal-400); }
+      .get-more { margin: 0.5rem 0 0; }
+      .get-more a {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        min-height: 44px;
+        font-weight: 500;
       }
       .store-badge {
         display: inline-flex;
@@ -97,14 +125,15 @@ const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.nityg.
       }
     </style>
 
-    <p style="margin: 2rem 0 0;"><a href="/hospitals/">Find your hospital’s urology contacts</a></p>
+    <p class="get-note">Do not enter patient-identifiable information into connected features. <a href="/privacy">How data is handled</a>.</p>
+    <p class="get-more"><a href="/hospitals/">Find your hospital’s urology contacts <span aria-hidden="true">→</span></a></p>
   </section>
 
   <!-- Preview mockups -->
   <section class="u-hero" style="padding: 5rem 1.5rem 6rem;">
     <div class="u-hero-bg" aria-hidden="true"></div>
     <div style="max-width: 1000px; margin: 0 auto; text-align: center; position: relative;">
-      <h2 style="color: white; font-size: clamp(1.75rem, 3.5vw, 2.25rem); font-weight: 800; margin: 0 0 0.75rem; letter-spacing: -0.025em;">See it in action</h2>
+      <h2 style="color: white; font-size: clamp(1.75rem, 3.5vw, 2.25rem); font-weight: 800; margin: 0 0 0.75rem; letter-spacing: -0.025em;">How it looks</h2>
       <p style="color: rgba(255,255,255,0.55); margin: 0 0 1.2rem; font-size: 0.95rem;">Illustrative previews.</p>
 
       <div class="phones">
@@ -451,13 +480,13 @@ const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.nityg.
         'Operative Quick Guide: 113 procedures, each with its purpose, a five-step key sequence, approaches and anatomical plates',
         '16 procedure work-ups: consent risks, key operative points, post-op orders, ward round checklists',
         'Primary Care mode for GPs: 11 pathways, a referral checklist, 87 common questions and a decoder for urology clinic letters',
-        'On-call decision trees — haematuria, retention, scrotal pain, priapism, penile fracture, paraphimosis, catheter problems, loin pain and fever',
+        'On-call decision trees: haematuria, retention, scrotal pain, priapism, penile fracture, paraphimosis, catheter problems, loin pain and fever',
         'Urology-specific drug doses, antibiotic protocols, renal adjustments and interaction flags',
-        'Calculators — IDENTIFY, MIMIC, TWIST, eGFR, CPG, prostate volume, Leibovich Score',
+        'Calculators: IDENTIFY, MIMIC, TWIST, eGFR, CPG, prostate volume, Leibovich Score',
         'Clinic presentation frameworks, investigation pathways, referral guidance',
         'Direct links to 31 BAUS patient-information leaflets via QR code',
-        'Ask Ariadne — source-linked educational navigation with explicit data and safety boundaries',
-        'Search, pinned tools and recently used — fast access during busy shifts',
+        'Ask Ariadne: source-linked educational navigation with explicit data and safety boundaries',
+        'Search, pinned tools and a recently used list for quick access on a busy shift',
       ].map(item => (
         <li>
           <span class="tick">✓</span>

@@ -16,7 +16,7 @@ interface Props {
 
 const {
   title,
-  description = "UroRef — evidence for UK urology trainees. A weekly publication on landmark trials, on-call pathways and FRCS-standard summaries, paired with the UroRef app.",
+  description = "UroRef: evidence for UK urology trainees. A weekly publication on landmark trials, on-call pathways and FRCS-standard summaries, paired with the UroRef app.",
   image = '/og-image.png',
   searchAudiences: suppliedSearchAudiences,
   searchTopics: suppliedSearchTopics,
@@ -193,14 +193,6 @@ const siteJsonLd = {
       <div class="site-footer-disclaimer">
         <b>Medical disclaimer.</b> UroRef is an educational resource for healthcare professionals. It does not constitute medical advice. Always follow local guidelines and clinical judgement.
       </div>
-
-      <div class="site-footer-legal">
-        <div>
-          <a href="/privacy">Privacy</a>
-          <a href="/terms">Terms</a>
-          <a href="/contact">Contact</a>
-        </div>
-      </div>
     </div>
   </footer>
 
@@ -257,7 +249,7 @@ const siteJsonLd = {
   .site-nav-inner {
     max-width: var(--container);
     margin: 0 auto;
-    padding: 20px 32px;
+    padding: 18px 32px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -270,7 +262,9 @@ const siteJsonLd = {
     font-weight: 500;
     color: var(--text-secondary);
   }
-  .site-nav-links a { transition: color 0.15s; }
+  .site-nav-links a { padding: 11px 0; transition: color 0.15s; }
+  .site-nav-inner > .u-wordmark { min-height: 44px; align-items: center; }
+  .site-nav-inner > .u-wordmark .dot { align-self: center; }
   .site-nav-links a:hover, .site-nav-links a.on { color: var(--text-primary); }
   .site-nav-links a.site-nav-app { color: var(--teal-500); }
   .site-nav-links a.site-nav-app:hover { color: var(--teal-400); }
@@ -279,7 +273,7 @@ const siteJsonLd = {
 
   .site-nav-burger {
     display: none;
-    width: 40px; height: 40px;
+    width: 44px; height: 44px;
     border-radius: var(--r-md);
     cursor: pointer;
     flex-direction: column;
@@ -333,7 +327,7 @@ const siteJsonLd = {
   }
 
   @media (max-width: 820px) {
-    .site-nav-inner { padding: 16px 20px; gap: 16px; }
+    .site-nav-inner { padding: 14px 20px; gap: 16px; }
     .site-nav-links { display: none; }
     .site-nav-burger { display: flex; }
   }
@@ -362,8 +356,8 @@ const siteJsonLd = {
     margin: 0 0 14px 0;
   }
   .site-footer-top ul { list-style: none; padding: 0; margin: 0; }
-  .site-footer-top li { margin-bottom: 8px; }
-  .site-footer-top li a { color: var(--text-secondary); font-size: 14px; transition: color 0.15s; }
+  .site-footer-top li { margin-bottom: 2px; }
+  .site-footer-top li a { display: inline-block; padding: 5px 0; color: var(--text-secondary); font-size: 14px; transition: color 0.15s; }
   .site-footer-top li a:hover { color: var(--text-primary); }
   .site-footer-top .about p {
     font-family: var(--font-serif);
@@ -392,27 +386,16 @@ const siteJsonLd = {
     font-size: 11px;
     color: var(--text-muted);
     line-height: 1.6;
-    margin-bottom: 32px;
   }
   .site-footer-disclaimer b { color: var(--text-secondary); font-weight: 500; }
-  .site-footer-legal {
-    display: flex;
-    justify-content: space-between;
-    padding-top: 24px;
-    border-top: 1px solid var(--border);
-    font-family: var(--font-mono);
-    font-size: 11px;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-  .site-footer-legal a { margin-left: 20px; transition: color 0.15s; }
-  .site-footer-legal a:hover { color: var(--text-primary); }
 
   @media (max-width: 820px) {
-    .site-footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .site-footer-top { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 16px; margin-bottom: 32px; }
     .site-footer-top .about { grid-column: 1 / -1; }
-    .site-footer-legal a { margin-left: 14px; }
-    .site-footer { padding: 48px 20px 32px; }
+    .site-footer-top li { margin-bottom: 0; }
+    .site-footer-top li a { display: flex; align-items: center; min-height: 44px; padding: 0; }
+    .site-footer-top .about .site-footer-email a { display: inline-flex; align-items: center; min-height: 44px; }
+    .site-footer { padding: 48px 20px 32px; margin-top: 64px; }
   }
 
   /* Shared legal footer */

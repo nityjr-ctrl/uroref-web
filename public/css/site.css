@@ -909,11 +909,11 @@ html[data-mode="easy"] .dc{
   .nav{display:none}
   .hdr .btn-cta{display:none}
   .easy-toggle .txt{display:none}
-  .easy-toggle{padding:9px 11px}
+  .easy-toggle{padding:9px 11px;min-width:44px;min-height:44px;justify-content:center}
   .easy-toggle[aria-pressed="true"] .on-txt{display:none}
   .navtoggle{
     display:inline-flex;align-items:center;justify-content:center;
-    width:40px;height:40px;margin-left:2px;
+    width:44px;height:44px;margin-left:2px;
     background:transparent;border:1px solid var(--border-strong);
     border-radius:var(--r-md);cursor:pointer;color:var(--text-primary);
   }
@@ -935,7 +935,9 @@ html[data-mode="easy"] .dc{
   }
   .mobile-menu a:last-child{border-bottom:none}
   .hdr-in{gap:12px;height:60px}
-  .wordmark{margin-right:auto}
+  .wordmark{margin-right:auto;min-height:44px;align-items:center}
+  .scene-visit{min-height:44px;margin-top:12px}
+  .log-more a{display:inline-flex;align-items:center;min-height:44px}
 }
 @media(max-width:820px){
   .stats{grid-template-columns:repeat(2,1fr);row-gap:34px}
@@ -957,8 +959,12 @@ html[data-mode="easy"] .dc{
   .portrait-chip{left:12px}
   .minis{grid-template-columns:1fr}
   .log-card{padding:26px 20px 22px}
+  .scene-head .idx{flex-wrap:wrap;row-gap:10px}
+  .status{white-space:nowrap}
+  .status .sdot{flex:0 0 auto}
   .footer-in{flex-direction:column;align-items:flex-start;gap:14px}
-  .footer nav{margin-left:0;gap:16px}
+  .footer nav{margin-left:0;gap:0 20px}
+  .footer nav a{display:inline-flex;align-items:center;min-height:44px}
 }
 
 /* 3D orientation hotspot chips (informational, never block the drag) */

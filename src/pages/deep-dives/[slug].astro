@@ -27,7 +27,7 @@ const { Content } = await render(article);
     <div class="u-hero-bg" aria-hidden="true"></div>
     <div class="u-hero-grid" aria-hidden="true"></div>
     <div style="max-width: 750px; margin: 0 auto; position: relative;">
-      <a href="/deep-dives" style="color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 0.4rem; margin-bottom: 1.5rem;" onmouseover="this.style.color='rgba(255,255,255,0.85)'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">
+      <a href="/deep-dives" style="color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; margin-bottom: 0.75rem;" onmouseover="this.style.color='rgba(255,255,255,0.95)'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">
         ← Deep Dives
       </a>
       <div style="display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap;">
@@ -40,7 +40,7 @@ const { Content } = await render(article);
         <p class="article-anchor">{article.data.anchor}</p>
       )}
       <p style="color: rgba(255,255,255,0.6); font-size: 0.9rem; margin: 0 0 0.6rem;">{article.data.date} · Written by {article.data.author || 'Nity G, ST5 Urology Registrar'}</p>
-      <p class="article-safety-note">For reference only — not a substitute for clinical judgement.</p>
+      <p class="article-safety-note">For reference only. Not a substitute for clinical judgement.</p>
     </div>
   </section>
 
@@ -58,7 +58,9 @@ const { Content } = await render(article);
     </div>
   </article>
 
-  <style>
+  <!-- Global on purpose: the MDX body rendered by <Content /> carries no scope attribute,
+       so scoped rules never reached the article headings, paragraphs, lists or tables. -->
+  <style is:global>
     .article-anchor {
       font-family: var(--font-serif);
       font-style: italic;
@@ -70,7 +72,7 @@ const { Content } = await render(article);
       letter-spacing: -0.005em;
     }
     .article-safety-note {
-      color: rgba(255,255,255,0.38);
+      color: rgba(255,255,255,0.62);
       font-family: var(--font-mono);
       font-size: 0.72rem;
       letter-spacing: 0.02em;
@@ -78,9 +80,12 @@ const { Content } = await render(article);
     }
     .article-wrap {
       padding: 3.5rem 1.5rem 5rem;
-      max-width: 680px;
+      max-width: 750px;
       margin: 0 auto;
     }
+    /* Same left edge as the hero above; the measure stays at 680px. */
+    .prose { max-width: 680px; }
+    .prose table { display: block; overflow-x: auto; }
     .prose h2 {
       font-size: 1.45rem;
       font-weight: 600;
@@ -111,6 +116,9 @@ const { Content } = await render(article);
       flex-direction: column;
       gap: 0.4rem;
     }
+    .prose ul { list-style: disc; }
+    .prose ol { list-style: decimal; }
+    .prose li::marker { color: var(--text-muted); }
     .prose li {
       font-family: var(--font-serif);
       font-size: 0.98rem;
@@ -168,12 +176,12 @@ const { Content } = await render(article);
     }
     .prose tr:last-child td { border-bottom: 0; }
     .prose tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
-    .prose :global(a) {
+    .prose a {
       color: var(--teal-500);
       text-decoration: underline;
       text-underline-offset: 3px;
     }
-    .prose :global(a:hover) { color: var(--teal-400); }
+    .prose a:hover { color: var(--teal-400); }
 
     /* ══════════ Article visual panels ══════════ */
 

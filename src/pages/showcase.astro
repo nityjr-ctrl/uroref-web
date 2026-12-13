@@ -37,7 +37,7 @@ const stoneJourney = [projectById.uroref, projectById.calyxview, projectById.uro
           <div class="showcase-pill"><span></span> UroRef showcase · for discussion</div>
           <h1 id="showcase-title">One stone. <em>One source-led learning journey.</em></h1>
           <p class="showcase-lead">
-            UroRef connects concise trainee reference, direct routes to authoritative sources and browser-based spatial teaching—without pretending that education is clinical decision support.
+            UroRef connects concise trainee reference, direct routes to authoritative sources and browser-based spatial teaching. All of it is for education; none of it is clinical decision support.
           </p>
           <div class="showcase-actions">
             <a class="u-cta-primary" href="#stone-journey" data-umami-event="showcase-follow-stone">Follow the stone ↓</a>
@@ -438,7 +438,7 @@ const stoneJourney = [projectById.uroref, projectById.calyxview, projectById.uro
     .ariadne-citations a { padding: 7px 9px; border: 1px solid rgba(0,212,200,.25); border-radius: 8px; color: var(--teal-500); font: 10px var(--font-mono); }
     .ariadne-trust { padding: clamp(24px, 4vw, 38px); background: radial-gradient(circle at 100% 0, rgba(0,212,200,.12), transparent 42%), #081a2d; }
     .ariadne-trust h3 { margin: 0 0 20px; font-size: 29px; line-height: 1.08; }
-    .ariadne-trust ul { display: grid; gap: 9px; padding-left: 20px; color: var(--text-secondary); font-size: 13px; }
+    .ariadne-trust ul { list-style: disc; display: grid; gap: 9px; padding-left: 20px; color: var(--text-secondary); font-size: 13px; }
     .ariadne-trust > a { display: inline-flex; margin-top: 14px; color: var(--teal-500); font-size: 13px; font-weight: 650; }
     .ecosystem-section, .technology-section { border-top: 1px solid var(--border); }
     .portfolio-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; }
@@ -483,7 +483,7 @@ const stoneJourney = [projectById.uroref, projectById.calyxview, projectById.uro
     .technology-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
     .technology-card { display: grid; grid-template-columns: 46px 1fr; gap: 14px; padding: 20px; border: 1px solid var(--border); border-radius: 16px; background: #091e32; }
     .technology-index { color: var(--text-muted); font: 500 10px var(--font-mono); }
-    .technology-top { display: flex; justify-content: space-between; gap: 12px; align-items: start; }
+    .technology-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 12px; align-items: start; }
     .technology-top h3 { margin: 0; font-size: 18px; }
     .technology-top span { flex: 0 0 auto; padding: 5px 7px; border: 1px solid var(--border); border-radius: 999px; color: var(--text-muted); font: 8px var(--font-mono); letter-spacing: .07em; text-transform: uppercase; }
     .technology-top .tech-integrated { color: #6ee7b7; border-color: rgba(110,231,183,.32); }.technology-top .tech-quality-gate { color: #f6c453; border-color: rgba(246,196,83,.32); }.technology-top .tech-connection-ready { color: #8fc7ff; border-color: rgba(143,199,255,.32); }.technology-top .tech-governance-gated { color: #ff9b9b; border-color: rgba(255,155,155,.32); }
@@ -516,7 +516,8 @@ const stoneJourney = [projectById.uroref, projectById.calyxview, projectById.uro
     }
     @media (max-width: 760px) {
       .showcase-hero { min-height: auto; padding-inline: 20px; }.showcase-hero h1 { font-size: clamp(49px, 15vw, 74px); }.showcase-proof span::after { display: none; }.ecosystem-orbit { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; aspect-ratio: auto; padding: 16px; border-radius: 24px; }.orbit-ring, .orbit-caption { display: none; }.orbit-core, .orbit-node { position: static; width: auto; min-height: 110px; border-radius: 18px; transform: none; }.orbit-core:hover, .orbit-node:hover { transform: translateY(-2px); }.orbit-core { grid-column: 1 / -1; height: auto; }
-      .showcase-rail { top: 72px; justify-content: flex-start; }.showcase-section, .journey-section, .evidence-section, .spatial-section, .pilot-section { width: min(100% - 32px, 1200px); }.section-heading-split { grid-template-columns: 1fr; gap: 14px; }.journey-grid, .ariadne-demo, .evidence-grid, .technology-grid, .latest-strip, .imaging-bridge { grid-template-columns: 1fr; }.journey-card:last-child, .evidence-card:last-child { grid-column: auto; }.journey-card { min-height: 430px; }.portfolio-card, .portfolio-card-1 { grid-template-columns: 1fr; }.portfolio-visual { min-height: 210px; }.ariadne-question, .ariadne-answer { grid-template-columns: 1fr; }.ariadne-citations { grid-column: 1; }.latest-list a { grid-template-columns: 1fr; }.latest-list span { grid-row: auto; }.pilot-section { padding: 42px 24px; }.presentation-controls { bottom: 9px; }
+      .showcase-rail { top: 72px; justify-content: flex-start; }.showcase-rail a { display: inline-flex; align-items: center; min-height: 44px; padding-block: 0; }
+      .portfolio-actions a, .evidence-card > a, .technology-card a, .ariadne-citations a, .journey-card > a, .ariadne-trust > a { display: inline-flex; align-items: center; min-height: 44px; }.technology-card a { margin-top: 2px; }.ariadne-trust > a { margin-top: 4px; }.showcase-section, .journey-section, .evidence-section, .spatial-section, .pilot-section { width: min(100% - 32px, 1200px); }.section-heading-split { grid-template-columns: 1fr; gap: 14px; }.journey-grid, .ariadne-demo, .evidence-grid, .technology-grid, .latest-strip, .imaging-bridge { grid-template-columns: 1fr; }.journey-card:last-child, .evidence-card:last-child { grid-column: auto; }.journey-card { min-height: 430px; }.portfolio-card, .portfolio-card-1 { grid-template-columns: 1fr; }.portfolio-visual { min-height: 210px; }.ariadne-question, .ariadne-answer { grid-template-columns: 1fr; }.ariadne-citations { grid-column: 1; }.latest-list a { grid-template-columns: 1fr; }.latest-list span { grid-row: auto; }.pilot-section { padding: 42px 24px; }.presentation-controls { bottom: 9px; }
     }
     @media (prefers-reduced-motion: reduce) { .orbit-ring-two, .portfolio-wave { animation: none; } }
   </style>

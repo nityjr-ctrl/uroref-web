@@ -209,7 +209,7 @@ import { CONTENT_VERSION, searchFallback } from '../data/ecosystem';
 
 <style>
   .hub-search-trigger {
-    min-height: 40px;
+    min-height: 44px;
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -246,26 +246,26 @@ import { CONTENT_VERSION, searchFallback } from '../data/ecosystem';
   .hub-search-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
   .hub-search-head h2 { margin: 4px 0 20px; font-size: clamp(22px, 4vw, 32px); }
   .hub-search-eyebrow { margin: 0; color: var(--teal-500); font: 500 10px var(--font-mono); letter-spacing: .15em; text-transform: uppercase; }
-  .hub-search-close { width: 40px; height: 40px; flex: 0 0 auto; border-radius: 50%; border: 1px solid var(--border-strong); background: transparent; color: white; font-size: 24px; cursor: pointer; }
+  .hub-search-close { width: 44px; height: 44px; flex: 0 0 auto; border-radius: 50%; border: 1px solid var(--border-strong); background: transparent; color: white; font-size: 24px; cursor: pointer; }
   .hub-search-field { display: flex; align-items: center; gap: 12px; border: 1px solid var(--border-strong); border-radius: 14px; padding: 0 16px; background: rgba(255,255,255,.045); }
   .hub-search-field:focus-within { border-color: var(--teal-500); box-shadow: var(--focus-ring); }
   .hub-search-field input { width: 100%; min-height: 56px; color: white; background: transparent; border: 0; outline: 0; font-size: 16px; }
   .hub-search-field input::placeholder { color: var(--text-muted); }
   .hub-search-filters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
   .hub-search-filters label { display: grid; gap: 5px; color: var(--text-muted); font: 9px/1.2 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
-  .hub-search-filters select { width: 100%; min-height: 40px; padding: 0 30px 0 10px; color: var(--text-primary); background: #0b2540; border: 1px solid var(--border-strong); border-radius: 9px; font: 12px var(--font-sans); }
+  .hub-search-filters select { width: 100%; min-height: 44px; padding: 0 30px 0 10px; color: var(--text-primary); background: #0b2540; border: 1px solid var(--border-strong); border-radius: 9px; font: 12px var(--font-sans); }
   .hub-search-status { margin: 13px 2px; color: var(--text-muted); font: 11px/1.5 var(--font-mono); }
   .hub-search-results { display: grid; gap: 8px; max-height: 390px; overflow: auto; }
-  .hub-search-result { display: grid; gap: 5px; padding: 13px 15px; border: 1px solid var(--border); border-radius: 12px; background: rgba(255,255,255,.025); }
-  .hub-search-result:hover, .hub-search-result:focus { border-color: var(--teal-500); background: rgba(0,212,200,.07); }
-  .hub-search-result-meta { color: var(--teal-500); font: 500 9px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
-  .hub-search-result strong { font-size: 15px; }
-  .hub-search-result > span:last-child { color: var(--text-secondary); font: 13px/1.5 var(--font-serif); }
-  .hub-search-result mark { color: white; background: rgba(0,212,200,.28); border-radius: 2px; }
+  .hub-search-results :global(.hub-search-result) { display: grid; gap: 5px; padding: 13px 15px; border: 1px solid var(--border); border-radius: 12px; background: rgba(255,255,255,.025); }
+  .hub-search-results :global(.hub-search-result:hover), .hub-search-results :global(.hub-search-result:focus) { border-color: var(--teal-500); background: rgba(0,212,200,.07); }
+  .hub-search-results :global(.hub-search-result-meta) { color: var(--teal-500); font: 500 9px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
+  .hub-search-results :global(.hub-search-result strong) { font-size: 15px; }
+  .hub-search-results :global(.hub-search-result > span:last-child) { color: var(--text-secondary); font: 13px/1.5 var(--font-serif); }
+  .hub-search-results :global(.hub-search-result mark) { color: white; background: rgba(0,212,200,.28); border-radius: 2px; }
   .hub-search-foot { margin: 18px 2px 0; color: var(--text-muted); font: 10px var(--font-mono); }
   @media (max-width: 520px) {
     .hub-search-trigger > span:nth-child(2), .hub-search-trigger kbd { display: none; }
-    .hub-search-trigger { width: 40px; padding: 0; justify-content: center; }
+    .hub-search-trigger { width: 44px; padding: 0; justify-content: center; }
     .hub-search-filters { grid-template-columns: 1fr; }
   }
 </style>

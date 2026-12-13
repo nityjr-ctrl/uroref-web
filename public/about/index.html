@@ -49,7 +49,7 @@
     border-bottom:1px solid var(--border)}
   .nav{display:flex;align-items:center;justify-content:space-between;gap:20px;
     max-width:var(--container);margin:0 auto;padding:16px 28px}
-  .brand{font-weight:800;font-size:20px;letter-spacing:-.02em;text-decoration:none}
+  .brand{display:inline-block;line-height:44px;font-weight:800;font-size:20px;letter-spacing:-.02em;text-decoration:none}
   .brand i{color:var(--teal-500);font-style:normal}
   .nav-links{display:flex;align-items:center;gap:30px}
   .nav-links a{position:relative;color:var(--text-secondary);text-decoration:none;font-size:14px;transition:color .25s}
@@ -65,7 +65,7 @@
   .btn.ghost{background:none;color:var(--text-primary);border:1px solid var(--border-strong)}
   .btn.ghost:hover{border-color:var(--teal-500);box-shadow:none;color:var(--teal-500)}
   .navtoggle{display:none;flex-direction:column;align-items:center;justify-content:center;gap:5px;
-    width:42px;height:38px;background:none;border:1px solid var(--border-strong);border-radius:var(--r-md);cursor:pointer}
+    width:44px;height:44px;background:none;border:1px solid var(--border-strong);border-radius:var(--r-md);cursor:pointer}
   .navtoggle span{display:block;width:16px;height:1.5px;background:#fff;transition:transform .3s}
   .navtoggle[aria-expanded="true"] span:first-child{transform:translateY(3.25px) rotate(45deg)}
   .navtoggle[aria-expanded="true"] span:last-child{transform:translateY(-3.25px) rotate(-45deg)}
@@ -94,7 +94,7 @@
   .pill{display:inline-block;font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;
     color:var(--text-secondary);border:1px solid var(--border);border-radius:var(--r-full);
     padding:6px 13px;background:#ffffff08}
-  .ulink{display:inline-block;color:var(--teal-500);font-size:15px;font-weight:600;text-decoration:none}
+  .ulink{display:inline-flex;align-items:center;gap:.3em;min-height:44px;color:var(--teal-500);font-size:15px;font-weight:600;text-decoration:none}
   .ulink .arr{display:inline-block;transition:transform .25s}
   .ulink:hover .arr{transform:translate(3px,-3px)}
   section.block{padding:110px 0}

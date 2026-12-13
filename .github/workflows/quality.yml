@@ -28,3 +28,4 @@ jobs:
       - run: npm run eval:ariadne:fixtures
       - run: npx playwright install --with-deps chromium
       - run: npm run check:a11y
+      - run: npm run check:analytics

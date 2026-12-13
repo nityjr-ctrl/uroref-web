@@ -1,8 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
-const lastUpdated = '28 August 2026';
+const lastUpdated = '13 December 2026';
+// Both flags are fixed when the site is built, so the wording below always matches what the
+// published pages actually load. See src/components/Analytics.astro and src/lib/analytics.ts.
+const hasPosthog = Boolean(import.meta.env.PUBLIC_POSTHOG_KEY?.trim());
+const hasUmami = Boolean(import.meta.env.PUBLIC_UMAMI_SRC && import.meta.env.PUBLIC_UMAMI_WEBSITE_ID);
 ---
-<Base title="Privacy" description="UroRef privacy notice — how the website, offline reference library, Ask Ariadne and site-aware tools handle data.">
+<Base title="Privacy" description="UroRef privacy notice: how the website, offline reference library, Ask Ariadne and site-aware tools handle data.">
 
   <section class="u-hero" style="padding: 5rem 1.5rem 4rem;">
     <div class="u-hero-bg" aria-hidden="true"></div>
@@ -38,14 +42,38 @@ const lastUpdated = '28 August 2026';
           <strong>Private site search.</strong> Pagefind processes a downloaded static index in your
           browser. Search text is not added to result URLs or sent to an analytics service.
         </li>
+        {hasPosthog && (
+          <li data-analytics-notice="posthog">
+            <strong>Cookieless page and button counts.</strong> This site uses PostHog, hosted in
+            the EU, to count page views and clicks on a short list of named buttons, such as the
+            App Store and Google Play links. Each count carries the page path and, for a click,
+            the fixed name of the button. The address is cut down to its path before anything is
+            sent, so query strings are never included. Nothing is stored on your device for this:
+            there are no cookies and no browser storage, so the random identifier used for a page
+            view is discarded when you leave or reload the page, and your visits are not linked
+            together. There is no session recording and no visitor profile, and no search text,
+            free text or clinical text is sent. As with any web request, PostHog's servers receive
+            your IP address and browser details when a count arrives. If your browser sends Do Not
+            Track or Global Privacy Control, nothing is counted.
+          </li>
+        )}
+        {hasUmami && (
+          <li data-analytics-notice="umami">
+            <strong>Aggregate measurement.</strong> This site uses a Umami installation in its
+            cookieless mode for limited, aggregate measurement. Search text, free text, patient
+            details and session replay are not collected.
+          </li>
+        )}
+        {!hasPosthog && !hasUmami && (
+          <li data-analytics-notice="off">
+            <strong>Analytics are switched off.</strong> The site does not send page views or
+            clicks to an analytics service. If cookieless, aggregate measurement is switched on,
+            this section will say so and list exactly what is counted. Search text, free text,
+            patient details and session replay will not be collected.
+          </li>
+        )}
         <li>
-          <strong>Analytics are disabled by default.</strong> The site can be connected to an approved
-          Umami installation for limited, aggregate measurement. It will not be enabled until its
-          hosting, retention, consent position and event list are agreed. Search text, free text,
-          patient details and session replay must not be collected.
-        </li>
-        <li>
-          <strong>Feedback form</strong> — if you submit our Google feedback form, the data goes to
+          <strong>Feedback form:</strong> if you submit our Google feedback form, the data goes to
           Google Forms under their privacy policy. We use it only to improve UroRef.
         </li>
       </ul>
@@ -68,7 +96,7 @@ const lastUpdated = '28 August 2026';
         SDKs, does not use cross-app tracking and does not sell personal data.
       </p>
 
-      <h2>Ask Ariadne — optional online feature</h2>
+      <h2>Ask Ariadne (optional online feature)</h2>
       <p>
         Ariadne requires an internet connection. When you submit a question, the app sends the
         text you enter, up to six recent chat messages, a persistent random pseudonymous device identifier,
@@ -94,7 +122,7 @@ const lastUpdated = '28 August 2026';
       <ul>
         <li>
           <strong>On your device:</strong> up to 30 chat messages and related session state are
-          kept for eight hours so an accidentally closed chat can be resumed. Choose
+          kept for eight hours so an accidentally closed chat can be resumed. Choose{' '}
           <em>New patient</em> to delete them sooner, or clear the app's data.
         </li>
         <li>
@@ -145,22 +173,23 @@ const lastUpdated = '28 August 2026';
 
       <h2>Cookies</h2>
       <p>
-        UroRef does not set advertising or cross-site tracking cookies. Analytics are disabled by
-        default; if approved Umami measurement is enabled, it will use its cookieless mode and this
-        notice will be updated. Embedded and external services you choose to open may process
+        UroRef does not set advertising or cross-site tracking cookies. The site's own
+        measurement, when it is switched on, is cookieless and stores nothing in your browser.
+        Embedded and external services you choose to open may process
         ordinary request information under their own terms.
       </p>
 
       <h2>Third-party services</h2>
       <ul>
-        <li>GitHub Pages — website hosting and ordinary web-request processing needed to serve the site.</li>
-        <li>Cloudflare Workers and KV — Ariadne, live hospital data, rate limiting and site requests.</li>
-        <li>Google Gemini — generation of some Ariadne responses.</li>
-        <li>Google Apps Script, Gmail and Google Forms — site-request notification and feedback.</li>
-        <li>Google Fonts — website typefaces; system fonts provide an offline fallback.</li>
-        <li>api.qrserver.com and linked clinical websites — QR images and external resources.</li>
-        <li>Apple and Google — for app distribution and any platform diagnostics you permit.</li>
-        <li>Umami — optional aggregate site measurement, currently disabled unless explicitly configured.</li>
+        <li>GitHub Pages: website hosting and ordinary web-request processing needed to serve the site.</li>
+        <li>Cloudflare Workers and KV: Ariadne, live hospital data, rate limiting and site requests.</li>
+        <li>Google Gemini: generation of some Ariadne responses.</li>
+        <li>Google Apps Script, Gmail and Google Forms: site-request notification and feedback.</li>
+        <li>Google Fonts: website typefaces; system fonts provide an offline fallback.</li>
+        <li>api.qrserver.com and linked clinical websites: QR images and external resources.</li>
+        <li>Apple and Google: app distribution and any platform diagnostics you permit.</li>
+        {hasPosthog && <li>PostHog (EU cloud): cookieless page and button counts, as described above.</li>}
+        {hasUmami && <li>Umami: aggregate site measurement, as described above.</li>}
       </ul>
 
       <h2>Security</h2>
@@ -172,7 +201,7 @@ const lastUpdated = '28 August 2026';
       <h2>Your rights</h2>
       <p>
         Under UK GDPR you may have rights of access, rectification, erasure, restriction,
-        portability and objection. To exercise a right, email
+        portability and objection. To exercise a right, email{' '}
         <a href="mailto:nity@uroref.com">nity@uroref.com</a>. We aim to respond within one month.
       </p>
 
@@ -206,7 +235,8 @@ const lastUpdated = '28 August 2026';
       letter-spacing: -0.02em;
     }
     .legal p, .legal ul { margin: 0 0 1rem; }
-    .legal ul { padding-left: 1.5rem; display: flex; flex-direction: column; gap: 0.4rem; }
+    .legal ul { list-style: disc; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+    .legal li::marker { color: var(--text-muted); }
     .legal a {
       color: var(--teal-500);
       text-decoration: underline;

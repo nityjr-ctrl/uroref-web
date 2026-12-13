@@ -30,7 +30,7 @@ const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.nityg.
 
     <div class="badge-row">
       <!-- iOS App Store -->
-      <a href={APP_STORE_URL} target="_blank" rel="noopener" class="store-badge" aria-label="Download UroRef on the App Store">
+      <a href={APP_STORE_URL} target="_blank" rel="noopener" class="store-badge" data-analytics-id="app-page-app-store" data-analytics-event="download_click" aria-label="Download UroRef on the App Store">
         <svg width="22" height="26" viewBox="0 0 384 512" aria-hidden="true">
           <path fill="currentColor" d="M318.7 268.7c-.3-36.7 16.4-64.4 50.3-84.8-19-27.1-47.6-42-85.4-44.9-35.7-2.8-74.7 21-89 21-15.1 0-49.6-20-76.7-20C72.8 141.6 16 184.5 16 271.9c0 25.8 4.7 52.4 14.1 79.7 12.6 36.1 58.1 124.7 105.5 123.2 24.8-.6 42.4-17.6 74.7-17.6 31.4 0 47.6 17.6 75.3 17.6 47.8-.7 89-81.3 100.9-117.5-63.5-29.9-67.8-87.7-67.8-89.6zM256.6 113.3c30.3-36 27.5-68.7 26.6-80.4-26.7 1.6-57.6 18.2-75.2 38.6-19.4 21.9-30.8 49-28.3 78.7 28.9 2.2 55.3-12.7 76.9-36.9z"/>
         </svg>
@@ -41,7 +41,7 @@ const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.nityg.
       </a>
 
       <!-- Google Play -->
-      <a href={PLAY_STORE_URL} target="_blank" rel="noopener" class="store-badge" aria-label="Get UroRef on Google Play">
+      <a href={PLAY_STORE_URL} target="_blank" rel="noopener" class="store-badge" data-analytics-id="app-page-google-play" data-analytics-event="download_click" aria-label="Get UroRef on Google Play">
         <svg width="22" height="26" viewBox="0 0 24 24" aria-hidden="true">
           <path fill="#34a853" d="M3 2.734v18.532a1 1 0 0 0 .25.66L13.792 12 3.25 2.073A1 1 0 0 0 3 2.734z"/>
           <path fill="#fbbc04" d="M16.81 8.99 6.05 2.79l9.235 9.21z"/>
@@ -126,7 +126,7 @@ const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.nityg.
     </style>
 
     <p class="get-note">Do not enter patient-identifiable information into connected features. <a href="/privacy">How data is handled</a>.</p>
-    <p class="get-more"><a href="/hospitals/">Find your hospital’s urology contacts <span aria-hidden="true">→</span></a></p>
+    <p class="get-more"><a href="/hospitals/" data-analytics-id="app-page-hospital-contacts">Find your hospital’s urology contacts <span aria-hidden="true">→</span></a></p>
   </section>
 
   <!-- Preview mockups -->

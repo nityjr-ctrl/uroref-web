@@ -109,7 +109,7 @@ const pageJsonLd = {
 
         <div class="nity-hero-actions">
           <a href="#projects" class="u-cta-primary">Explore the projects</a>
-          <a href={publicity.vcard} download="Nity-G.vcf" class="u-cta-ghost" data-track="nity_vcard_download">Save my contact</a>
+          <a href={publicity.vcard} download="Nity-G.vcf" class="u-cta-ghost" data-track="nity_vcard_download" data-analytics-id="nity-vcard-hero" data-analytics-event="download_click">Save my contact</a>
         </div>
         <p class="nity-hero-email">
           <a href={`mailto:${identity.email}`} data-track="nity_email_click">Email Nity — {identity.email}</a>
@@ -188,7 +188,7 @@ const pageJsonLd = {
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
             Email Nity
           </a>
-          <a class="nity-action" href={publicity.vcard} download="Nity-G.vcf" data-track="nity_vcard_download">
+          <a class="nity-action" href={publicity.vcard} download="Nity-G.vcf" data-track="nity_vcard_download" data-analytics-id="nity-vcard-actions" data-analytics-event="download_click">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg>
             Save contact
           </a>
@@ -258,7 +258,7 @@ const pageJsonLd = {
 
   <!-- Mobile sticky save-contact bar -->
   <div class="nity-sticky" id="sticky-save">
-    <a href={publicity.vcard} download="Nity-G.vcf" data-track="nity_vcard_download">Save my contact</a>
+    <a href={publicity.vcard} download="Nity-G.vcf" data-track="nity_vcard_download" data-analytics-id="nity-vcard-sticky" data-analytics-event="download_click">Save my contact</a>
   </div>
 
   <script>

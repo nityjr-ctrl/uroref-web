@@ -30,12 +30,17 @@ jobs:
 
       - run: npm ci
       - run: npm run build
+        env:
+          # Optional. Set the repository variable to switch on cookieless PostHog counts;
+          # leave it unset and the site ships with no analytics.
+          PUBLIC_POSTHOG_KEY: ${{ vars.PUBLIC_POSTHOG_KEY }}
       - run: npm run check:logos
       - run: npm run check:links
       - run: npm run audit:production
       - run: npm run eval:ariadne:fixtures
       - run: npx playwright install --with-deps chromium
       - run: npm run check:a11y
+      - run: npm run check:analytics
 
       - uses: actions/configure-pages@v5
 

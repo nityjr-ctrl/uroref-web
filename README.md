@@ -13,6 +13,7 @@ Built with [Astro](https://astro.build) + Tailwind CSS v4. Static output, deploy
 - Google model-viewer for the local GLB/USDZ teaching demonstration
 - Promptfoo and axe-core quality gates
 - Optional Umami wiring for privacy-first aggregate analytics
+- Optional cookieless PostHog counts (`src/lib/analytics.ts`), off unless `PUBLIC_POSTHOG_KEY` is set at build time
 
 ## Local development
 
@@ -72,6 +73,8 @@ The production site is published to GitHub Pages at `https://uroref.com` by `.gi
 The output remains fully static and portable. The canonical production URL is set in `astro.config.mjs`. `public/CNAME` records the intended custom domain for portability; the active `uroref.com` domain and HTTPS setting are managed in GitHub Pages settings.
 
 Umami remains disabled unless both variables in `.env.example` are provided. Do not add search text, patient data or free text to analytics events.
+
+PostHog is off unless `PUBLIC_POSTHOG_KEY` is set when the site is built; the deploy workflow reads it from the repository variable of the same name. With the key set, `src/lib/analytics.ts` sends three events only (`page_view`, `cta_click`, `download_click`) to PostHog's EU cloud, with the page path and the `data-analytics-id` of the clicked element, and keeps everything in memory (no cookies or browser storage). To count a new button, add a `data-analytics-id` attribute to it; add `data-analytics-event="download_click"` for store and file links. `npm run check:analytics` builds the site with and without a dummy key and fails if anything outside that allowlist is sent. The privacy notice switches its analytics wording on the same build flag.
 
 ## Content
 

@@ -126,7 +126,7 @@ const siteJsonLd = {
         <a href="/deep-dives" class:list={{ on: isActive('/deep-dives') }} aria-current={isActive('/deep-dives') ? 'page' : undefined}>Deep Dives</a>
         <a href="/about" class:list={{ on: isActive('/about') }} aria-current={isActive('/about') ? 'page' : undefined}>About</a>
         <a href="/contact" class:list={{ on: isActive('/contact') }} aria-current={isActive('/contact') ? 'page' : undefined}>Contact</a>
-        <a href="/app" class:list={{ 'site-nav-app': true, on: isActive('/app') }} aria-current={isActive('/app') ? 'page' : undefined}>Get the app</a>
+        <a href="/app" data-analytics-id="nav-get-app" class:list={{ 'site-nav-app': true, on: isActive('/app') }} aria-current={isActive('/app') ? 'page' : undefined}>Get the app</a>
       </nav>
 
       <div class="site-nav-actions">
@@ -142,7 +142,7 @@ const siteJsonLd = {
       <a href="/deep-dives">Deep Dives</a>
       <a href="/about">About</a>
       <a href="/contact">Contact</a>
-      <a href="/app" class="drawer-app">Get the app</a>
+      <a href="/app" class="drawer-app" data-analytics-id="nav-drawer-get-app">Get the app</a>
     </nav>
   </header>
 

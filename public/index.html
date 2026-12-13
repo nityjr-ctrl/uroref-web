@@ -36,7 +36,7 @@
       <span class="txt off-txt">Easy read</span>
       <span class="txt on-txt">Easy read: on</span>
     </button>
-    <a class="btn btn-md btn-primary btn-cta" href="https://uroref.com/app">Get the app</a>
+    <a class="btn btn-md btn-primary btn-cta" data-analytics-id="home-header-get-app" href="https://uroref.com/app">Get the app</a>
     <button class="navtoggle" type="button" aria-expanded="false" aria-label="Open menu">
       <svg class="ic-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
       <svg class="ic-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -86,8 +86,8 @@
     <h1 class="js-words"><span class="w" style="--wi:0">Smarter</span> <span class="w" style="--wi:1">on-call.</span><br><span class="accent"><span class="w" style="--wi:2">Better</span> <span class="w" style="--wi:3">decisions.</span></span></h1>
     <p class="hero-sub" data-reveal style="--d:.25s">The urology reference I wanted in my pocket at 2am.</p>
     <div class="hero-cta" data-reveal style="--d:.4s">
-      <a class="btn btn-lg btn-primary" href="https://apps.apple.com/app/uroref/id6761680168">App Store</a>
-      <a class="btn btn-lg btn-ghost" href="https://play.google.com/store/apps/details?id=com.nityg.uroref">Google Play</a>
+      <a class="btn btn-lg btn-primary" data-analytics-id="home-hero-app-store" data-analytics-event="download_click" href="https://apps.apple.com/app/uroref/id6761680168">App Store</a>
+      <a class="btn btn-lg btn-ghost" data-analytics-id="home-hero-google-play" data-analytics-event="download_click" href="https://play.google.com/store/apps/details?id=com.nityg.uroref">Google Play</a>
       <a class="btn btn-lg btn-quiet" href="#projects">The projects ↓</a>
     </div>
     <p class="hero-fine" data-reveal style="--d:.5s">Built by Nity G, ST5 Urology Registrar. For professional education, not medical advice.</p>
@@ -252,7 +252,7 @@
       <p class="scene-body">A public-research-data teaching prototype that connects MRI slices, sector anatomy, mental rotation and browser-based 3D exploration.</p>
       <div class="pills"><span class="pill">Public MRI data</span><span class="pill">Browser 3D</span><span class="pill">Slice ↔ model</span><span class="pill">Mental rotation</span><span class="pill">Phone AR</span></div>
       <p class="caveat" style="margin-top:22px">Teaching only. Not for diagnosis, PI-RADS assignment, biopsy planning or navigation.</p>
-      <a class="scene-visit" href="https://prostateview.com/v2/">Visit prostateview.com ↗</a>
+      <a class="scene-visit" data-analytics-id="home-visit-prostateview" href="https://prostateview.com/v2/">Visit prostateview.com ↗</a>
     </div>
   </div>
 </section>
@@ -269,7 +269,7 @@
       <p class="scene-body">A de-identified, CT-derived teaching prototype for talking through collecting-system orientation, with a simulated scope route and calyceal search.</p>
       <div class="pills"><span class="pill">CT-to-3D</span><span class="pill">Layered GLB</span><span class="pill">Scope simulation</span><span class="pill">Local-first</span></div>
       <p class="caveat" style="margin-top:22px">Not for diagnosis, treatment selection, patient-specific surgical planning or intra-operative guidance.</p>
-      <a class="scene-visit" href="https://calyxview.com/">Visit calyxview.com ↗</a>
+      <a class="scene-visit" data-analytics-id="home-visit-calyxview" href="https://calyxview.com/">Visit calyxview.com ↗</a>
     </div>
     <figure class="scene-fig" data-reveal style="--d:.1s">
       <span class="scene-frame-ghost ghost-r"></span>
@@ -300,7 +300,7 @@
       <p class="scene-body">A browser-based operative and complications atlas using stylised 3D scenes, danger zones and active recall, built for rehearsal before a viva or a supervised procedure.</p>
       <div class="pills"><span class="pill">Browser 3D</span><span class="pill">Danger zones</span><span class="pill">Active recall</span><span class="pill">Exam prep</span></div>
       <p class="caveat" style="margin-top:22px">Schematic anatomy for teaching only. Review status varies by item and remains visible in the project.</p>
-      <a class="scene-visit" href="https://uroops3d.com/">Visit uroops3d.com ↗</a>
+      <a class="scene-visit" data-analytics-id="home-visit-uroops3d" href="https://uroops3d.com/">Visit uroops3d.com ↗</a>
     </div>
   </div>
 </section>
@@ -317,7 +317,7 @@
       <p class="scene-body">Browser-based exercises for spatial bladder and cystoscopy practice, using schematic teaching meshes rather than patient imaging.</p>
       <div class="pills"><span class="pill">Animated 3D</span><span class="pill">Scope assembly</span><span class="pill">Spatial drills</span><span class="pill">Schematic meshes</span><span class="pill">No patient data</span></div>
       <p class="caveat" style="margin-top:22px">No patient imaging or data. Simplified teaching pathways do not replace current guidance or local policy.</p>
-      <a class="scene-visit" href="https://cystosight.netlify.app/">Open Cystosight ↗</a>
+      <a class="scene-visit" data-analytics-id="home-visit-cystosight" href="https://cystosight.netlify.app/">Open Cystosight ↗</a>
     </div>
     <figure class="scene-fig" data-reveal style="--d:.1s">
       <span class="scene-frame-ghost ghost-r"></span>
@@ -543,8 +543,8 @@
     <span class="wordmark" aria-hidden="true"><b>Uro</b><span>Ref</span><i>●</i></span>
     <h2 id="cta-h">Put it in your pocket before your next <span class="accent">set of nights.</span></h2>
     <div class="cta-btns">
-      <a class="btn btn-lg btn-primary" href="https://apps.apple.com/app/uroref/id6761680168">App Store</a>
-      <a class="btn btn-lg btn-ghost" href="https://play.google.com/store/apps/details?id=com.nityg.uroref">Google Play</a>
+      <a class="btn btn-lg btn-primary" data-analytics-id="home-closing-app-store" data-analytics-event="download_click" href="https://apps.apple.com/app/uroref/id6761680168">App Store</a>
+      <a class="btn btn-lg btn-ghost" data-analytics-id="home-closing-google-play" data-analytics-event="download_click" href="https://play.google.com/store/apps/details?id=com.nityg.uroref">Google Play</a>
     </div>
     <p class="fine">Free · No account required for the core</p>
   </div>
@@ -556,8 +556,8 @@
   <div class="wrap footer-in">
     <span class="note voice">Built during training. Still evolving.</span>
     <nav aria-label="Footer">
-      <a href="https://apps.apple.com/app/uroref/id6761680168">App Store</a>
-      <a href="https://play.google.com/store/apps/details?id=com.nityg.uroref">Google Play</a>
+      <a data-analytics-id="home-footer-app-store" data-analytics-event="download_click" href="https://apps.apple.com/app/uroref/id6761680168">App Store</a>
+      <a data-analytics-id="home-footer-google-play" data-analytics-event="download_click" href="https://play.google.com/store/apps/details?id=com.nityg.uroref">Google Play</a>
       <a href="/showcase/">Showcase</a>
       <a href="/deep-dives">Deep dives</a>
       <a href="/about/">About</a>

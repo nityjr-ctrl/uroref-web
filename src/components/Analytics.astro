@@ -2,7 +2,11 @@
 const umamiSrc = import.meta.env.PUBLIC_UMAMI_SRC;
 const umamiWebsiteId = import.meta.env.PUBLIC_UMAMI_WEBSITE_ID;
 const hasUmami = Boolean(umamiSrc && umamiWebsiteId);
+const hasPosthog = Boolean(import.meta.env.PUBLIC_POSTHOG_KEY?.trim());
 ---
+
+{/* Read by scripts/inject-analytics.mjs to decide whether the static pages get the script too. */}
+{hasPosthog && <meta name="uroref-analytics" content="posthog-cookieless" />}
 
 {
   hasUmami && (
@@ -15,3 +19,10 @@ const hasUmami = Boolean(umamiSrc && umamiWebsiteId);
     ></script>
   )
 }
+
+<script>
+  // Cookieless PostHog counts. A complete no-op unless PUBLIC_POSTHOG_KEY is set at build time.
+  // scripts/inject-analytics.mjs copies this script tag into the static pages kept in public/.
+  import { initAnalytics } from '../lib/analytics';
+  initAnalytics();
+</script>

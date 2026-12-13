@@ -19,7 +19,10 @@ const ALLOWED = [
   },
 ];
 
-const run = spawnSync('npm', ['audit', '--omit=dev', '--json'], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+// npm is npm.cmd on Windows, which spawnSync can only start through a shell.
+const run = process.platform === 'win32'
+  ? spawnSync('npm audit --omit=dev --json', { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, shell: true })
+  : spawnSync('npm', ['audit', '--omit=dev', '--json'], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
 let report;
 try {
   report = JSON.parse(run.stdout);

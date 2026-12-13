@@ -70,7 +70,7 @@ const items = articles
   )
   .join('\n');
 
-const listPattern = /(<div\s+class="log-list"\s+data-reading-log>)[\s\S]*?(\n\s*<\/div>\n\s*<div class="log-rule")/;
+const listPattern = /(<div\s+class="log-list"\s+data-reading-log>)[\s\S]*?(\r?\n\s*<\/div>\r?\n\s*<div class="log-rule")/;
 const html = await readFile(outputPath, 'utf8');
 if (!listPattern.test(html)) {
   throw new Error(`Missing data-reading-log marker in ${outputPath}`);

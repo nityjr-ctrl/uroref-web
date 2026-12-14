@@ -22,12 +22,25 @@ const SECRET = 'secret-text';
 const FRAGMENT = 'frag';
 const QUERY = `?q=${SECRET}#${FRAGMENT}`;
 
-const EVENT_ALLOWLIST = new Set(['page_view', 'cta_click', 'download_click']);
+const EVENT_ALLOWLIST = new Set([
+  '$pageview',
+  '$feature_flag_called',
+  'cta_click',
+  'download_click',
+  'ui_tap',
+  'rage_tap',
+  'scroll_depth',
+  'page_engaged',
+]);
 const PROPERTY_ALLOWLIST = new Set([
-  'path', 'cta_id', 'referrer_host',
-  'token', 'distinct_id', '$process_person_profile', '$lib', '$lib_version', '$insert_id', '$time',
+  'path', 'cta_id', 'store', 'referrer_host', 'platform', 'time_bucket', 'is_weekend',
+  'theme_mode', 'viewport_band', 'utm_source', 'utm_campaign', 'element_id', 'element_type',
+  'tap_zone', 'tap_x_pct', 'tap_y_pct', 'scroll_y_pct', 'button_tone', 'list_index',
+  'depth_pct', 'engaged_bucket', '$feature_flag', '$feature_flag_response',
+  'token', 'distinct_id', '$session_id', '$process_person_profile', '$lib', '$lib_version', '$insert_id', '$time',
   '$current_url', '$pathname', '$host',
 ]);
+const isAllowedProperty = (name) => PROPERTY_ALLOWLIST.has(name) || /^\$feature\/[a-z0-9][a-z0-9_-]{0,63}$/.test(name);
 // PostHog drops events from automated browsers (HeadlessChrome in the user agent or its brands, navigator.webdriver). The check
 // has to look like an ordinary visitor, otherwise it would pass without sending anything.
 const USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36';
@@ -127,7 +140,10 @@ const instrument = async (context, origin) => {
     }
     if (isPosthogHost(url.hostname)) {
       posthogRequests.push({ url: request.url(), hostname: url.hostname, pathname: url.pathname, body: request.postDataBuffer() });
-      await route.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{"status":1}' });
+      const body = url.pathname.startsWith('/flags')
+        ? JSON.stringify({ featureFlags: {}, featureFlagPayloads: {} })
+        : '{"status":1}';
+      await route.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body });
       return;
     }
     await route.abort();
@@ -216,6 +232,7 @@ try {
       if (!text) continue;
       expect(!text.includes(SECRET), `with key: the query string leaked into a payload sent to ${request.pathname}`);
       expect(!text.includes(`#${FRAGMENT}`) && !text.includes('?q='), `with key: a hash or query leaked into a payload sent to ${request.pathname}`);
+      if (request.pathname.startsWith('/flags')) continue;
       const parsed = JSON.parse(text);
       events.push(...(Array.isArray(parsed) ? parsed : Array.isArray(parsed.batch) ? parsed.batch : [parsed]));
     }
@@ -223,28 +240,47 @@ try {
     for (const event of events) {
       expect(EVENT_ALLOWLIST.has(event.event), `with key: event "${event.event}" is not on the allowlist`);
       for (const name of Object.keys(event.properties ?? {})) {
-        expect(PROPERTY_ALLOWLIST.has(name), `with key: property "${name}" on ${event.event} is not on the allowlist`);
+        expect(isAllowedProperty(name), `with key: property "${name}" on ${event.event} is not on the allowlist`);
       }
       for (const field of ['$set', '$set_once', '$unset']) {
         expect(event[field] === undefined && event.properties?.[field] === undefined, `with key: ${event.event} carries ${field}`);
       }
       const properties = event.properties ?? {};
       expect(properties.token === DUMMY_KEY, `with key: ${event.event} has an unexpected token`);
+      expect(properties.platform === 'webpage', `with key: ${event.event} missing platform=webpage`);
+      expect(['day_08_17', 'evening_17_22', 'night_22_08'].includes(properties.time_bucket), `with key: ${event.event} invalid time_bucket`);
+      expect(typeof properties.$session_id === 'string' && properties.$session_id.length > 0, `with key: ${event.event} missing $session_id`);
       expect(/^\/[a-z0-9/_-]*$/i.test(properties.path ?? ''), `with key: ${event.event} path is not a bare path: ${properties.path}`);
       expect(properties.$pathname === properties.path, `with key: ${event.event} $pathname differs from path`);
       expect(properties.$current_url === `${origin}${properties.path}`, `with key: ${event.event} $current_url is not origin + path: ${properties.$current_url}`);
     }
 
-    const seen = events.map((event) => `${event.event}:${event.properties?.path}:${event.properties?.cta_id ?? ''}`).sort();
-    const wanted = [
+    const seen = [...new Set(events.map((event) => `${event.event}:${event.properties?.path}:${event.properties?.cta_id ?? event.properties?.element_id ?? ''}`))].sort();
+    for (const required of [
+      '$pageview:/app/:',
+      '$pageview:/:',
+      '$pageview:/privacy/:',
       'cta_click:/app/:nav-get-app',
       'download_click:/:home-hero-google-play',
       'download_click:/app/:app-page-app-store',
-      'page_view:/:',
-      'page_view:/app/:',
-      'page_view:/privacy/:',
-    ];
-    expect(JSON.stringify(seen) === JSON.stringify(wanted), `with key: expected events ${JSON.stringify(wanted)} but saw ${JSON.stringify(seen)}`);
+      'ui_tap:/app/:app-page-app-store',
+      'ui_tap:/app/:nav-get-app',
+      'ui_tap:/:home-hero-google-play',
+    ]) {
+      expect(seen.includes(required), `with key: missing expected event ${required} in ${JSON.stringify(seen)}`);
+    }
+    const uiTaps = events.filter((event) => event.event === 'ui_tap');
+    expect(uiTaps.length >= 4, `with key: expected >=4 ui_tap events (including untagged footer privacy link), saw ${uiTaps.length}`);
+    for (const tap of uiTaps) {
+      expect(typeof tap.properties?.tap_zone === 'string', 'ui_tap missing tap_zone');
+      expect(typeof tap.properties?.tap_x_pct === 'number', 'ui_tap missing tap_x_pct');
+      expect(typeof tap.properties?.tap_y_pct === 'number', 'ui_tap missing tap_y_pct');
+      expect(typeof tap.properties?.button_tone === 'string', 'ui_tap missing button_tone');
+      expect(['dark', 'light'].includes(tap.properties?.theme_mode), 'ui_tap missing theme_mode');
+    }
+    const downloadPlay = events.find((event) => event.event === 'download_click' && event.properties?.cta_id === 'home-hero-google-play');
+    expect(downloadPlay?.properties?.store === 'android', `download_click store expected android, got ${downloadPlay?.properties?.store}`);
+    expect(!events.some((event) => (event.event === 'cta_click' || event.event === 'download_click') && event.properties?.path === '/app/' && !['app-page-app-store', 'nav-get-app'].includes(event.properties?.cta_id)), 'untagged link fired cta_click');
 
     for (const page of pages) {
       const state = await storageState(page, context);

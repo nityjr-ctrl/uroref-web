@@ -44,17 +44,20 @@ const hasUmami = Boolean(import.meta.env.PUBLIC_UMAMI_SRC && import.meta.env.PUB
         </li>
         {hasPosthog && (
           <li data-analytics-notice="posthog">
-            <strong>Cookieless page and button counts.</strong> This site uses PostHog, hosted in
-            the EU, to count page views and clicks on a short list of named buttons, such as the
-            App Store and Google Play links. Each count carries the page path and, for a click,
-            the fixed name of the button. The address is cut down to its path before anything is
-            sent, so query strings are never included. Nothing is stored on your device for this:
-            there are no cookies and no browser storage, so the random identifier used for a page
-            view is discarded when you leave or reload the page, and your visits are not linked
-            together. There is no session recording and no visitor profile, and no search text,
-            free text or clinical text is sent. As with any web request, PostHog's servers receive
-            your IP address and browser details when a count arrives. If your browser sends Do Not
-            Track or Global Privacy Control, nothing is counted.
+            <strong>Cookieless page, tap and layout measurement.</strong> This site uses PostHog,
+            hosted in the EU, to count page views, button and link taps (including screen tap
+            position, general button colour tone, dark/light theme and viewport size), repeated
+            rage taps, scroll depth, time-on-page milestones, coarse time-of-day and weekend
+            buckets, referrer hostname, allowlisted campaign tags (<code>utm_source</code> and{' '}
+            <code>utm_campaign</code>), and anonymous A/B feature-flag variants. Clicks on search
+            and form inputs are ignored. The address is cut down to its path before anything is
+            sent, so query strings and hashes are never included. Nothing is stored on your device
+            for this: there are no cookies and no browser storage, so the random identifiers used
+            for a page load are discarded when you leave or reload the page, and your visits are
+            not linked together. There is no session recording and no visitor profile, and no
+            search text, free text or clinical text is sent. As with any web request, PostHog's
+            servers receive your IP address and browser details when a count arrives. If your
+            browser sends Do Not Track or Global Privacy Control, nothing is counted.
           </li>
         )}
         {hasUmami && (

@@ -1,0 +1,14 @@
+{
+  "latest": "3.3.9",
+  "minimum": "2.0",
+  "releaseDate": "2026-12-14",
+  "releaseNotes": "Seasonal in-app logo badges, milestone thank-you card, optional topic usefulness feedback, on-call tree timing, and verified Arrowe Park and Royal Blackburn hospital contacts.",
+  "ios": {
+    "url": "https://apps.apple.com/app/id6761680168",
+    "scheme": "itms-apps://apps.apple.com/app/id6761680168"
+  },
+  "android": {
+    "url": "https://play.google.com/store/apps/details?id=com.nityg.uroref",
+    "scheme": "market://details?id=com.nityg.uroref"
+  }
+}

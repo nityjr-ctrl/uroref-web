@@ -2,14 +2,14 @@
 <html lang="en-GB"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>UroRef / Studio · Bespoke websites for consultants</title>
-<meta name="description" content="Hand-coded consultant websites by Nity G, a practising urology registrar. Try a booking journey, rotate a 3D model and compare packages from £990.">
+<meta name="description" content="Hand-coded consultant websites by Nity G, a practising urology registrar. Try a booking journey, explore a procedure in 3D and compare packages from £990.">
 <meta name="theme-color" content="#060606"><meta name="uroref-build-ref" content="local">
-<link rel="canonical" href="https://uroref.com/studio/"><link rel="stylesheet" href="studio.css"><link rel="preload" as="image" href="theatre.jpg">
+<link rel="canonical" href="https://uroref.com/studio/"><link rel="stylesheet" href="studio.css?v=3"><link rel="preload" as="image" href="theatre.jpg">
 <link rel="icon" href="mark.svg" type="image/svg+xml"></head>
 <body>
 <a class="skip" href="#main-content">Skip to content</a>
 <header><div class="bound bar"><div class="brand"><a href="https://uroref.com/" title="UroRef home"><img width="30" height="30" alt="" src="mark.svg">UroRef</a><i>/</i>Studio</div>
-<nav aria-label="Main"><a href="#experience">The difference</a><a href="#work">Work</a><a href="#packages">Packages</a><a href="UroRef-Studio.pdf" target="_blank">Brochure</a></nav>
+<nav aria-label="Main"><a href="#experience">The difference</a><a href="#welcome">Patient tools</a><a href="#work">Work</a><a href="#packages">Packages</a><a href="UroRef-Studio.pdf?v=3" target="_blank">Brochure</a></nav>
 <a class="pill small" href="#brief">Start a brief</a><button id="menu" aria-label="Menu" aria-expanded="false"><span></span><span></span></button></div></header>
 <main id="main-content">
 <section class="hero">
@@ -34,17 +34,39 @@
 <div class="caption" id="lesson"></div>
 </div>
 </div></section>
-<section class="black pad" id="lab"><div class="bound">
-<div class="tag">Interactive anatomy</div>
+<section class="black pad" id="welcome"><div class="bound">
+<div class="twocol"><div><div class="tag">01 <b></b> Clinician films</div>
+<h2>A familiar face<br><em>before the visit.</em></h2>
+<p>What do patients ask you every week? We film you answering in your own words, then add captions and a 3D explanation they can replay at home.</p>
+<p class="caption">Prefer to stay off camera? A clearly labelled AI avatar is available on request. You approve the script and the final cut.</p></div>
+<div class="sample"><video controls playsinline preload="none" poster="welcome.jpg" src="Patient-Welcome.mp4" aria-label="Welcome to the stone clinic, fictional AI avatar demonstration"><track src="welcome.vtt" kind="captions" srclang="en" label="English"></video>
+<div class="caption">Stone clinic introduction &nbsp; / &nbsp; AI avatar demo &nbsp; / &nbsp; 0:24</div></div></div>
+<div id="lab">
+<div class="tag">02 <b></b> Interactive 3D</div>
+<h2>Show patients <em>what’s happening.</em></h2>
+<p>Choose a diagnosis or procedure. Pause the animation at the moment your patient wants to understand.</p>
+<div class="switch dark" id="scenes" role="group" aria-label="Patient examples"><button aria-pressed="true">Kidney stone</button><button aria-pressed="false">Enlarged prostate</button><button aria-pressed="false">Laser treatment</button></div>
 <div class="modelgrid">
-<div><h2>Put anatomy<br><em>in their hands.</em></h2>
-<p>Turn the kidney. Look inside. Give patients a view they can revisit after the consultation.</p>
-<div class="switch dark" id="layers" role="group" aria-label="Model layers"><button aria-pressed="true">Surface</button><button aria-pressed="false">Inside</button><button aria-pressed="false">Mesh</button></div>
-<div class="caption">Illustrative model for teaching only</div>
+<div class="stage">
+<div id="viewer"><img src="stone.jpg" alt="Stone in the tube running from the kidney to the bladder" loading="lazy"></div>
+<div class="timeline"><button id="motion">Play</button><input type="range" min="0" max="1000" value="0" aria-label="Animation position" id="scrub"><button id="restart">Reset</button></div>
+<div class="caption" id="hint">Illustration only · Anatomy simplified for clarity</div>
 </div>
-<div class="stage"><canvas id="model" tabindex="0" aria-label="3D kidney. Drag or use the arrow keys to rotate." width="940" height="940"></canvas><div class="orbit"><button id="spin">Pause rotation</button><span id="hint">Drag to rotate</span><button id="reset">Reset view</button></div></div>
-</div>
-<div class="ar"><img src="desk.jpg" alt="Concept illustration of a virtual kidney on a desk, visible through a phone." loading="lazy"><div><div class="tag">Augmented reality</div><h3>On the desk in front of you.</h3><p>On a compatible phone, open the kidney lesson and select “Animated lesson in AR”.</p><a class="plain" href="https://uroops3d.com/lab/partial-nephrectomy/" target="_blank" rel="noopener">Open the kidney lesson</a><div class="caption">Concept image · Live lesson on UrOops3D</div></div></div></div></section>
+<div class="sceneCopy" aria-live="polite"><div id="topic" class="tag">Stone passage</div><h3 id="question">Where can a stone travel?</h3>
+<p id="explain">A stone can travel from the kidney down the ureter, the tube that carries urine to the bladder. Some stones get stuck and block the flow of urine.</p>
+<div class="caption">A question to ask in clinic</div><p id="ask">“What happens if my stone doesn’t pass?”</p>
+<a id="read" class="plain" href="https://www.nhs.uk/conditions/kidney-stones/symptoms/" target="_blank" rel="noopener">Read the NHS guide</a></div>
+</div></div>
+<div class="twocol" id="consent">
+<div><div class="tag">03 <b></b> Augmented reality</div><h2>“Where does<br><em>the scope go?”</em></h2>
+<p>Place a 3D model between you and your patient. Trace the route to the stone together, then talk through the benefits, risks and other options, including waiting where appropriate.</p>
+<p class="caption">A visual aid for the consent conversation. The patient and clinician still need to discuss the individual decision. We can also build a VR experience for your clinic on request.</p></div>
+<div class="launch"><div class="qrrow"><img width="128" height="128" src="clinic-qr.svg" alt="Scan to open the ureteroscopy example on your phone."><div><h3>Try it on your phone</h3><a href="?demo=laser#lab" id="openLaser" class="plain">Open laser ureteroscopy</a></div></div>
+<p class="caption">On a compatible device, tap “View in AR” on the model. Animation support varies by device. You can always play the example on screen.</p>
+<div class="study"><div class="tag">Research &nbsp; / &nbsp; Virtual reality</div>
+<p class="caption">Somani and Reynolds reported higher understanding scores after 100 patients viewed a VR explanation of shockwave lithotripsy. The study did not test this AR model or ureteroscopy.</p>
+<a href="https://pubmed.ncbi.nlm.nih.gov/42604236/" class="plain" target="_blank" rel="noopener">Read the study in Asian Journal of Urology</a></div></div>
+</div></div></section>
 <section class="paper pad" id="work"><div class="bound">
 <div class="twocol"><div><div class="tag">Selected work</div><h2>See it <em>live.</em></h2></div><p>Explore the details. Follow a booking link, step through a procedure or trace a scan in three dimensions.</p></div>
 <div id="portfolio" tabindex="0" role="region" aria-label="Selected work carousel">
@@ -61,9 +83,9 @@
 <div class="found"><div><div class="tag">Founding offer</div><h3>Platinum for £3,490</h3></div><p>For the first three Platinum clients who agree to be named in the portfolio and give an honest review after launch. Ask about availability.</p><a href="#brief" data-tier="Founding Platinum" class="pill">Enquire</a></div>
 <details><summary>What does Platinum include?</summary><p>Patients can browse by symptom, see recognised insurers and reach your profile at each hospital or your secretary. We link to Doctify and Google reviews where available. Booking takes place with the provider.</p><p>Rate limits, firewall rules and bot checks can deter automated scraping. They cannot prevent all copying. Provider capabilities and fees vary.</p></details>
 <details><summary>Revisions, support and handover</summary><p>One round means one consolidated set of changes. A support session covers a task of up to 30 minutes during year one. Extra revisions, troubleshooting and ad hoc time are £75 an hour by agreement. Higher tiers take priority, subject to UroRef Ltd’s availability.</p><p>Gold and Platinum include a planned three-hour recorded maintenance course. We confirm delivery in your written scope.</p></details>
-<details><summary>Film, voice, 3D and optional extras</summary><p>Patient explainer videos start at £490 without filming or £1,290 with filming. We agree the script, captions, edit and rights first. Bespoke models, animation, AR, narration, photography and branding are quoted separately.</p><div id="extras"></div></details>
+<details><summary>Film, voice, 3D and optional extras</summary><p>Patient explainer videos start at £490 without filming or £1,290 with filming. We agree the script, captions, edit and rights first. Bespoke models, animation, AR, VR, AI avatars, narration, photography and branding are quoted separately.</p><div id="extras"></div></details>
 <details><summary>What do I pay separately?</summary><p>For budgeting, allow around £8 a year for a .co.uk domain and £7 a month for entry-level hosting, before VAT. <a href="https://krystal.io/domains" target="_blank">Domain example</a> · <a href="https://krystal.io/hosting" target="_blank">Hosting example</a></p><p>Email, licensed stock, paid fonts, external booking and review tools, specialist software and GPU rendering are separate where needed. We agree those costs first. VAT applies where due.</p></details>
-<a href="UroRef-Studio.pdf" class="download" download><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M8 13h8m-8 4h6"/></svg>Download the technical brochure <span>PDF</span></a>
+<a href="UroRef-Studio.pdf?v=3" class="download" download><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M8 13h8m-8 4h6"/></svg>Download the technical brochure <span>PDF</span></a>
 </div></section>
 <section id="brief" class="black pad"><div class="bound twocol"><div><div class="tag">Project brief</div><h2>Tell me about<br><em>your practice.</em></h2><p>Choose a starting point. You can review your brief in your email app before sending it to me.</p><div class="identity"><img src="portrait.jpg" alt="Nity G" loading="lazy"><div><b>Nity G · Urology registrar</b><br><a class="plain" href="mailto:nity@uroref.com">nity@uroref.com</a></div></div></div>
 <form id="builder">
@@ -81,6 +103,6 @@
 </div></section>
 </main>
 <footer><div class="bound"><a href="https://uroref.com/">UroRef home</a><span>© 2026 UroRef Ltd · 17504491</span><a href="#main-content">Back to top</a></div></footer>
-<dialog id="film" aria-label="Why UroRef Studio"><button aria-label="Close film" id="close">×</button><video src="UroRef-Studio.mp4" poster="theatre.jpg" preload="none" playsinline controls><track src="film.vtt" kind="captions" srclang="en" label="English"></video></dialog>
-<script src="studio.js"></script><script src="model.js"></script>
+<dialog id="film" aria-label="Why UroRef Studio"><button aria-label="Close film" id="close">×</button><video src="UroRef-Studio.mp4?v=3" poster="theatre.jpg" preload="none" playsinline controls><track src="film.vtt" kind="captions" srclang="en" label="English"></video></dialog>
+<script src="studio.js?v=3"></script><script src="model.js?v=3"></script>
 </body></html>

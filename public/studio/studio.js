@@ -1,7 +1,7 @@
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const dialog=$('#film'),video=$('video');
-$('.watch').onclick=()=>{dialog.showModal();video.play().catch(()=>{})};
+const dialog=$('#film'),video=$('#film video');
+$('.watch').onclick=()=>{$('.sample video').pause();dialog.showModal();video.play().catch(()=>{})};
 $('#close').onclick=()=>dialog.close();dialog.onclick=e=>{if(e.target===dialog)dialog.close()};dialog.onclose=()=>video.pause();
 $('#menu').onclick=()=>$('#menu').setAttribute('aria-expanded',$('nav').classList.toggle('show'));
 $('nav').onclick=()=>{$('nav').classList.remove('show');$('#menu').setAttribute('aria-expanded','false')};
@@ -48,9 +48,9 @@ sel.add(new Option('Founding Platinum · £3,490','Founding Platinum'));$$('[dat
 const form=$('#builder');form.elements.Name.oninput=e=>$('#preview').textContent=e.target.value||'Consultant profile';
 for(let [name,tone,bg] of [['Graphite','#151515','#e9e9e9'],['Teal','#005555','#ddf1ef'],['Navy','#182947','#e7eefb'],['Plum','#572343','#f5e9f2'],['Forest','#284821','#e9f1e6']]){
  const l=document.createElement('label');l.innerHTML='<input type="radio" name="Palette" value="'+name+'" '+(name==='Graphite'?'checked':'')+'>'+name;$('#colours').append(l);l.onchange=()=>{$('.palette').style.background=bg;$('.palette').style.setProperty('--tone',tone)}}
-for(let item of ['3D scenes','3D models','AR','Narration','Video','Pictures']){const l=document.createElement('label');l.className='asset';l.innerHTML=item+'<select name="'+item+'"><option>Undecided</option><option>Not needed</option><option>Commission</option><option>Licensed stock</option><option>I can provide</option></select>';$('#assets').append(l)}
+for(let item of ['3D diagnosis','3D procedure','AR','VR','Narration','Clinician film','AI avatar','Pictures']){const l=document.createElement('label');l.className='asset';l.innerHTML=item+'<select name="'+item+'"><option>Undecided</option><option>Not needed</option><option>Commission</option><option>Licensed stock</option><option>I can provide</option></select>';$('#assets').append(l)}
 const briefText=()=>Array.from(new FormData(form)).filter(([k,v])=>v.trim()&&v!='Undecided').map(([k,v])=>k+'  /  '+(k==='Package'?sel.selectedOptions[0].textContent:v)).join('\n\n');
 form.onsubmit=e=>{e.preventDefault();let url='mailto:nity@uroref.com?subject=UroRef%20Studio%20website%20brief&body='+encodeURIComponent(briefText());$('#notice').textContent=url.length>1900?'For a longer brief, use Save brief and attach the file to an email to nity@uroref.com.':'Send from your email app. If it didn’t open, save the brief and email it to nity@uroref.com.';if(url.length<=1900)location.href=url};
 $('#save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([briefText()],{type:'text/plain;charset=utf-8'}));a.download='Studio-brief.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
-function linkedFilm(){if(location.hash==='#film'&&!dialog.open){dialog.showModal();video.play().catch(()=>{});}}
+function linkedFilm(){if(location.hash==='#film'&&!dialog.open){$('.sample video').pause();dialog.showModal();video.play().catch(()=>{});}}
 window.addEventListener('hashchange',linkedFilm);linkedFilm();

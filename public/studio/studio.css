@@ -39,3 +39,4 @@
 @media(min-width:781px) and (max-width:1050px){nav{font-size:13px;gap:15px}.bar .brand{font-size:18px}.bar>.pill{padding:10px 12px}.qrrow img{width:84px}.qrrow{gap:12px}}
 @media(max-width:780px){#welcome .twocol,.modelgrid{grid-template-columns:minmax(0,1fr);gap:30px}#scenes{display:flex;width:100%;align-items:stretch;border-radius:26px;padding:4px}#scenes button{flex:1;padding:9px 3px;font-size:clamp(12px,3vw,14px);line-height:1.25}#viewer{max-width:min(100%,47svh);margin:auto}.stage{margin-top:8px}.qrrow img{display:none}.sceneCopy h3{margin:13px 0}.sample .caption,#hint{font-size:13px}.launch{padding:24px}}
 .timeline[hidden]{display:none}
+.identity{gap:clamp(15px,2vw,30px)}.identity img{border-radius:16px;width:clamp(98px,11vw,158px);height:auto;aspect-ratio:4/5;flex:none}.identity b{font-size:clamp(16px,1.4vw,21px)}@media(max-width:380px){.identity img{width:82px}.identity .plain{font-size:14px}}

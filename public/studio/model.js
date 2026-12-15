@@ -35,17 +35,17 @@ function ready(node){
 function flat(i,token){
  if(token!==version)return;model=false;
  const node=media=document.createElement('video'),[key,,,,,,alt]=examples[i];
- node.loop=true;node.muted=true;node.playsInline=true;node.preload='auto';node.poster=key+'.jpg';
+ node.loop=true;node.muted=true;node.playsInline=true;node.preload='auto';node.poster=key+'.jpg?v=6';
  node.setAttribute('aria-label',alt);node.onloadeddata=()=>ready(node);
  node.onerror=()=>{if(media===node){hint.textContent='Still illustration · Animation unavailable';$('.timeline').hidden=true}};
- node.src=key+'.mp4';view.replaceChildren(node);
+ node.src=key+'.mp4?v=6';view.replaceChildren(node);
 }
 let supports;
 async function load(i){
  const token=++version,[key,,,,,,alt]=examples[i];
  run(false);loaded=false;media=null;play.disabled=seek.disabled=$('#restart').disabled=true;seek.value=0;
  $('.timeline').hidden=false;hint.textContent='Loading illustration…';
- const img=document.createElement('img');img.src=key+'.jpg';img.alt=alt;view.replaceChildren(img);
+ const img=document.createElement('img');img.src=key+'.jpg?v=6';img.alt=alt;view.replaceChildren(img);
  try{
   if(supports===undefined){
    const ctx=document.createElement('canvas').getContext('webgl2');supports=!!ctx;ctx?.getExtension('WEBGL_lose_context')?.loseContext()
@@ -54,12 +54,12 @@ async function load(i){
   await import('./model-viewer.min.js');
   if(token!==version)return;
   const node=media=document.createElement('model-viewer');model=true;
-  for(const [k,v] of Object.entries({'camera-controls':'','camera-orbit':'6deg 85deg auto',ar:'','ar-modes':'webxr scene-viewer quick-look','touch-action':'pan-y','interaction-prompt':'none',poster:key+'.jpg',loading:'eager',exposure:'1.17',alt})) node.setAttribute(k,v);
+  for(const [k,v] of Object.entries({'camera-controls':'','camera-orbit':'6deg 85deg auto',ar:'','ar-modes':'webxr scene-viewer quick-look','touch-action':'pan-y','interaction-prompt':'none',poster:key+'.jpg?v=6',loading:'eager',exposure:'1.17',alt})) node.setAttribute(k,v);
   const ar=document.createElement('button');ar.textContent='View in AR';ar.className='pill';ar.slot='ar-button';node.append(ar);
   node.addEventListener('load',()=>{if(media===node)ready(node)});
   node.addEventListener('error',()=>{if(media===node)flat(i,token)});
   node.addEventListener('ar-status',e=>{if(e.detail.status==='failed')hint.textContent='AR unavailable here · Use the on-screen model'});
-  node.src=key+'.glb';view.replaceChildren(node);
+  node.src=key+'.glb?v=6';view.replaceChildren(node);
   setTimeout(()=>{if(media===node&&!loaded)flat(i,token)},10000)
  }catch(err){flat(i,token)}
 }
@@ -69,7 +69,7 @@ function select(i,update){
  $('#topic').textContent=topic;$('#question').textContent=q;$('#explain').textContent=explain;$('#ask').textContent='“'+ask+'”';
  $('#read').href=read;$('#read').textContent=i===2?'Read the NHS leaflet (PDF)':'Read the NHS guide';
  if(update){history.replaceState(null,'','?demo='+key+'#lab');auto=!reduce;load(i)}
- else{view.firstElementChild.src=key+'.jpg';view.firstElementChild.alt=alt}
+ else{view.firstElementChild.src=key+'.jpg?v=6';view.firstElementChild.alt=alt}
 }
 buttons.forEach((btn,i)=>btn.onclick=()=>select(i,true));
 $('#openLaser').onclick=e=>{if(e.ctrlKey||e.metaKey)return;e.preventDefault();select(2,true);$('#lab').scrollIntoView();buttons[2].focus({preventScroll:true})};

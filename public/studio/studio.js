@@ -24,7 +24,7 @@ function show(step=0,focus=true){
    hospitals.forEach(([name,city],i)=>btn(name+' · '+city,()=>{clinic=i;show(1)}));btn('I’d like to speak to the secretary',()=>show(3));
    lesson.textContent='Each choice leads to the relevant provider or secretary.'}
   if(step===1){title(h);para('How will you pay?');['I have insurance','I’m paying for myself'].forEach((x,i)=>btn(x,()=>{funding=i;show(2)}));back(0,'Change provider');lesson.textContent='The next step changes with the patient’s answer.'}
-  if(step===2){title(funding?'Ask about fees':'Check your cover');para(funding?'Ask the hospital for the consultation fee and any separate charges.':'Check the insurer list on the practice site, then confirm cover for this consultant and hospital with your insurer.');if(!funding)link('View practice and insurers','https://omarshareefurology.co.uk/');link(h+' · Consultant profile',url);back(1);back(0,'Start again');lesson.textContent='These links open the real provider sites. The demo never books an appointment.'}
+  if(step===2){title(funding?'Ask about fees':'Check your cover');para(funding?'Ask the hospital for the consultation fee and any separate charges.':'Check with your insurer that your policy covers this consultant and hospital. Use the example links below, then return here to book.');if(!funding){const a=add('a','Check insurer links');a.href='#insurers'}link(h+' · Consultant profile',url);back(1);back(0,'Start again');lesson.textContent='These links open the real provider sites. The demo never books an appointment.'}
   if(step===3){title('Speak to the practice');para('Find the secretary’s details on the practice website.');link('Visit the practice website','https://omarshareefurology.co.uk/');back(0);lesson.textContent='A telephone route stays available alongside online booking.'}
  }
  if(focus){const h3=trial.querySelector('h3');h3.tabIndex=-1;h3.focus({preventScroll:true})}
@@ -38,19 +38,29 @@ let current=0;
 function gotoSlide(i){i=(i+slides.length)%slides.length;reel.scrollTo({left:slides[i].offsetLeft-slides[0].offsetLeft,behavior:reduce?'instant':'smooth'})}
 function position(){current=Math.min(slides.length-1,Math.round(reel.scrollLeft/(slides[1].offsetLeft-slides[0].offsetLeft)));$('.reel output').value='0'+(current+1)+' / 06';$('.reel hr').style.background='linear-gradient(to right,#111 '+(current+1)*100/6+'%,#ddd 0)'}
 $$('.reel button').forEach((b,i)=>b.onclick=()=>gotoSlide(current+(i?1:-1)));reel.onscroll=position;reel.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();gotoSlide(current+(e.key==='ArrowRight'?1:-1))}};position();
-const plans=[['Bronze','990','One long page',1,1,''],['Silver','1,890','Up to 6 pages',2,2,''],['Gold','2,990','Up to 12 pages',2,4,'Maintenance course*'],['Platinum','4,990','Up to 20 pages',3,6,'Course*, booking links, reviews and bot controls']];
+const plans=[['Bronze','990','One long page',1,1,''],['Silver','1,890','Up to 6 pages',2,2,''],['Gold','2,990','Up to 12 pages',2,4,'Maintenance course*'],['Platinum','4,990','Up to 20 pages',3,6,'Maintenance course*']];
+const sitesByTier={Bronze:'One page with your biography, specialties, clinic details and a secretary contact link.',Silver:'Separate pages for your profile, conditions, procedures, locations, fees and contact details.',Gold:'Room for a treatment library, patient FAQs and individual clinic pages.',Platinum:'A symptom finder, hospital booking routes, insurer links, reviews and bot controls.'};
 const offers=[['Annual care plan','£290 a year'],['QR clinic cards','£150'],['Easy read mode','£290'],['PubMed updates','£190'],['Second language','From £390'],['Google profile and structured data','£190'],['Matching stationery','£190'],['Aftercare timelines','£150 each']];
 for(let [k,v] of offers)$('#extras').insertAdjacentHTML('beforeend','<div><span>'+k+'</span><b>'+v+'</b></div>');
 const sel=$('#package');for(let [tier,price,pages,r,s,extra] of plans){
- sel.add(new Option(tier+' · £'+price,tier));$('#plans').insertAdjacentHTML('beforeend','<article class="plan"><h3>'+tier+'</h3><b>£'+price+'</b><p>'+pages+'<br>'+r+' revision round'+(r>1?'s':'')+'<br>'+s+' support session'+(s>1?'s':'')+'<br>'+extra+'</p><a class="plain" data-tier="'+tier+'" href="#brief">Choose '+tier+'</a></article>')}
+ sel.add(new Option(tier+' · £'+price,tier));$('#plans').insertAdjacentHTML('beforeend','<article class="plan"><h3>'+tier+'</h3><b>£'+price+'</b><div class="use">'+sitesByTier[tier]+'</div><p>'+pages+'<br>'+r+' revision round'+(r>1?'s':'')+'<br>'+s+' support session'+(s>1?'s':'')+'<br>'+extra+'</p><a class="plain" data-tier="'+tier+'" href="#brief">Choose '+tier+'</a></article>')}
 $('#plans').insertAdjacentHTML('afterend','<p style="font-size:14px;margin:15px 0 25px">* Three hours of recorded training are planned. We confirm availability before agreement.</p>');
 sel.add(new Option('Founding Platinum · £3,490','Founding Platinum'));$$('[data-tier]').forEach(a=>a.onclick=()=>sel.value=a.dataset.tier);
 const form=$('#builder');form.elements.Name.oninput=e=>$('#preview').textContent=e.target.value||'Consultant profile';
 for(let [name,tone,bg] of [['Graphite','#151515','#e9e9e9'],['Teal','#005555','#ddf1ef'],['Navy','#182947','#e7eefb'],['Plum','#572343','#f5e9f2'],['Forest','#284821','#e9f1e6']]){
  const l=document.createElement('label');l.innerHTML='<input type="radio" name="Palette" value="'+name+'" '+(name==='Graphite'?'checked':'')+'>'+name;$('#colours').append(l);l.onchange=()=>{$('.palette').style.background=bg;$('.palette').style.setProperty('--tone',tone)}}
-for(let item of ['3D diagnosis','3D procedure','AR','VR','Narration','Clinician film','AI avatar','Pictures']){const l=document.createElement('label');l.className='asset';l.innerHTML=item+'<select name="'+item+'"><option>Undecided</option><option>Not needed</option><option>Commission</option><option>Licensed stock</option><option>I can provide</option></select>';$('#assets').append(l)}
+for(let item of ['Hospital links','Insurer logos','3D diagnosis','3D procedure','AR','VR','Narration','Clinician film','AI avatar','Pictures']){const l=document.createElement('label');l.className='asset';l.innerHTML=item+'<select name="'+item+'"><option>Undecided</option><option>Not needed</option><option>Commission</option><option>Licensed stock</option><option>I can provide</option></select>';$('#assets').append(l)}
 const briefText=()=>Array.from(new FormData(form)).filter(([k,v])=>v.trim()&&v!='Undecided').map(([k,v])=>k+'  /  '+(k==='Package'?sel.selectedOptions[0].textContent:v)).join('\n\n');
 form.onsubmit=e=>{e.preventDefault();let url='mailto:nity@uroref.com?subject=UroRef%20Studio%20website%20brief&body='+encodeURIComponent(briefText());$('#notice').textContent=url.length>1900?'For a longer brief, use Save brief and attach the file to an email to nity@uroref.com.':'Send from your email app. If it didn’t open, save the brief and email it to nity@uroref.com.';if(url.length<=1900)location.href=url};
 $('#save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([briefText()],{type:'text/plain;charset=utf-8'}));a.download='Studio-brief.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 function linkedFilm(){if(location.hash==='#film'&&!dialog.open){$('.sample video').pause();dialog.showModal();video.play().catch(()=>{});}}
 window.addEventListener('hashchange',linkedFilm);linkedFilm();
+
+(()=>{
+ const belt=$('.belt'),track=$('.track'),hold=$('#hold');
+ const copy=$('.logos').cloneNode(true);copy.setAttribute('aria-hidden','true');
+ copy.querySelectorAll('a').forEach(a=>a.tabIndex=-1);track.append(copy);
+ function pause(v){belt.classList.toggle('still',v);hold.textContent=v?'Animate logos':'Pause logos'}
+ pause(reduce);hold.onclick=()=>pause(!belt.classList.contains('still'));
+ belt.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))pause(true)});
+})();

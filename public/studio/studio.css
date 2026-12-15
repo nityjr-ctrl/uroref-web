@@ -40,3 +40,29 @@
 @media(max-width:780px){#welcome .twocol,.modelgrid{grid-template-columns:minmax(0,1fr);gap:30px}#scenes{display:flex;width:100%;align-items:stretch;border-radius:26px;padding:4px}#scenes button{flex:1;padding:9px 3px;font-size:clamp(12px,3vw,14px);line-height:1.25}#viewer{max-width:min(100%,47svh);margin:auto}.stage{margin-top:8px}.qrrow img{display:none}.sceneCopy h3{margin:13px 0}.sample .caption,#hint{font-size:13px}.launch{padding:24px}}
 .timeline[hidden]{display:none}
 .identity{gap:clamp(15px,2vw,30px)}.identity img{border-radius:16px;width:clamp(98px,11vw,158px);height:auto;aspect-ratio:4/5;flex:none}.identity b{font-size:clamp(16px,1.4vw,21px)}@media(max-width:380px){.identity img{width:82px}.identity .plain{font-size:14px}}
+.identity>div{font-size:clamp(14px,1.2vw,18px);color:#ccc}.identity b,.identity a{color:white}.identity .plain{margin-top:6px}.endhero i{margin:0 5px 3px}@media(max-width:420px){.endhero{font-size:clamp(10px,2.84vw,12px)}}
+footer span{text-align:center;font-size:13px;line-height:1.65;color:#aaa}@media(max-width:780px){footer span{text-align:left}}
+#included{padding-bottom:0}
+#included .bound{border-bottom:1px solid #d2d2d3;padding-bottom:clamp(54px,6vw,110px)}
+.scope-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;margin:52px 0 32px}
+.scope-grid .tag{color:#666;margin-bottom:19px}.scope-grid h3{font-size:clamp(25px,2.1vw,36px)}
+.scope-grid p,#insurers p{font-size:clamp(16px,1.24vw,20px)}
+.incl-end,.belt-note{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.incl-end span{font-size:15px;color:#555}
+#insurers{margin-top:clamp(55px,6vw,116px)}
+#insurers h3{margin-top:22px;font-size:clamp(35px,3.6vw,62px)}
+#insurers p{max-width:67ch}
+.belt{position:relative;overflow:hidden;margin:30px 0 16px;border-radius:18px;background:white}
+.track{display:flex;min-width:960px;animation:travel 35s linear infinite;width:max(100%,960px)}
+.logos{flex:0 0 100%;display:flex;align-items:center;justify-content:space-around}
+.logos a{display:grid;place-items:center;min-height:112px;width:16.66%;padding:12px;outline-offset:-5px}
+.logos img{max-height:50px;max-width:100%;width:auto;object-fit:contain;filter:grayscale(1);transition:filter .2s}
+.logos a:is(:hover,:focus-visible) img{filter:none}
+.belt:is(:hover,:focus-within) .track{animation-play-state:paused}
+@keyframes travel{to{transform:translateX(-100%)}}
+.still .track{animation:none;width:100%;min-width:0}.still .logos{flex-wrap:wrap}.still .logos+.logos{display:none}
+.belt-note{justify-content:space-between;gap:10px}.belt-note button{font-size:14px}
+.plan .use{font-size:16px;line-height:1.48;letter-spacing:-.02em;padding-bottom:17px;margin-bottom:17px;border-bottom:1px solid #c6c6c7}
+@media(max-width:950px){.still .logos a{width:33.33%;min-height:86px}.logos img{max-height:43px}.plan .use{font-size:14px}}
+@media(max-width:780px){.scope-grid{grid-template-columns:1fr;gap:28px;margin:38px 0 27px}.scope-grid .tag{margin-bottom:10px}.scope-grid p{margin-top:9px}.incl-end{gap:12px}.belt{margin-top:22px}.logos a{min-height:90px}.track{width:780px;min-width:780px}#insurers .caption{font-size:14px}.plan .use{line-height:1.42}.still .logos a{padding:10px}.still .logos img{max-height:36px}}
+@media(max-width:460px){#plans{grid-template-columns:1fr;gap:14px}.plan{padding:25px}.plan b{font-size:39px}.plan h3{font-size:23px}.plan .use,.plan p,.plan a{font-size:16px}.plan p{margin-bottom:19px}}

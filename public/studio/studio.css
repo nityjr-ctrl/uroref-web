@@ -182,3 +182,4 @@ nav{gap:clamp(14px,1.9vw,45px);font-size:clamp(11px,.83vw,14px);text-transform:u
 @media(max-width:380px){.brand a{gap:5px}.brand i{margin:0}.brand{font-size:17px}.bar>.pill{padding:10px}#menu{margin-left:9px}.bar .brand img{width:21px}.category-line{font-size:9px}h1{font-size:7.8vw}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(min-width:781px) and (max-width:920px){.bar nav{gap:9px}.bar .brand{font-size:16px;gap:4px}.bar nav a{font-size:9px}.bar .brand img{width:24px}.bar>.pill{font-size:11px;padding:12px 10px}}@media(max-width:360px){.bar .brand{font-size:15px}.bar>.pill{font-size:11px}#menu{margin-left:6px}}
+.paper .found p,.paper .found .tag{color:#fff}.paper .found a{color:#111;background:#fff}

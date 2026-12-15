@@ -1,0 +1,1550 @@
+<!doctype html>
+<html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your website brief · UroRef Studio</title><meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1100px;padding:0 5vw 60px;background:#101111;color:#fafaf7;font:16px/1.5 Arial,sans-serif;letter-spacing:-.015em}
+header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:25px 0;border-bottom:1px solid #454646}header a{font-size:21px;text-decoration:none;letter-spacing:-1px}
+a,button{color:inherit;cursor:pointer;text-underline-offset:4px}button,.btn,select,.option{font:inherit;background:transparent;color:inherit;border:1px solid #575858;border-radius:26px;padding:12px 20px;min-height:50px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:12px}
+button:hover,.option:hover{border-color:white}.primary,.option:has(:checked){background:#f7f7f3;color:#111}
+main{display:grid;grid-template-columns:29% 1fr;gap:7%;margin-top:50px}select{width:100%;text-overflow:ellipsis;background:#181919}
+p,small,summary,#count{color:#c6c8c7}summary{cursor:pointer;padding:12px 0}h1{font-size:clamp(30px,4vw,54px);line-height:1.08;letter-spacing:-.05em;font-weight:500;margin:16px 0 22px;outline:none}
+progress{width:100%;accent-color:#a4ded1;height:7px}#count,b.k{font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+input:not([type=radio],[type=checkbox]),textarea,pre{width:100%;font:inherit;color:white;background:#1b1d1d;border:1px solid #595959;border-radius:12px;padding:16px;margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.option{cursor:pointer;justify-content:start;border-radius:12px;padding:13px 15px}input:is([type=checkbox],[type=radio]){margin:0;width:20px;height:20px;accent-color:#165c51;flex:none}
+.grid{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
+nav{margin-top:25px}.link{border:none;padding:6px 0;text-decoration:underline;text-underline-offset:4px}#voice{border-top:1px solid #444;margin-top:30px}audio{max-width:100%}#error{color:#ffc9b9}aside,section{min-width:0}#sample{padding:24px;border-radius:12px;margin-top:12px;font-size:24px}
+@media(max-width:720px){main{display:block;margin-top:16px}header{padding:15px 0}aside p{margin:6px 0;font-size:14px}aside details{margin-bottom:10px}header a{font-size:18px}#count{margin-top:12px}.option{min-height:48px}h1{margin:10px 0 15px}.grid{gap:6px}nav{margin-top:14px}}
+.skip{position:absolute;top:-100px;left:12px;padding:12px;background:white;color:black;z-index:10}.skip:focus{top:10px}</style>
+<body><a class="skip" href="#main-content">Skip to content</a>
+<header><a href="https://uroref.com/studio/"><strong>UroRef</strong> / Studio</a><a href="#voice" id="talk">Rather talk? ↘</a></header>
+<p><strong>No patient information or passwords.</strong> Please leave out patient photos too.</p>
+<main id="main-content"><aside><select aria-label="Go to section" id="jump"></select>
+<p id="status" role="status"></p>
+<details><summary>About your draft</summary>Only your name, email, specialty and three confirmations are required. Answers stay in this browser until cleared. Use a private device. Audio is separate and disappears on reload.<br><button class="link" id="clear">Clear this draft</button></details>
+</aside>
+<section><div id="count"></div><progress aria-label="Position in brief"></progress>
+<form id="step"><h1 tabindex="-1"></h1><div id="fields"></div><div id="error" role="alert"></div>
+<nav><button type="button" id="back">Back</button><button class="primary" id="next">Continue →</button></nav></form>
+<div class="row"><button class="link" id="skip">Next section</button><button class="link" id="quick">Go to final checks</button><button class="link" id="later">Finish later</button></div>
+<details id="voice"><summary>Say it instead · Send a voice note</summary>
+<p>I’ll listen personally to prepare your brief. No transcription, publication or reuse. Please don’t name or describe patients or include passwords.</p>
+<a class="btn primary" href="https://wa.me/447354596118">Open WhatsApp ↗</a>
+<p>Tell me who you are, where you work, how patients book and what you treat. What works on your site? Which sites do you like? How should patients feel? Mention any special features and your ideal launch date.</p>
+<button id="record">Record here · up to 3 min</button><p id="msg" role="status"></p><div id="clip"></div>
+<p><a href="mailto:nity@uroref.com?subject=Studio%20voice%20note">Email a voice note to nity@uroref.com</a></p></details>
+</section></main>
+<script>const sections=[
+ [
+  "Quick start",
+  [
+   [
+    "Your name, as it should appear",
+    "Short text",
+    [],
+    "Include your professional title."
+   ],
+   [
+    "Email",
+    "Short text",
+    [],
+    ""
+   ],
+   [
+    "Specialty",
+    "Tap one",
+    [
+     "Urology",
+     "Orthopaedics",
+     "General surgery",
+     "ENT",
+     "Gynaecology",
+     "Ophthalmology",
+     "Plastic surgery",
+     "Cardiology",
+     "Gastroenterology",
+     "Dermatology",
+     "Other"
+    ],
+    ""
+   ],
+   [
+    "Where are you now?",
+    "Tap one",
+    [
+     "Starting private practice",
+     "Established, no website",
+     "Have a website, want a new one",
+     "Have a website, want it improved"
+    ],
+    ""
+   ],
+   [
+    "Which package are you thinking of?",
+    "Tap one",
+    [
+     "Bronze £990",
+     "Silver £1,890",
+     "Gold £2,990",
+     "Platinum £4,990",
+     "Founding Platinum £3,490",
+     "Not sure, advise me"
+    ],
+    ""
+   ],
+   [
+    "How should I reach you?",
+    "Tap one",
+    [
+     "Email",
+     "WhatsApp",
+     "Phone call"
+    ],
+    "Best time to reach you"
+   ]
+  ]
+ ],
+ [
+  "You and your team",
+  [
+   [
+    "GMC number",
+    "Number",
+    [],
+    "With this, your hospital profile and current site, I can draft your practice details for you to check."
+   ],
+   [
+    "Sub-specialty interests",
+    "Short text",
+    [],
+    "In your own words"
+   ],
+   [
+    "Mobile number",
+    "Short text",
+    [],
+    "For project contact only, never published"
+   ],
+   [
+    "Who else should I speak to?",
+    "Short text",
+    [],
+    "Secretary or practice manager: name, email, phone"
+   ],
+   [
+    "Who approves the wording?",
+    "Tap one",
+    [
+     "Me",
+     "My secretary",
+     "Both"
+    ],
+    ""
+   ],
+   [
+    "Who approves the design?",
+    "Tap one",
+    [
+     "Me",
+     "Me and my partner or family",
+     "A practice manager"
+    ],
+    ""
+   ],
+   [
+    "How should the site refer to you?",
+    "Tap one",
+    [
+     "\"Mr Smith\" throughout",
+     "First name after the first mention",
+     "\"I\" and \"my\""
+    ],
+    ""
+   ],
+   [
+    "Languages you consult in",
+    "Tap any",
+    [
+     "English"
+    ],
+    "Other languages"
+   ]
+  ]
+ ],
+ [
+  "Your practice and current website",
+  [
+   [
+    "Practice or brand name",
+    "Short text",
+    [],
+    "Or \"just my own name\""
+   ],
+   [
+    "Current website",
+    "Link",
+    [],
+    "Skip if none"
+   ],
+   [
+    "What bothers you about it?",
+    "Tap any",
+    [
+     "Looks dated",
+     "Hard to update",
+     "Not found on Google",
+     "Looks like a template",
+     "Poor on a phone",
+     "Brings no enquiries",
+     "Wrong information",
+     "Other"
+    ],
+    ""
+   ],
+   [
+    "What must be kept?",
+    "Long text or Voice",
+    [],
+    "Pages, wording or images you like"
+   ],
+   [
+    "Who controls it now?",
+    "Tap one",
+    [
+     "I do",
+     "A previous designer",
+     "A hospital or group",
+     "Not sure"
+    ],
+    ""
+   ],
+   [
+    "Do you own a domain name?",
+    "Tap one",
+    [
+     "Yes (which one)",
+     "No, advise me",
+     "Not sure"
+    ],
+    ""
+   ],
+   [
+    "Can you get the logins?",
+    "Tap one",
+    [
+     "Yes",
+     "No",
+     "Not sure"
+    ],
+    "Don't type passwords here"
+   ],
+   [
+    "Do you use the domain for email?",
+    "Tap one",
+    [
+     "Yes",
+     "No",
+     "Not sure"
+    ],
+    ""
+   ],
+   [
+    "Do you have a logo?",
+    "Tap one",
+    [
+     "Yes, I'll email it",
+     "No, I'd like one",
+     "No, my name is enough"
+    ],
+    ""
+   ],
+   [
+    "What should the site do for you?",
+    "Tap any",
+    [
+     "More private patients",
+     "The right kind of patient",
+     "Fewer phone calls to the secretary",
+     "Look credible to GPs",
+     "Explain procedures",
+     "Replace a site I'm embarrassed by"
+    ],
+    ""
+   ]
+  ]
+ ],
+ [
+  "Where you see patients",
+  [
+   [
+    "Hospital or clinic name",
+    "Short text",
+    [],
+    "We’ll confirm the address with you."
+   ],
+   [
+    "Private or NHS?",
+    "Tap one",
+    [
+     "Private",
+     "NHS",
+     "Both"
+    ],
+    ""
+   ],
+   [
+    "Your profile page there",
+    "Link",
+    [],
+    "Hospital profile or booking link"
+   ],
+   [
+    "How do patients book here?",
+    "Tap one",
+    [
+     "Hospital booking line",
+     "My secretary",
+     "Online diary",
+     "Hospital website"
+    ],
+    ""
+   ],
+   [
+    "Clinic days",
+    "Tap any",
+    [
+     "Mon morning",
+     "Mon afternoon",
+     "Mon evening",
+     "Tue morning",
+     "Tue afternoon",
+     "Tue evening",
+     "Wed morning",
+     "Wed afternoon",
+     "Wed evening",
+     "Thu morning",
+     "Thu afternoon",
+     "Thu evening",
+     "Fri morning",
+     "Fri afternoon",
+     "Fri evening",
+     "Sat morning",
+     "Sat afternoon",
+     "Sat evening"
+    ],
+    ""
+   ],
+   [
+    "Show clinic days on the site?",
+    "Tap one",
+    [
+     "Yes",
+     "No, they change too often"
+    ],
+    ""
+   ],
+   [
+    "Show your NHS base?",
+    "Tap one",
+    [
+     "Yes, with a GP referral note",
+     "No"
+    ],
+    ""
+   ],
+   [
+    "Video or telephone consultations?",
+    "Tap any",
+    [
+     "Video",
+     "Telephone",
+     "Neither"
+    ],
+    ""
+   ],
+   [
+    "Areas your patients come from",
+    "Short text",
+    [],
+    "Towns and counties, for Google"
+   ],
+   [
+    "Parking, access or directions worth mentioning",
+    "Long text or Voice",
+    [],
+    ""
+   ]
+  ]
+ ],
+ [
+  "What you treat and who you want to reach",
+  [
+   [
+    "Who do you see?",
+    "Tap any",
+    [
+     "Adults",
+     "Children",
+     "Both"
+    ],
+    ""
+   ],
+   [
+    "Top five conditions to be found for",
+    "Short text ×5",
+    [],
+    "One condition per box"
+   ],
+   [
+    "Procedures you want more of",
+    "Short text or Voice",
+    [],
+    "Work you enjoy or want to be known for"
+   ],
+   [
+    "Anything you don't do, or don't want enquiries about",
+    "Short text",
+    [],
+    "This helps patients choose the right service."
+   ],
+   [
+    "Types of patient",
+    "Tap any",
+    [
+     "Self-pay",
+     "Insured",
+     "International",
+     "Medico-legal",
+     "Second opinions"
+    ],
+    ""
+   ],
+   [
+    "The three questions patients ask you most",
+    "Long text or Voice",
+    [],
+    "These become the FAQ"
+   ],
+   [
+    "What do patients most often misunderstand?",
+    "Long text or Voice",
+    [],
+    "These become the explainers and 3D models"
+   ],
+   [
+    "What do you want a patient to feel after reading?",
+    "Tap any",
+    [
+     "Reassured",
+     "Informed",
+     "Confident to book",
+     "That I'm the specialist for this"
+    ],
+    ""
+   ],
+   [
+    "Anything you'd like to be known for",
+    "Long text or Voice",
+    [],
+    "A technique, a service, a way of working"
+   ]
+  ]
+ ],
+ [
+  "Booking and enquiries",
+  [
+   [
+    "How do patients book today?",
+    "Tap any",
+    [
+     "Through my secretary",
+     "Through the hospital",
+     "Online diary",
+     "Not set up yet"
+    ],
+    ""
+   ],
+   [
+    "Phone number to publish",
+    "Short text",
+    [],
+    "And whose phone it is"
+   ],
+   [
+    "Hours the phone is answered",
+    "Short text",
+    [],
+    "Shown beside the number"
+   ],
+   [
+    "Email to publish",
+    "Short text",
+    [],
+    "Or \"form only, no visible email\""
+   ],
+   [
+    "Where should website enquiries go?",
+    "Short text",
+    [],
+    "You can add a second email address as a backup."
+   ],
+   [
+    "Practice software",
+    "Tap one",
+    [
+     "None",
+     "Semble",
+     "Meddbase",
+     "DGL",
+     "Healthcode",
+     "Carebit",
+     "WriteUpp",
+     "Other",
+     "Not sure"
+    ],
+    ""
+   ],
+   [
+    "Do you need a GP referral?",
+    "Tap one",
+    [
+     "Always",
+     "Preferred",
+     "Not needed"
+    ],
+    ""
+   ],
+   [
+    "WhatsApp button?",
+    "Tap one",
+    [
+     "Yes (number)",
+     "No"
+    ],
+    ""
+   ],
+   [
+    "How quickly are enquiries answered?",
+    "Tap one",
+    [
+     "Same day",
+     "Within 2 working days",
+     "I'd rather not promise"
+    ],
+    ""
+   ],
+   [
+    "What should the site say to someone who is unwell now?",
+    "Tap one",
+    [
+     "Standard wording: call 999, 111 or attend A&E",
+     "My own wording"
+    ],
+    ""
+   ],
+   [
+    "A call button that stays on screen on phones?",
+    "Tap one",
+    [
+     "Yes",
+     "No"
+    ],
+    ""
+   ]
+  ]
+ ],
+ [
+  "Insurers and fees",
+  [
+   [
+    "Insurers that recognise you",
+    "Tap any",
+    [
+     "Bupa",
+     "AXA Health",
+     "Aviva",
+     "Vitality",
+     "Cigna",
+     "WPA",
+     "Healix",
+     "Allianz",
+     "Others"
+    ],
+    ""
+   ],
+   [
+    "Are you fee-assured with any of them?",
+    "Tap any",
+    [
+     "Bupa",
+     "AXA Health",
+     "Aviva",
+     "Vitality",
+     "Cigna",
+     "WPA",
+     "Healix",
+     "Allianz",
+     "Others"
+    ],
+    ""
+   ],
+   [
+    "Show fees on the site?",
+    "Tap one",
+    [
+     "Yes, exact",
+     "Yes, \"from\" prices",
+     "No, on enquiry"
+    ],
+    ""
+   ],
+   [
+    "New consultation fee",
+    "Number",
+    [],
+    ""
+   ],
+   [
+    "Follow-up fee",
+    "Number",
+    [],
+    ""
+   ],
+   [
+    "Self-pay packages",
+    "Tap one",
+    [
+     "Set by the hospital (link)",
+     "Set by me",
+     "None"
+    ],
+    ""
+   ],
+   [
+    "How do patients pay?",
+    "Tap any",
+    [
+     "Card",
+     "Bank transfer",
+     "Through the hospital",
+     "Invoice"
+    ],
+    ""
+   ],
+   [
+    "Your PHIN profile",
+    "Link",
+    [],
+    "We can compare your website fees with your profile."
+   ],
+   [
+    "Cancellation or missed appointment policy",
+    "Long text",
+    [],
+    ""
+   ]
+  ]
+ ],
+ [
+  "Credentials and reviews",
+  [
+   [
+    "Qualifications, as they should appear",
+    "Short text",
+    [],
+    "For example \"MBChB (Hons), FRCS (Urol)\""
+   ],
+   [
+    "Consultant since",
+    "Number",
+    [],
+    "Year"
+   ],
+   [
+    "NHS post and trust",
+    "Short text",
+    [],
+    "Current trust name"
+   ],
+   [
+    "Current roles",
+    "Long text",
+    [],
+    "Current only, with start year. Past roles go in a separate box"
+   ],
+   [
+    "Memberships",
+    "Tap any",
+    [
+     "Royal College of Surgeons",
+     "Royal College of Physicians",
+     "Other"
+    ],
+    ""
+   ],
+   [
+    "Awards",
+    "Long text",
+    [],
+    "Each with year and awarding body"
+   ],
+   [
+    "Publications",
+    "Tap one",
+    [
+     "None",
+     "I'll pick my top five",
+     "Pull them from PubMed (ORCID or name as published)"
+    ],
+    ""
+   ],
+   [
+    "Teaching and training roles",
+    "Long text",
+    [],
+    ""
+   ],
+   [
+    "Press and media",
+    "Link",
+    [],
+    "Each with a date"
+   ],
+   [
+    "Interests to declare",
+    "Long text",
+    [],
+    "Industry or device company links"
+   ],
+   [
+    "Doctify profile",
+    "Link",
+    [],
+    "And: free or paid plan? This decides what can be displayed"
+   ],
+   [
+    "Google Business Profile",
+    "Tap one",
+    [
+     "Have one (link)",
+     "Need one",
+     "Not sure"
+    ],
+    ""
+   ],
+   [
+    "Other review sites",
+    "Link",
+    [],
+    "iWantGreatCare, Top Doctors"
+   ],
+   [
+    "Help asking patients for reviews?",
+    "Tap one",
+    [
+     "Yes, QR cards for clinic",
+     "No"
+    ],
+    ""
+   ]
+  ]
+ ],
+ [
+  "Look, feel and wording",
+  [
+   [
+    "Words that come to mind",
+    "Tap any",
+    [
+     "Calm",
+     "Reassuring",
+     "Modern",
+     "Warm",
+     "Precise",
+     "Premium",
+     "Friendly",
+     "Minimal",
+     "Bold",
+     "Traditional",
+     "High-tech",
+     "Discreet",
+     "Family",
+     "Academic",
+     "Elegant"
+    ],
+    ""
+   ],
+   [
+    "Words it should never be",
+    "Short text",
+    [],
+    ""
+   ],
+   [
+    "Three websites you like",
+    "Link ×3",
+    [],
+    "Each with \"what I like about it\". Need not be medical"
+   ],
+   [
+    "One website you dislike",
+    "Link",
+    [],
+    "And why. Often more useful than the likes"
+   ],
+   [
+    "Colour palette",
+    "Tap one",
+    [
+     "Graphite",
+     "Teal",
+     "Navy",
+     "Plum",
+     "Forest",
+     "My own mix"
+    ],
+    ""
+   ],
+   [
+    "Light or dark?",
+    "Tap one",
+    [
+     "Light",
+     "Dark",
+     "Either"
+    ],
+    ""
+   ],
+   [
+    "What should people see first?",
+    "Tap one",
+    [
+     "My face",
+     "My clinic",
+     "A 3D model",
+     "Words only"
+    ],
+    ""
+   ],
+   [
+    "Tone of voice",
+    "Tap one",
+    [
+     "Warm and plain",
+     "Formal",
+     "Academic",
+     "Brisk"
+    ],
+    ""
+   ],
+   [
+    "Who writes the words?",
+    "Tap one",
+    [
+     "I'll write them",
+     "You draft, I approve",
+     "A mix"
+    ],
+    ""
+   ],
+   [
+    "Existing leaflets or letters to adapt",
+    "Tap one",
+    [
+     "Yes, I'll email them",
+     "No"
+    ],
+    ""
+   ],
+   [
+    "Pages you want",
+    "Tap any",
+    [
+     "About",
+     "Conditions",
+     "Treatments",
+     "Fees",
+     "For GPs",
+     "Insurers",
+     "Locations",
+     "Reviews",
+     "Common questions",
+     "Research",
+     "News",
+     "Contact"
+    ],
+    ""
+   ],
+   [
+    "News or blog",
+    "Tap one",
+    [
+     "Never",
+     "A few times a year",
+     "Monthly"
+    ],
+    "Who writes it?"
+   ],
+   [
+    "Anything the site must not say",
+    "Long text",
+    [],
+    "Claims, comparisons, named competitors"
+   ]
+  ]
+ ],
+ [
+  "Premium features and add-ons",
+  [
+   [
+    "Interactive 3D model",
+    "Feature",
+    [
+     "Yes",
+     "Maybe, tell me more",
+     "No"
+    ],
+    "Which organ or device?"
+   ],
+   [
+    "Augmented reality",
+    "Feature",
+    [
+     "Yes",
+     "Maybe, tell me more",
+     "No"
+    ],
+    "Same model, or a different one?"
+   ],
+   [
+    "Step-by-step animation",
+    "Feature",
+    [
+     "Yes",
+     "Maybe, tell me more",
+     "No"
+    ],
+    "Which procedure? How many steps do you explain in clinic?"
+   ],
+   [
+    "Model built from scans",
+    "Feature",
+    [
+     "Yes",
+     "Maybe, tell me more",
+     "No"
+    ],
+    "Do you have permission to use anonymised scans for teaching? Please do not send scans here."
+   ],
+   [
+    "Patient explainer video",
+    "Feature",
+    [
+     "Yes",
+     "Maybe, tell me more",
+     "No"
+    ],
+    "With filming or without? Comfortable on camera: Yes · Voice only · No. Where would we film?"
+   ],
+   [
+    "Voice narration",
+    "Feature",
+    [
+     "Yes",
+     "Maybe, tell me more",
+     "No"
+    ],
+    "Your own voice or a generated one?"
+   ],
+   [
+    "Symptom finder",
+    "Feature",
+    [
+     "Yes",
+     "Maybe, tell me more",
+     "No"
+    ],
+    "Which symptoms bring patients to you?"
+   ],
+   [
+    "Booking links",
+    "Feature",
+    [
+     "Yes",
+     "Maybe, tell me more",
+     "No"
+    ],
+    "Covered in section 4"
+   ],
+   [
+    "Reviews",
+    "Feature",
+    [
+     "Yes",
+     "Maybe, tell me more",
+     "No"
+    ],
+    "Covered in section 8"
+   ],
+   [
+    "Bot and scraping protection",
+    "Feature",
+    [
+     "Yes",
+     "Maybe, tell me more",
+     "No"
+    ],
+    "Has your content been copied before?"
+   ],
+   [
+    "Easy read mode",
+    "Feature",
+    [
+     "Yes",
+     "Maybe, tell me more",
+     "No"
+    ],
+    ""
+   ],
+   [
+    "A second language",
+    "Feature",
+    [
+     "Yes",
+     "Maybe, tell me more",
+     "No"
+    ],
+    "Which? Who can check it?"
+   ],
+   [
+    "QR clinic cards",
+    "Feature",
+    [
+     "Yes",
+     "Maybe, tell me more",
+     "No"
+    ],
+    "Which conditions?"
+   ],
+   [
+    "Self-updating publications",
+    "Feature",
+    [
+     "Yes",
+     "Maybe, tell me more",
+     "No"
+    ],
+    "ORCID or name as published"
+   ],
+   [
+    "Aftercare timelines",
+    "Feature",
+    [
+     "Yes",
+     "Maybe, tell me more",
+     "No"
+    ],
+    "Which procedures?"
+   ],
+   [
+    "Matching stationery",
+    "Feature",
+    [
+     "Yes",
+     "Maybe, tell me more",
+     "No"
+    ],
+    "Email signature · Letterhead · Slide template"
+   ],
+   [
+    "Annual care plan",
+    "Feature",
+    [
+     "Yes",
+     "Maybe, tell me more",
+     "No"
+    ],
+    ""
+   ]
+  ]
+ ],
+ [
+  "Pictures and files",
+  [
+   [
+    "Professional portrait",
+    "Tap one",
+    [
+     "Have one",
+     "Need a photographer",
+     "Use what's on my hospital profile (with their permission)"
+    ],
+    ""
+   ],
+   [
+    "Photos of your clinic or theatre",
+    "Tap one",
+    [
+     "Have some",
+     "None",
+     "Not allowed where I work"
+    ],
+    ""
+   ],
+   [
+    "Is anyone else recognisable in them?",
+    "Tap one",
+    [
+     "No",
+     "Yes, and they've agreed",
+     "Not sure"
+    ],
+    ""
+   ],
+   [
+    "Logo files",
+    "Tap one",
+    [
+     "Will email",
+     "None"
+    ],
+    ""
+   ],
+   [
+    "Hospital and insurer logos",
+    "Tap one",
+    [
+     "I have permission",
+     "Use names in text only",
+     "Not sure"
+    ],
+    ""
+   ],
+   [
+    "Certificates or awards to show",
+    "Tap one",
+    [
+     "Yes",
+     "No"
+    ],
+    ""
+   ],
+   [
+    "How will you send files?",
+    "Tap one",
+    [
+     "Email",
+     "Shared folder link",
+     "WhatsApp"
+    ],
+    ""
+   ]
+  ]
+ ],
+ [
+  "Compliance checks",
+  [
+   [
+    "Are you registered with the ICO?",
+    "Tap one",
+    [
+     "Yes",
+     "No",
+     "Not sure"
+    ],
+    ""
+   ],
+   [
+    "Do you have a privacy policy?",
+    "Tap one",
+    [
+     "Yes (link)",
+     "No, I need one",
+     "Not sure"
+    ],
+    ""
+   ],
+   [
+    "Who receives and stores website enquiries?",
+    "Tap one",
+    [
+     "Me",
+     "My secretary",
+     "A practice company",
+     "Not sure"
+    ],
+    ""
+   ],
+   [
+    "Where do you practise privately?",
+    "Tap one",
+    [
+     "Only at registered hospitals",
+     "My own clinic (CQC number)",
+     "Not sure"
+    ],
+    ""
+   ],
+   [
+    "Complaints process",
+    "Tap one",
+    [
+     "Through the hospital",
+     "My own (link)",
+     "Not sure"
+    ],
+    ""
+   ],
+   [
+    "Visitor statistics",
+    "Tap one",
+    [
+     "Yes, without tracking cookies",
+     "No",
+     "Not sure"
+    ],
+    ""
+   ],
+   [
+    "Do your hospitals have rules about using their name or logo?",
+    "Tap one",
+    [
+     "Yes",
+     "No",
+     "Not sure"
+    ],
+    ""
+   ],
+   [
+    "Any prescription-only treatments you'd want named?",
+    "Long text",
+    [],
+    "You can answer “Not sure”."
+   ],
+   [
+    "Before-and-after pictures",
+    "Tap one",
+    [
+     "No",
+     "Yes, with written consent",
+     "Not sure"
+    ],
+    ""
+   ],
+   [
+    "Accessibility needs among your patients",
+    "Tap any",
+    [
+     "Large text",
+     "Easy read",
+     "Other languages",
+     "None in particular",
+     "Not sure"
+    ],
+    ""
+   ]
+  ]
+ ],
+ [
+  "Project, timing and invoicing",
+  [
+   [
+    "When would you like to launch?",
+    "Tap one",
+    [
+     "Within a month",
+     "1 to 3 months",
+     "No rush"
+    ],
+    ""
+   ],
+   [
+    "Is there a fixed date?",
+    "Short text",
+    [],
+    "A new clinic, a new hospital, leaving the NHS post"
+   ],
+   [
+    "How quickly can you give feedback on a draft?",
+    "Tap one",
+    [
+     "Within 2 days",
+     "Within a week",
+     "It may take me a while"
+    ],
+    ""
+   ],
+   [
+    "Best way to show you drafts",
+    "Tap one",
+    [
+     "A link to view on my phone",
+     "A short call",
+     "In person"
+    ],
+    ""
+   ],
+   [
+    "Who looks after the site after launch?",
+    "Tap one",
+    [
+     "Me",
+     "My secretary",
+     "You"
+    ],
+    ""
+   ],
+   [
+    "Would you like the weekend course?",
+    "Tap one",
+    [
+     "Yes",
+     "No",
+     "For my secretary"
+    ],
+    ""
+   ],
+   [
+    "Founding client offer",
+    "Tap one",
+    [
+     "Yes, name my practice and I'll give an honest review",
+     "No, keep me private"
+    ],
+    ""
+   ],
+   [
+    "A particular language or framework",
+    "Short text",
+    [],
+    "Leave blank for no preference"
+   ],
+   [
+    "Invoice to",
+    "Short text",
+    [],
+    "Name or company, and address"
+   ],
+   [
+    "Email for invoices",
+    "Short text",
+    [],
+    ""
+   ],
+   [
+    "VAT registered?",
+    "Tap one",
+    [
+     "Yes",
+     "No"
+    ],
+    ""
+   ],
+   [
+    "How did you hear about this?",
+    "Tap one",
+    [
+     "A colleague",
+     "Saw one of the sites",
+     "BAUS",
+     "Other"
+    ],
+    ""
+   ]
+  ]
+ ],
+ [
+  "Final step and consent",
+  [
+   [
+    "Anything else",
+    "Long text or Voice",
+    [],
+    ""
+   ],
+   [
+    "I have not included any patient information",
+    "Tick",
+    [],
+    ""
+   ],
+   [
+    "I have the right to use anything I send",
+    "Tick",
+    [],
+    ""
+   ],
+   [
+    "You may contact me about this project",
+    "Tick",
+    [],
+    ""
+   ]
+  ]
+ ]
+]</script><script>const $=s=>document.querySelector(s), box=$('#fields'),key='studio-brief-v1'
+let state={pos:0,answers:{},locations:1},list=[],recording,url,timer
+try{state=JSON.parse(localStorage.getItem(key))||state}catch{}
+const a=state.answers
+const plan=new URLSearchParams(location.search).get('plan')
+if(plan && !a['0-4']){const choice=sections[0][1][4][2].find(v=>v.startsWith(plan+' £'));if(choice)a['0-4']=[choice]}
+function save(){
+ try{localStorage.setItem(key,JSON.stringify(state));$('#status').textContent='Draft saved on this device.'}
+ catch{$('#status').textContent='Storage unavailable. Keep this page open.'}
+}
+function build(){
+ list=[]
+ sections.forEach(([title,rows],s)=>{
+  for(let c=0;c<(s===3?state.locations:1);c++)rows.forEach(([q,t,opts,h],j)=>{
+   list.push({s,c,j,q,t,opts,h,id:s+'-'+j+(c?'-'+c:'')})
+  })
+ })
+}
+build()
+sections.forEach(([title],s)=>$('#jump').add(new Option((s+1)+'. '+title,s)))
+function go(pos){
+ state.pos=Math.min(list.length,Math.max(0,pos));render();save()
+ window.scrollTo(0,0);$('h1').focus({preventScroll:true})
+}
+const index=s=>list.findIndex(r=>r.s===s)
+$('#jump').onchange=e=>go(index(+e.target.value))
+$('#clear').onclick=()=>{if(confirm('Erase the answers on this device?')){try{localStorage.removeItem(key)}catch{}location.replace(location.pathname)}}
+$('#back').onclick=()=>go(state.pos-1)
+$('#quick').onclick=()=>go(index(13))
+$('#later').onclick=()=>{save();$('#status').textContent+=' Return to this page in the same browser to resume. Save audio separately.';scrollTo(0,0)}
+$('#talk').onclick=()=>$('#voice').open=true
+function add(tag,text,parent=box){
+ const el=document.createElement(tag);el.textContent=text;parent.append(el);return el
+}
+function button(text,click){
+ const b=add('button',text);b.type='button';b.onclick=click;return b
+}
+function download(text){
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));link.download='Studio-brief.txt';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
+}
+function review(){
+ const text=list.map(({s,c,q,id})=>{
+ const v=[...(a[id]||[]),...(a[id+'x']||[])].filter(x=>x?.trim())
+ return v.length? (s===3?'Clinic '+(c+1)+' · ':'')+q+'\n'+v.join(' / '):''
+ }).filter(Boolean).join('\n\n')
+ add('p','Review your answers. Send the email from your own app. I’ll reply within two working days to arrange a call, then send a one-page scope for agreement.')
+ add('pre',text)
+ const href='mailto:nity@uroref.com?subject=Studio%20website%20brief&body='+encodeURIComponent(text)
+ button('Save a copy',()=>download(text))
+ if(href.length>1850)add('p','This brief is long. Save a copy and attach Studio-brief.txt to the email. Include any voice clip separately.')
+ const link=add('a',href.length>1850?'Open email to attach file':'Open email draft')
+ link.href=href.length>1850?'mailto:nity@uroref.com?subject=Studio%20website%20brief':href;link.className='btn primary'
+ add('p','Nothing is sent automatically. If your app doesn’t open, email your saved copy to nity@uroref.com.')
+}
+function render(){
+ const i=state.pos,r=list[i],s=r?.s??13
+ box.replaceChildren();$('#error').textContent=''
+ $('#jump').value=s
+ $('#count').textContent=r?'Section '+(s+1)+' of 14 · '+sections[s][0]+(s===3?' · Clinic '+(r.c+1):''):'Review'
+ $('progress').max=list.length;$('progress').value=i
+ $('#back').disabled=!i;$('#next').style.display=r?'':'none'
+ $('#quick').style.display=s===13?'none':''
+ $('#skip').style.display=s===13?'none':''
+ $('#skip').onclick=()=>go(index(s+1))
+ if(!r){$('h1').textContent='Your website brief';return review()}
+ let {q,t,opts,h,id,j,c}=r
+ const required=i<3||t==='Tick'
+ $('h1').textContent=q
+ $('#next').textContent=i===list.length-1?'Review →':'Continue →'
+ if(i===3)add('p','Ready to send a short brief? Choose “Go to final checks” below. All remaining questions are optional until the three confirmations.')
+ if(!i)add('p','Start with your name, email and specialty. You can skip the rest and go straight to the final checks.')
+ if(s===7&&!j)add('p','We only publish details we can verify.')
+ if(s===10&&!j)add('p','Email files separately to nity@uroref.com. Please never send patient photos.')
+ if(s===11)add('p','Draft for discussion only. We’ll check the wording together before publication.')
+ if(s===11&&!j){add('p','The ICO is the UK data protection regulator.');const ico=add('a','Open the ICO fee self-assessment');ico.href='https://ico.org.uk/for-organisations/data-protection-fee/self-assessment/';ico.target='_blank';ico.rel='noopener'}
+ if(id==='4-1'&&a['0-2']?.includes('Urology'))h='For example, kidney stones, prostate enlargement or urinary incontinence.'
+ if(t==='Tick')opts=['I confirm']
+ if(id==='7-4'&&a['0-2']?.includes('Urology'))opts=['BAUS','EAU','AUA',...opts]
+ add('p',(required?'Required':'Optional')+(t==='Tap any'?' · Choose any that apply':''))
+ function field(k,label,type='text',n=0){
+ const el=add(type==='area'?'textarea':'input','')
+ if(type==='area')el.rows=4;else el.type=type
+ if(type==='number'){el.min=0;el.step=q.includes('fee')?'0.01':'1'}
+ el.placeholder=label;el.setAttribute('aria-label',label);el.value=a[k]?.[n]||''
+ el.required=required&&k===id
+ if(i<2)el.autocomplete=i?'email':'name'
+ el.oninput=()=>{(a[k]??=[])[n]=el.value;save()}
+ }
+ if(opts.length){
+ const grid=add('div','');grid.className='grid'
+ const detail=add('div','')
+ function follow(){
+ detail.replaceChildren()
+ const v=a[id]?.[0]
+ if(q==='Colour palette'&&v){
+ const preview=add('div',a['0-0']?.[0]||'Your practice',detail);preview.id='sample'
+ preview.style.background=['#343536','#005555','#182947','#572343','#284821','#555'][opts.indexOf(v)]
+ }
+ if(t==='Feature'&&v&&v!=='No'&&h)add('p',h,detail)
+ }
+ for(const v of opts){
+ const label=add('label','',grid);label.className='option'
+ const input=add('input','',label);input.type=t==='Tap any'||t==='Tick'?'checkbox':'radio'
+ input.name='choice';input.value=v;input.checked=a[id]?.includes(v)||false
+ input.required=required;label.append(v)
+ input.onchange=()=>{a[id]=[...grid.querySelectorAll(':checked')].map(x=>x.value)
+ if(t==='Feature'&&v==='No')delete a[id+'x']
+ follow();save()}
+ }
+ follow()
+ if(!required)button('Clear choice',()=>{delete a[id];delete a[id+'x'];render()}).className='link'
+ if(h&&t!=='Feature')add('p',h)
+ if(t!=='Tick'){
+ field(id+'x',h==='Other languages'?h:'Add details or type your answer')
+ const extra=box.lastChild
+ if(t==='Feature'){const toggle=()=>{extra.hidden=a[id]?.[0]==='No';if(extra.hidden)extra.value=''};grid.onchange=toggle;toggle()}
+ }
+ }else{
+ if(h)add('p',h)
+ const count=t.includes('x5')?5:t.includes('x3')?3:1
+ for(let x=0;x<count;x++){
+ const type=i===1?'email':t.startsWith('Long')?'area':t.startsWith('Link')?'url':t==='Number'?'number':'text'
+ field(id,(type==='url'?'https://':q)+(count>1?' '+(x+1):''),type,x)
+ if(s===8&&type==='url')field(id+'x',j===2?'What I like':'Why', 'text',x)
+ }
+ if(['7-3','7-8','7-10','5-1'].includes(id))field(id+'x',({'7-3':'Past roles','7-8':'Date','7-10':'Free or paid plan?','5-1':'Whose phone?'})[id])
+ }
+ if(s===3&&j===9&&c===state.locations-1)button('+ Add another clinic',()=>{state.locations++;build();go(i+1)})
+}
+$('#step').onsubmit=e=>{
+ e.preventDefault()
+ if(state.pos>=list.length)return
+ if(state.pos===list.length-1){
+ const missing=list.findIndex(({id,t},i)=>(i<3||t==='Tick')&&(!a[id]?.[0]?.trim()||(i===1&&!/^[^\s@]+@[^\s@]+$/.test(a[id][0]))))
+ if(missing>=0){go(missing);$('#error').textContent='Complete this required answer before review.';return}
+ }
+ if(!state.pos&&!a['0-0']?.[0]?.trim()){$('#error').textContent='Enter your name.';return}
+ go(state.pos+1)
+}
+render();save()
+const rec=$('#record')
+rec.onclick=async()=>{
+ if(recording?.state==='recording'){recording.stop();return}
+ let stream
+ try{
+ rec.disabled=true
+ stream=await navigator.mediaDevices.getUserMedia({audio:true})
+ const chunks=[]
+ recording=new MediaRecorder(stream,{audioBitsPerSecond:48000})
+ recording.ondataavailable=e=>chunks.push(e.data)
+ recording.onstop=()=>{
+ clearTimeout(timer);stream.getTracks().forEach(t=>t.stop())
+ const clip=$('#clip');clip.replaceChildren()
+ if(url)URL.revokeObjectURL(url)
+ url=URL.createObjectURL(new Blob(chunks,{type:recording.mimeType}))
+ const audio=add('audio','',clip);audio.controls=true;audio.src=url
+ const link=add('a','Save voice note',clip);link.href=url;link.download='Studio-note.'+(recording.mimeType.includes('mp4')?'m4a':recording.mimeType.includes('ogg')?'ogg':'webm')
+ $('#msg').textContent='Listen back, save and attach to your email or WhatsApp message. Nothing has been sent.'
+ rec.textContent='Record again'
+ }
+ recording.start();timer=setTimeout(()=>{if(recording.state==='recording')recording.stop()},180000)
+ rec.textContent='Stop recording';$('#msg').textContent='Recording · stops after three minutes'
+ }catch{stream?.getTracks().forEach(t=>t.stop());$('#msg').textContent='Microphone unavailable. Use WhatsApp or email a recording.'}
+ finally{rec.disabled=false}
+}
+</script></body></html>

@@ -14,7 +14,6 @@
     "presentation": "astro preview --host 127.0.0.1 --port 4321",
     "astro": "astro",
     "build:assets": "node scripts/build-assets.mjs",
-    "sync:prostateview": "node scripts/sync-prostateview-mirror.mjs",
     "check:links": "node scripts/check-links.mjs",
     "check:logos": "node scripts/check-logo-kit.mjs",
     "check:a11y": "node scripts/check-a11y.mjs",

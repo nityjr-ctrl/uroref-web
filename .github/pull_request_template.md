@@ -20,7 +20,6 @@
 - [ ] Educational-use boundaries and source limitations remain visible
 - [ ] No patient data, real patient imaging or search/free-text analytics were introduced
 - [ ] Existing routes and the shared `Base.astro` shell remain intact
-- [ ] `public/prostateview/` was not overwritten unless explicitly in scope
 
 ## Verification
 

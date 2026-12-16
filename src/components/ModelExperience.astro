@@ -10,13 +10,13 @@
       <li>Use the AR button on a supported HTTPS phone.</li>
       <li>Open the full case to see provenance and QA status.</li>
     </ul>
-    <a class="model-case-link" href="/prostateview/v2/case/pv-case-001/">Open the full teaching case →</a>
+    <a class="model-case-link" href="https://prostateview.com/v2/case/pv-case-001/" target="_blank" rel="noopener">Open the full teaching case ↗</a>
   </div>
 
   <div class="model-stage" data-model-stage>
     <img
       class="model-static-fallback"
-      src="/prostateview/demo-cases/pv-case-001/preview/t2_full_slice_overlay.png"
+      src="/assets/prostateview/pv-case-001/t2_full_slice_overlay.png"
       alt="Axial public-research prostate MRI teaching slice with a segmentation overlay"
       width="768"
       height="768"
@@ -24,9 +24,9 @@
     />
     <model-viewer
       class="model-viewer"
-      src="/prostateview/models_ar_human/pv-case-001/model.glb"
-      ios-src="/prostateview/models_ar_human/pv-case-001/model.usdz"
-      poster="/prostateview/demo-cases/pv-case-001/preview/t2_full_slice_overlay.png"
+      src="/assets/prostateview/pv-case-001/model.glb"
+      ios-src="/assets/prostateview/pv-case-001/model.usdz"
+      poster="/assets/prostateview/pv-case-001/t2_full_slice_overlay.png"
       alt="Interactive three-dimensional teaching model derived from the public Prostate158 research dataset"
       camera-controls
       touch-action="pan-y"
@@ -64,7 +64,7 @@
       const scope = globalThis as ModelViewerConfiguration;
       scope.ModelViewerElement = {
         ...(scope.ModelViewerElement ?? {}),
-        dracoDecoderLocation: '/prostateview/draco/',
+        dracoDecoderLocation: '/assets/draco/',
       };
       modelViewerReady = import('@google/model-viewer')
         .then(() => customElements.whenDefined('model-viewer'));

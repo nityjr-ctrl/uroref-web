@@ -3,6 +3,14 @@ import Base from '../layouts/Base.astro';
 ---
 <Base title="Page not found" description="That page doesn't exist on UroRef.">
 
+  <!-- The ProstateView mirror was removed on 16 Dec 2026. Forward its old addresses to prostateview.com. -->
+  <script is:inline>
+    (function () {
+      var match = location.pathname.match(/^\/prostateview(\/.*)?$/);
+      if (match) location.replace('https://prostateview.com' + (match[1] || '/') + location.search + location.hash);
+    })();
+  </script>
+
   <section class="u-hero" style="padding: 8rem 1.5rem; text-align: center; min-height: 70vh; display: flex; align-items: center; justify-content: center;">
     <div class="u-hero-bg" aria-hidden="true"></div>
     <div class="u-hero-grid" aria-hidden="true"></div>

@@ -71,7 +71,6 @@ export const ecosystemProjects: EcosystemProject[] = [
     stage: 'prototype',
     stageLabel: 'Prototype · teaching only',
     href: 'https://prostateview.com/v2/',
-    localHref: '/prostateview/v2/',
     external: true,
     featured: true,
     showOnProfile: true,
@@ -79,9 +78,9 @@ export const ecosystemProjects: EcosystemProject[] = [
     safetyNotice:
       'Teaching only. Not for diagnosis, PI-RADS assignment, biopsy planning or navigation. Respect the QA status shown on each case.',
     demoLinks: [
-      { label: 'Open the report visualiser', href: '/prostateview/v2/template-report-visualiser/' },
-      { label: 'Try Mental Rotation', href: '/prostateview/v2/learn/mental-rotation/' },
-      { label: 'Open an orientation-checked case', href: '/prostateview/v2/case/pv-case-001/' },
+      { label: 'Open the report visualiser', href: 'https://prostateview.com/v2/template-report-visualiser/' },
+      { label: 'Try Mental Rotation', href: 'https://prostateview.com/v2/learn/mental-rotation/' },
+      { label: 'Open an orientation-checked case', href: 'https://prostateview.com/v2/case/pv-case-001/' },
     ],
     searchTerms: ['prostate', 'MRI', '3D', 'AR', 'mental rotation', 'sector map', 'Prostate158'],
   },
@@ -277,7 +276,7 @@ export const technologyCapabilities: TechnologyCapability[] = [
     status: 'quality-gate',
     statusLabel: 'Safe local pack',
     summary: 'The complete static build, search index and selected local 3D asset can be served without external APIs.',
-    implementation: 'A root service worker remains gated until the mirrored ProstateView registration conflict is removed and stale-content controls are agreed.',
+    implementation: 'A root service worker remains gated until stale-content controls are agreed.',
     href: 'https://github.com/vite-pwa/vite-plugin-pwa',
   },
   {

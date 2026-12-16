@@ -27,6 +27,7 @@ Project names, links, stages, descriptions, accents and safety notices come from
 - Preserve the shared shell in `src/layouts/Base.astro`, including metadata, navigation, search, skip link, main landmark, footer and deployment marker.
 - Keep existing URLs working. Preserve `/showcase/`, `/deep-dives/`, `/app/`, `/about/`, `/contact/`, `/privacy/`, `/terms/`, `/nity/` and `/imaging-lab/`.
 - The ProstateView mirror that used to sit under `public/prostateview/` was removed at the user's instruction (16 Dec 2026). ProstateView lives at `https://prostateview.com`; do not re-add the mirror unless the user asks. Old `/prostateview/...` addresses are forwarded by `src/pages/404.astro`.
+- UroRef Studio moved to its own repository (`nityjr-ctrl/urorefstudio`, folder `site/`) and its own address, `https://studio.uroref.com/`, on 16 Dec 2026. `public/studio/` here holds forwarding pages only; do not rebuild the Studio page in this repository.
 - Use supplied logo files rather than recreating them with text or generic icons.
 - Do not fabricate engagement, adoption, validation, outcome or endorsement claims. Keep dates, denominators, provenance and limitations beside any metric.
 - Keep educational-use boundaries visible. Do not imply diagnosis, clinical decision support, medical-device status, NHS endorsement or BAUS endorsement.

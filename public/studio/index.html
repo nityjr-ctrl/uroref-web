@@ -2,7 +2,7 @@
 <html lang="en-GB"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>UroRef / Studio · Bespoke websites for consultants</title>
-<meta name="description" content="Hand-coded consultant websites by Nity G, Founder of UroRef Studio and Urology Trainee. Try a booking journey, explore a procedure in 3D and compare packages from £990.">
+<meta name="description" content="Consultant websites by Nity G, Founder of UroRef Studio and Urology Trainee. Try a booking journey, explore a procedure in 3D and compare packages from £1,500 excluding VAT.">
 <meta name="theme-color" content="#060606"><meta name="uroref-build-ref" content="local">
 <link rel="canonical" href="https://uroref.com/studio/"><style>
 
@@ -139,7 +139,7 @@ header{position:relative;background:#fff;color:#101010}
 .found>.pill,.black .pill{background:#fff;color:#111}.pill:hover,.bar>.pill:hover{background:#333;color:#fff}
 nav{gap:clamp(14px,1.9vw,45px);font-size:clamp(11px,.83vw,14px);text-transform:uppercase;letter-spacing:.015em}
 #menu span{background:black}
-.hero-area{--photo:url(studio-iris.jpg);background:linear-gradient(90deg,rgba(6,6,6,.77),rgba(8,8,8,.36)),var(--photo) center 46%/cover;background-color:#171717}
+.hero-area{--photo:url(project-uroref.jpg);background:linear-gradient(90deg,rgba(6,6,6,.77),rgba(8,8,8,.36)),var(--photo) center 46%/cover;background-color:#171717}
 .hero-area .bound{padding:clamp(58px,5.3vw,107px) 0 clamp(38px,3.5vw,80px)}
 .category-line{display:flex;align-items:center;text-transform:uppercase;letter-spacing:.085em;font-size:clamp(11px,.86vw,15px);gap:24px}
 .category-line:before{content:'';width:clamp(54px,6vw,112px);height:1px;display:block;background:var(--rust)}
@@ -279,7 +279,7 @@ header .bar>.pill{background:var(--ink);color:white}
 header .brand i{color:#ee522b;font-weight:bold}
 .cover{position:relative;isolation:isolate;overflow:hidden;background:#0a0d11}
 .cover:before,.cover:after{position:absolute;content:"";inset:0;z-index:-1}
-.cover:before{background:url(studio-iris.jpg) center 46%/cover;left:30%;filter:saturate(1.55) contrast(1.12);animation:irisEnter 1.4s ease-out}
+.cover:before{background:url(project-uroref.jpg) center 46%/cover;left:30%;filter:saturate(1.55) contrast(1.12);animation:irisEnter 1.4s ease-out}
 @keyframes irisEnter{from{transform:scale(1.07)}to{transform:scale(1)}}
 .cover:after{background:linear-gradient(90deg,#0a0d11 30%,#0a0d11db 39%,#0a0d1155 58%,transparent 76%),linear-gradient(0deg,#100b09aa,transparent 34%)}
 .cover .bound{padding-block:clamp(66px,6.1vw,110px)}
@@ -505,73 +505,180 @@ header .brand i{color:#ee522b;font-weight:bold}
 @media(max-width:360px){.bench table tbody tr{padding-inline:12px}.bench tbody th a{line-height:1.35}}
 .cover .watch small{color:white}
 
-</style><link rel="preload" as="image" href="studio-iris.jpg">
+[hidden],#welcome [hidden]{display:none!important}
+.underline{text-decoration:underline;text-underline-offset:4px}
+.cover:before,.cover:after{display:none}
+.cover .bound{position:relative}
+.showcase{display:grid;align-items:center;position:absolute;inset:0 -10vw 0 58%;background:linear-gradient(120deg,#ff4923,#ff9364);overflow:hidden}
+.showcase>div{width:110%;margin-left:10%;transform:perspective(1300px) rotateY(-12deg) rotateZ(-6deg);transition:.5s}
+.showcase:hover>div{transform:rotate(-3deg) translateX(-4%)}
+.showcase img{width:100%;display:block;box-shadow:-14px 20px 45px #3c141975}
+.showcase span{display:inline-block;background:#d1fe81;color:#111;font-weight:bold;font-size:13px;padding:10px 16px}
+.from{margin-top:22px}.from strong{font-size:clamp(24px,2vw,40px);letter-spacing:-.05em}.from span,.from small{font-size:14px}.from small{display:block;color:#e4e5e6}
+.proof{background:#c9f589;color:#121518}.proof .bound{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:21px 0;font-size:clamp(13px,1.04vw,18px)}
+#work-list{width:min(74vw,1270px)}#work .rail-window{margin-top:27px}
+#work .art{aspect-ratio:1.6}.short-item__price{white-space:normal}
+#chooseDemo{display:flex;flex-wrap:wrap;gap:7px;margin:30px 0 40px}
+#chooseDemo button,#examples button{padding:12px 18px;border:1px solid #88b5a7;color:white;font-weight:bold;font-size:14px}
+#chooseDemo [aria-pressed=true]{background:#9af2d1;color:#042520;border-color:#9af2d1}
+.feature h3,#booking>div:first-child h3{font-size:clamp(29px,3.1vw,60px);letter-spacing:-.055em;line-height:1.09}
+.feature p{margin:20px 0 0}
+.preview3d{background:#080808;display:grid;justify-items:center}
+.preview3d img{width:min(85%,400px);display:block}
+.phoneAR,.finder{display:flex;gap:20px;padding:clamp(22px,3vw,54px);background:#102529;align-items:center}
+.phoneAR img{width:40%;background:white;padding:8px}.phoneAR strong{font-size:22px}
+.finder{display:block}.finder form>div,#examples{display:flex;gap:5px}.finder input{margin:0;background:white;color:#111;border-radius:0}.finder form button{background:#c9f589;color:#111;padding:10px 17px;font-weight:bold}
+#examples{margin:11px 0 22px;flex-wrap:wrap}#examples button{padding:8px;font-size:13px}
+.feature small{display:block;margin-top:20px}.feature .caption{font-size:14px}
+#review{background:#ffc49e;color:#151515}#review p{font-size:17px;max-width:45ch}#reviewForm input{border:1px solid #725c51;background:#fff8f2;color:#161616;border-radius:0;margin-top:8px}#reviewForm small{display:block;margin-top:15px}
+#review h2,#packages h2,#welcome h2,#fees{margin:22px 0}#market{padding-bottom:24px;background:#f4f4f1}#market .bench tbody tr:last-child td:last-child{display:table-cell}
+#market .bench>p,#included,.terms{max-width:78ch}#price-note,.terms{font-size:15px;line-height:1.6}
+#plans .plan{position:relative;padding:30px 9%;box-shadow:none;color:#111}
+#plans .plan:first-child{box-shadow:inset 0 0 0 3px #131313;background:#ffa97b}
+#plans .plan:last-child{background:#dbd5ff;box-shadow:none}
+#plans .plan .size{color:#202020;margin:18px 0 8px}
+#plans .plan b{margin:10px 0 0}
+#plans .plan small{display:block;font-size:12px}
+#plans .plan a{padding-top:20px;color:#151515}
+#plans .recommended{font-size:12px;letter-spacing:.025em;background:#111;color:#fff;position:absolute;right:0;top:0;padding:4px 10px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:3%;margin-top:40px}
+.steps>div{border-top:2px solid #ff7955;padding-top:18px}.steps p{font-size:16px}.steps h3{margin:20px 0 12px}.steps small{color:#fafafa}
+#about .watch{margin-top:24px;display:flex;align-items:center;padding:12px 18px;background:#161616;color:#fff}
+#faq{padding-top:20px}#faq h2{margin-bottom:20px}
+#reveal{min-height:0;aspect-ratio:16/9;touch-action:pan-y;cursor:ew-resize;user-select:none;overflow:hidden;background:#0d1c3b}
+#reveal .basic,#reveal .bespoke{height:100%;width:100%;display:block;position:absolute;inset:0;overflow:hidden}
+#reveal .basic{background:#f0ede7}#reveal .basic img,#reveal .bespoke img{position:absolute;height:100%;top:0;pointer-events:none}
+#reveal .basic img{width:50%}#reveal .bespoke img{width:100%;object-fit:fill}
+#reveal .basic .basiccopy{padding:8% 5%;width:50%;min-height:0}
+.basiccopy ul{padding:0;list-style:none;font:clamp(15px,1.6vw,28px)/1.9 Arial;margin:6% 0}
+.basiccopy a{background:#4d585f;color:white;padding:10px 16px;display:inline-block;font:15px Arial}
+#reveal:not(.split) #wipe,#reveal #wipe{display:block;pointer-events:none;z-index:0}
+#reveal .bespoke{z-index:1;background:#172545}
+#reveal .split-grip{z-index:3;pointer-events:none;align-items:center}
+#reveal .split-grip span{margin:0}
+#reveal .hot{display:flex;align-items:center;position:absolute;transform:translate(-19px,-50%);font-size:clamp(12px,1.2vw,19px);line-height:1;padding-right:14px;color:white;background:#071932eb;gap:10px;white-space:nowrap;border-radius:28px;box-shadow:0 4px 15px #06143155;min-height:38px;font-weight:bold}
+#reveal .hot b{display:grid;place-items:center;border:2px solid white;border-radius:50%;color:#090909;background:#b9ffd2;width:38px;height:38px;font-size:13px}
+#reveal .hot.end{transform:translate(calc(-100% + 19px),-50%);flex-direction:row-reverse;padding:0 0 0 14px}
+#reveal .hot:hover,#reveal .hot[aria-expanded=true],#reveal .hot:focus-visible{background:white;color:#111;opacity:1}
+#reveal .hot[aria-expanded=true] b{background:#ff814d}
+.robotBrand{position:absolute;bottom:7%;right:5%;font-weight:700;text-align:right;letter-spacing:-.06em;line-height:1;font-size:clamp(22px,3.5vw,60px);text-shadow:0 2px 15px #000}
+.robotBrand small{display:block;letter-spacing:0;font-size:14px;margin-top:10px}
+.nudge{position:absolute;top:calc(50% + 39px);left:50%;transform:translateX(-50%);background:#111c2f;color:white;padding:8px 12px;font-size:13px;font-weight:bold;white-space:nowrap;text-align:center;border-radius:5px}
+.nudge img{width:84px;display:block;margin:0 auto}.used .nudge{display:none}
+#service{background:#102039;color:white;display:flex;gap:22px;align-items:center;justify-content:space-between;padding:28px}
+#service p{color:white;font-size:16px;max-width:64ch}#service .pill{background:#b9ffd2;color:#111;flex-shrink:0}
+#gesture{margin-top:12px;text-align:center}
+#booking{margin-top:56px}#booking h3{margin-top:24px}
+#booking .clinic{display:block;clip-path:none;padding:7%;background:#1735ac}#booking #trial{padding:0;min-height:0}
+#booking .clinic .caption,#booking .clinic p{color:white}
+#insurers{margin-top:36px;padding:28px 4%}#insurers p{font-size:16px}#insurers>div{display:flex;flex-wrap:wrap;gap:13px 24px;font-weight:bold;margin:16px 0}
+@media(max-width:970px){.proof .bound,.steps{display:grid;grid-template-columns:1fr 1fr;gap:18px}.showcase{left:61%}.cover h1{font-size:5.5vw}#plans .plan{padding:32px 24px}}
+@media(max-width:780px){
+html{scroll-padding-top:78px}header{position:sticky;top:0;z-index:30}
+.cover .bound{padding:38px 0 0}.cover h1{font-size:8.6vw}.cover p{max-width:40ch}
+.showcase{position:relative;inset:auto;margin:32px -7vw 0;height:clamp(170px,52vw,330px)}
+.showcase>div{width:80%;margin:13% auto 0}.showcase span{display:none}
+.hero-actions{margin-top:22px}.proof .bound{font-size:12px;gap:12px}.proof span:nth-child(2),.proof a{text-align:right}
+#chooseDemo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:22px 0 24px}
+#chooseDemo button{font-size:13px;padding:13px 6px}
+#work-list{width:79vw}#plans{grid-template-columns:1fr}
+#reveal{aspect-ratio:auto;height:clamp(285px,71vw,380px)}
+#reveal .bespoke img{object-fit:fill}#reveal .basic .basiccopy{padding:26px 10px 12px 5%}
+#reveal .basiccopy h3{font-size:clamp(20px,5vw,29px);margin:15px 0 0}#reveal .basiccopy ul{font-size:clamp(13px,3.35vw,17px);margin:9px 0 14px}
+#reveal .basiccopy small{font-size:10px;letter-spacing:.04em}
+#reveal .basiccopy a{font-size:13px;padding:10px}
+#reveal .hot,#reveal .hot.end{font-size:11px;gap:5px;min-height:32px;padding-right:7px;transform:translate(-16px,-50%)}
+#reveal .hot b{width:32px;height:32px;font-size:11px}#reveal .hot.end{transform:translate(calc(-100% + 16px),-50%);padding:0 0 0 7px;top:57%!important;left:82%!important}
+#reveal .hot.end:after{content:"";position:absolute;bottom:100%;right:16px;height:14vw;width:1px;background:white}
+#reveal .hot:nth-of-type(2){top:39%!important;left:22%!important}
+.robotBrand{bottom:23%;font-size:19px}.robotBrand small{font-size:11px;margin-top:4px}
+.nudge{font-size:11px;top:calc(50% + 27px);padding:5px 7px}.nudge img{width:60px}
+#service{flex-direction:column;align-items:flex-start}#booking .clinic{display:block}
+#market .bench tbody tr:last-child td:last-child{display:block}
+}
+@media(max-width:520px){.steps{grid-template-columns:1fr}.steps>div{display:grid;grid-template-columns:35px 1fr;padding-top:12px;align-items:center}.steps h3{margin:0;font-size:22px}.steps p{grid-column:2;margin:5px 0 0}.steps small{font-size:12px}#reviewForm .fields{grid-template-columns:1fr;gap:0}.hero-actions{gap:12px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){.nudge,.showcase>div{transition:none}.nudge{display:none}}
+#included{background:transparent}
+#booking .clinic{grid-area:auto;min-width:0}
+#reveal .hot[inert]{visibility:hidden}
+#reveal .hot:focus-visible,#reveal .hot:hover{outline:2px solid white;outline-offset:3px}
+#reveal .hot[aria-expanded=true] b{color:#0c1322}
+#work .short-item__price{line-height:1.45}
+#reviewForm input::placeholder{color:#655d5a}
+#reviewForm input:focus-visible,#reviewForm button:focus-visible{outline:3px solid #004d49}
+#booking .clinic #trial .back{color:white}
+#reveal .split-grip>span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+#service:focus{outline:solid 2px #0a393e;outline-offset:3px}
+#booking,#service{scroll-margin-top:16px}
+@media(max-width:780px){
+#reveal{height:clamp(285px,80vw,472px)}
+#reveal .bespoke img{width:120%;max-width:none;height:auto;left:-10%;top:0}
+#reveal .bespoke{background:#071932;container-type:inline-size}
+#reveal .hot:nth-of-type(1){left:10.4%!important;top:58.8cqw!important}
+#reveal .hot:nth-of-type(2){left:22.4%!important;top:28.4cqw!important}
+#reveal .hot:nth-of-type(3){left:44%!important;top:12.8cqw!important}
+#reveal .hot.end{left:86%!important;top:39cqw!important}
+#reveal .hot.end:after{height:10cqw}
+#reveal .robotBrand{bottom:0;right:0;width:100%;height:calc(100% - 67.5cqw);min-height:46px;display:flex;align-items:center;justify-content:flex-end;padding-right:5%;background:#071932}
+#reveal .robotBrand small{display:none}
+#reveal.split .hot.end{font-size:0;gap:0;padding:0;background:transparent}
+#reveal .basiccopy ul{line-height:1.68}
+#reveal.split .basiccopy h3{max-width:92%}
+#reveal .hot{min-height:34px}
+#booking,.twocol#review{display:flex;flex-direction:column;align-items:stretch}
+#booking .clinic #trial{min-height:auto}
+#packages h2{font-size:clamp(28px,7.2vw,50px)}
+#review .twocol{display:flex;flex-direction:column;align-items:stretch}
+#reveal .nudge img{width:65px}
+#booking-title{font-size:clamp(25px,6.45vw,40px)}
+}
+@media(min-width:781px) and (max-width:1090px){#plans{grid-template-columns:1fr 1fr}#reveal .basic .basiccopy{padding-top:5%}.basiccopy ul{line-height:1.55}}
+@media(max-width:359px){#compare button{font-size:11px;padding:13px 8px}.proof .bound{font-size:11px}.primary-cta{gap:6px;padding:12px}.hero-actions{gap:10px}.hero-actions .primary-cta span{display:none}#reveal .robotBrand{font-size:16px}}
+#reveal.split{min-height:0}
+@media(min-width:600px) and (max-width:780px){#reveal{height:calc(60vw + 60px)}}
+</style><link rel="preload" as="image" href="project-uroref.jpg">
 <link rel="icon" href="mark.svg" type="image/svg+xml"></head>
 <body>
 <a class="skip" href="#main-content">Skip to content</a>
 <header><div class="bound bar"><div class="brand"><a href="https://uroref.com/" title="UroRef home"><img width="30" height="30" alt="" src="mark.svg">UroRef</a><i>/</i>Studio</div>
-<nav aria-label="Main"><a href="#products">Products</a><a href="#work">Work</a><a href="#experience">Compare</a><a href="#about">About</a><a href="#packages">Packages</a><a href="UroRef-Studio.pdf" target="_blank">Brochure</a></nav>
+<nav aria-label="Main"><a href="#work">Work</a><a href="#welcome">Options</a><a href="#experience">Interactive</a><a href="#packages">Packages</a><a href="#about">About</a><a href="#faq">Questions</a></nav>
 <a class="pill small" href="brief.html">Start a brief</a><button id="menu" aria-label="Menu" aria-expanded="false"><span></span><span></span></button></div></header>
 <main id="main-content">
 <section class="cover" aria-label="UroRef Studio">
 <div class="bound">
 <div class="category-line">Websites for private practice</div>
 <h1>Built by a clinician.<br>For clinicians.</h1>
-<p>Show patients what you treat, where you practise and how to book. Every site is hand-coded around your clinics.</p>
-<div class="hero-actions"><a class="primary-cta" href="#products">Explore products <span>↓</span></a>
-<button class="watch"><span aria-hidden="true">▶</span> Studio film <small>0:39</small></button></div>
+<p>A website that shows patients what you treat, where you practise and how to book.</p>
+<div class="from"><strong>From £1,500</strong> <span>excl. VAT</span><small>One build fee. No monthly Studio fee.</small></div>
+<div class="hero-actions"><a class="primary-cta" href="#packages">See packages <span>↓</span></a><a class="underline" href="#review">Get a free review</a></div>
+<a href="https://uroref.com/" class="showcase" aria-label="Visit UroRef, a live Studio project"><div><img fetchpriority="high" src="project-uroref.jpg" alt="UroRef’s on-call reference website"><span>UroRef.com &nbsp; ↗</span></div></a>
 </div></section>
-<section id="products" class="paper catalogue js-catalog" aria-labelledby="catalogue-title">
+<div class="proof"><div class="bound"><b>Built by a urology registrar</b><span>Three live websites</span><span>You own your site</span><a class="underline" href="https://find-and-update.company-information.service.gov.uk/company/17504491">UroRef Ltd · 17504491</a></div></div>
+<section id="work" class="paper catalogue js-catalog" aria-labelledby="catalogue-title">
 <div class="bound">
-<div class="catalog-head"><h2 id="catalogue-title">Explore the studio.</h2>
+<div class="catalog-head"><h2 id="catalogue-title">Sites I’ve built.</h2>
 <div class="catalog-controls"><button class="js-catalog-prev" aria-label="Previous item" type="button">←</button><button class="js-catalog-next" aria-label="Next item" type="button">→</button></div></div>
-<div class="products-nav" role="group" aria-label="Choose a collection"><button aria-pressed="true" data-rail="catalog">Products</button><button aria-pressed="false" data-rail="work">Selected work</button>
-<span class="scroll-hint">Swipe or drag to browse</span></div>
+<p>Swipe through the live sites. Try a booking link on your phone.</p>
 <div class="rail-window">
-<div id="catalog" class="js-catalog-carousel" role="region" aria-roledescription="carousel" aria-label="Studio products">
-<article class="short-item"><a class="short-item__all" href="#included"><div class="art orange" aria-hidden="true"><div class="site-shot"><img draggable="false" src="project-urology.jpg" alt=""></div></div><div class="short-title"><strong>Consultant websites</strong><span aria-hidden="true">↗</span></div><span class="short-item__price">Hand-coded sites from £990</span></a></article>
-<article class="short-item"><a class="short-item__all" href="#welcome"><div class="art aqua" aria-hidden="true"><div class="cinema"><img src="clinician-colour.jpg" alt=""><span class="play-still">▶</span></div></div><div class="short-title"><strong>Clinician films</strong><span aria-hidden="true">↗</span></div><span class="short-item__price">Watch a 24-second introduction</span></a></article>
-<article class="short-item"><a class="short-item__all" href="#experience"><div class="art lime" aria-hidden="true"><div class="phone-site"><b>Choose a clinic.</b><span>Macclesfield ↗</span><span>Other locations ↗</span><span>Call the team ↗</span></div></div><div class="short-title"><strong>Hospital booking</strong><span aria-hidden="true">↗</span></div><span class="short-item__price">Try the patient journey</span></a></article>
-<article class="short-item"><a class="short-item__all" href="#insurers"><div class="art plum" aria-hidden="true"><div class="insurance"><span><img src="insurer-bupa.jpg" alt=""></span><span><img src="insurer-axa.jpg" alt=""></span><span><img src="insurer-aviva.jpg" alt=""></span><span><img src="insurer-vitality.jpg" alt=""></span></div></div><div class="short-title"><strong>Insurer directories</strong><span aria-hidden="true">↗</span></div><span class="short-item__price">Explore the links included in Platinum</span></a></article>
-<article class="short-item"><a class="short-item__all" href="#options"><div class="art rose" aria-hidden="true"><div class="print-card">Your<br>next<br>visit.<svg viewBox="-3 -3 35 35" fill="currentColor"><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM10 0h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM13 1h1v1h-1zM16 1h1v1h-1zM17 1h1v1h-1zM18 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM16 2h1v1h-1zM19 2h1v1h-1zM20 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM17 3h1v1h-1zM20 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM19 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM10 5h1v1h-1zM11 5h1v1h-1zM13 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM19 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM9 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM19 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM25 8h1v1h-1zM27 8h1v1h-1zM28 8h1v1h-1zM0 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM28 9h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM10 10h1v1h-1zM13 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM21 10h1v1h-1zM23 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM1 11h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM9 11h1v1h-1zM11 11h1v1h-1zM16 11h1v1h-1zM18 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM28 11h1v1h-1zM0 12h1v1h-1zM1 12h1v1h-1zM3 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM9 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM20 12h1v1h-1zM23 12h1v1h-1zM25 12h1v1h-1zM26 12h1v1h-1zM7 13h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM14 13h1v1h-1zM16 13h1v1h-1zM19 13h1v1h-1zM22 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM0 14h1v1h-1zM1 14h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM8 14h1v1h-1zM10 14h1v1h-1zM13 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM22 14h1v1h-1zM23 14h1v1h-1zM24 14h1v1h-1zM26 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM1 15h1v1h-1zM7 15h1v1h-1zM12 15h1v1h-1zM14 15h1v1h-1zM16 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM23 15h1v1h-1zM27 15h1v1h-1zM3 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM23 16h1v1h-1zM24 16h1v1h-1zM25 16h1v1h-1zM27 16h1v1h-1zM1 17h1v1h-1zM4 17h1v1h-1zM5 17h1v1h-1zM8 17h1v1h-1zM9 17h1v1h-1zM11 17h1v1h-1zM14 17h1v1h-1zM16 17h1v1h-1zM17 17h1v1h-1zM23 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM0 18h1v1h-1zM2 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM20 18h1v1h-1zM22 18h1v1h-1zM26 18h1v1h-1zM4 19h1v1h-1zM5 19h1v1h-1zM8 19h1v1h-1zM10 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM22 19h1v1h-1zM23 19h1v1h-1zM26 19h1v1h-1zM1 20h1v1h-1zM2 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM10 20h1v1h-1zM13 20h1v1h-1zM14 20h1v1h-1zM16 20h1v1h-1zM18 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM26 20h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM11 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM18 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM0 22h1v1h-1zM1 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM12 22h1v1h-1zM14 22h1v1h-1zM15 22h1v1h-1zM17 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM27 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM9 24h1v1h-1zM11 24h1v1h-1zM12 24h1v1h-1zM16 24h1v1h-1zM18 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM0 25h1v1h-1zM2 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM8 25h1v1h-1zM9 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM18 25h1v1h-1zM19 25h1v1h-1zM21 25h1v1h-1zM24 25h1v1h-1zM25 25h1v1h-1zM27 25h1v1h-1zM0 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM10 26h1v1h-1zM11 26h1v1h-1zM12 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM17 26h1v1h-1zM18 26h1v1h-1zM20 26h1v1h-1zM23 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM10 27h1v1h-1zM11 27h1v1h-1zM12 27h1v1h-1zM15 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM20 27h1v1h-1zM21 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM25 27h1v1h-1zM27 27h1v1h-1zM0 28h1v1h-1zM1 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM9 28h1v1h-1zM17 28h1v1h-1zM18 28h1v1h-1zM19 28h1v1h-1zM20 28h1v1h-1zM21 28h1v1h-1zM22 28h1v1h-1zM25 28h1v1h-1zM27 28h1v1h-1z"/></svg></div></div><div class="short-title"><strong>Clinic cards</strong><span aria-hidden="true">↗</span></div><span class="short-item__price">QR clinic cards · £150</span></a></article>
-<article class="short-item"><a class="short-item__all" href="#packages"><div class="art sky" aria-hidden="true"><div class="folder">UroRef / Studio<b>Your site.<br>Your scope.</b><span>Bronze to Platinum</span></div></div><div class="short-title"><strong>Practice packages</strong><span aria-hidden="true">↗</span></div><span class="short-item__price">Compare prices, pages and support</span></a></article>
-</div>
-<div id="work" class="js-catalog-carousel" role="region" aria-roledescription="carousel" aria-label="Selected websites and concepts" hidden>
-<article class="short-item"><a class="short-item__all" href="https://uroref.com/" target="_blank" rel="noopener"><div class="art lime" aria-hidden="true"><div class="site-shot"><img draggable="false" src="project-uroref.jpg" alt=""></div></div><div class="short-title"><strong>UroRef</strong><span aria-hidden="true">↗</span></div><span class="short-item__price">Live site · On-call reference</span></a></article>
-<article class="short-item"><a class="short-item__all" href="https://aasheet.com/" target="_blank" rel="noopener"><div class="art plum" aria-hidden="true"><div class="site-shot"><img draggable="false" src="project-cataract.jpg" alt=""></div></div><div class="short-title"><strong>Cataract practice</strong><span aria-hidden="true">↗</span></div><span class="short-item__price">Live site · Ophthalmology</span></a></article>
-<article class="short-item"><a class="short-item__all" href="https://omarshareefurology.co.uk/" target="_blank" rel="noopener"><div class="art orange" aria-hidden="true"><div class="site-shot"><img draggable="false" src="project-urology.jpg" alt=""></div></div><div class="short-title"><strong>Urology practice</strong><span aria-hidden="true">↗</span></div><span class="short-item__price">Live site · Private clinics</span></a></article>
-<article class="short-item"><button class="short-item__all" type="button" data-concept><div class="art conceptual" aria-hidden="true"><img loading="lazy" src="studio-hands.jpg" alt=""><div><small>ORTHOPAEDICS</small>Getting back<br>to movement.</div></div><div class="short-title"><strong>Orthopaedics</strong><span aria-hidden="true">↗</span></div><span class="short-item__price">View design concept</span></button></article>
-<article class="short-item"><button class="short-item__all" type="button" data-concept><div class="art conceptual" aria-hidden="true"><img loading="lazy" src="studio-iris.jpg" alt=""><div><small>DERMATOLOGY</small>Skin consultations.</div></div><div class="short-title"><strong>Dermatology</strong><span aria-hidden="true">↗</span></div><span class="short-item__price">View design concept</span></button></article>
-<article class="short-item"><button class="short-item__all" type="button" data-concept><div class="art conceptual" aria-hidden="true"><img loading="lazy" src="studio-doctor.jpg" alt=""><div><small>PRIVATE CLINIC</small>Your local<br>specialists.</div></div><div class="short-title"><strong>Private clinic</strong><span aria-hidden="true">↗</span></div><span class="short-item__price">View design concept</span></button></article>
+<div id="work-list" class="js-catalog-carousel" role="region" aria-roledescription="carousel" aria-label="Selected websites">
+<article class="short-item"><a class="short-item__all" href="https://uroref.com/" target="_blank" rel="noopener"><div class="art lime" aria-hidden="true"><div class="site-shot"><img draggable="false" src="project-uroref.jpg" alt=""></div></div><div class="short-title"><strong>UroRef</strong><span aria-hidden="true">↗</span></div><span class="short-item__price">On-call guidance for the ward and theatre.</span></a></article>
+<article class="short-item"><a class="short-item__all" href="https://aasheet.com/" target="_blank" rel="noopener"><div class="art plum" aria-hidden="true"><div class="site-shot"><img draggable="false" src="project-cataract.jpg" alt=""></div></div><div class="short-title"><strong>Cataract practice</strong><span aria-hidden="true">↗</span></div><span class="short-item__price">Explore lens choices before a consultation.</span></a></article>
+<article class="short-item"><a class="short-item__all" href="https://omarshareefurology.co.uk/" target="_blank" rel="noopener"><div class="art orange" aria-hidden="true"><div class="site-shot"><img draggable="false" src="project-urology.jpg" alt=""></div></div><div class="short-title"><strong>Urology practice</strong><span aria-hidden="true">↗</span></div><span class="short-item__price">Find a clinic and book with the hospital.</span></a></article>
 </div></div>
-<div class="counter"><span id="position" aria-live="polite" aria-atomic="true">01 / 06</span><div><i></i></div></div>
-</div></section>
-<section class="paper pad" id="experience" aria-labelledby="booking-title">
-<div class="bound">
-<div class="editorial">
-<div><div class="category-line">The difference</div><h2 id="booking-title">Same practice.<br>Two ways to book.</h2></div>
-<div><p>Try finding an appointment in Macclesfield. One site asks you to call. The other takes you to the right hospital.</p><p>Drag the divider, then choose a version to try it.</p></div></div>
-<div class="duel">
-<div id="compare" role="group" aria-label="Compare designs"><button aria-pressed="false">Template</button><button aria-pressed="true">Compare</button><button aria-pressed="false">Hand-coded</button></div>
-<div id="reveal" class="split">
-<div class="basic" inert>
-<img src="consult.jpg" loading="lazy" alt="">
-<div class="basiccopy"><small>Private urology</small><h3>Welcome to<br>our practice</h3><p>Consultations and treatment across several hospitals.</p><button id="generic-contact">Contact us</button><p id="contact-answer" hidden>Call the secretary to ask about clinics, fees and availability.</p></div></div>
-<div class="bespoke" inert><img src="studio-hands.jpg" alt="" loading="lazy"><div id="trial" aria-live="polite"></div></div>
-<div class="split-grip" aria-hidden="true"><span>↔</span></div>
-<input type="range" min="0" max="100" value="50" id="wipe" aria-label="Drag to compare the template on the left and the hand-coded website on the right">
-</div>
-<div class="caption" id="lesson" aria-live="polite"></div>
-</div>
+<div class="counter"><span id="position" aria-live="polite" aria-atomic="true">01 / 03</span><div><i></i></div></div>
 </div></section>
 <section class="black pad" id="welcome"><div class="bound">
-<div class="twocol"><div><div class="category-line">Clinician films</div>
-<h2>A familiar face before the visit.</h2>
-<p>Introduce yourself, talk through a first appointment or answer the question patients ask you most often.</p>
-<p>We plan the script with you, film and edit it, then add captions. You approve the final cut. An avatar is available on request.</p>
-<a href="#options" class="plain">See film prices ↓</a></div>
+<div class="category-line" id="products">Made for your practice</div><h2>Bespoke options.</h2>
+<p>Choose one with Gold or two with Platinum. Add any option to Bronze or Silver by quote.</p>
+<div id="chooseDemo" role="group" aria-label="Choose a demonstration"><button aria-pressed="true">Patient video</button><button aria-pressed="false">Interactive 3D</button><button aria-pressed="false">Augmented reality</button><button aria-pressed="false">Site assistant</button></div>
+<div class="feature twocol"><div><h3>What happens at my first visit?</h3><p>Speak to patients in a captioned film, on camera or through an avatar, with a script you approve.</p><a class="plain" href="#options">See film prices ↓</a></div>
 <div class="sample"><video controls playsinline preload="none" poster="clinician-colour.jpg" src="Clinician-Colour.mp4" aria-label="Welcome to the stone clinic, fictional avatar demonstration"><track src="welcome.vtt" kind="captions" srclang="en" label="English"></video>
-<div class="caption">Stone clinic welcome &nbsp; / &nbsp; Avatar demo &nbsp; / &nbsp; 0:24</div></div></div>
+<div class="caption">Stone clinic welcome &nbsp; / &nbsp; Avatar demo in colour &nbsp; / &nbsp; 0:24</div></div></div>
+
+<div class="feature twocol" hidden><div><h3>How does the laser reach the stone?</h3><p>Patients can turn and pause a 3D model to see where the scope goes during ureteroscopy.</p><a class="plain" href="?demo=laser#lab">Explore four 3D examples ↗</a></div><a class="preview3d" href="?demo=laser#lab"><img src="laser.jpg" loading="lazy" alt="Open the laser ureteroscopy model"></a></div>
+<div class="feature twocol" hidden><div><h3>Can you show me where it is?</h3><p>Place the model on a table with a compatible phone and use it to guide questions during the consent discussion.</p><a class="plain" href="?demo=laser#lab">Open the model and select View in AR ↗</a><br><a class="plain" href="?demo=laser#consent">AR instructions and related VR research ↓</a></div><div class="phoneAR"><img src="laser-qr.png" loading="lazy" alt="Scan to open the model on your phone"><div><strong>Try it in your room.</strong><br>Scan with your phone.<br>Choose “View in AR”.</div></div></div>
+<div class="feature twocol" id="assistant" hidden><div><h3>Can I use my insurance?</h3><p>A search box finds answers on your approved pages and links to the source, keeping questions on the visitor’s device.</p><small>Demo only. Please leave out personal information. For urgent help in England use <a class="underline" href="https://111.nhs.uk/">NHS 111</a>. In a life-threatening emergency call 999.</small></div>
+<div class="finder"><form id="localSearch" autocomplete="off"><label for="searchTerm">Ask about this example practice</label><div><input id="searchTerm" type="search" spellcheck="false" placeholder="How do I book?" required maxlength="160"><button>Find</button></div></form><div id="examples"><button>Insurance</button><button>Clinics</button><button>Booking</button></div><div id="result" role="status">Search the booking demo and insurer links. This tool cannot give medical advice.</div></div></div>
 <div id="models" hidden><div id="lab">
 <div class="tag">02 <b></b> Interactive 3D · Optional</div>
 <h2 id="sceneTitle">Laser ureteroscopy</h2>
@@ -598,80 +705,82 @@ header .brand i{color:#ee522b;font-weight:bold}
 <p class="caption">Somani and Reynolds reported higher understanding scores after 100 patients viewed a VR explanation of shockwave lithotripsy. The study did not test this AR model or ureteroscopy.</p>
 <a href="https://pubmed.ncbi.nlm.nih.gov/42604236/" class="plain" target="_blank" rel="noopener">Read the study in Asian Journal of Urology</a></div></div>
 </div></div></div></section>
-<section class="paper pad"><div class="bound"><div id="insurers">
-<div class="tag">Platinum <b></b> Example insurer links</div>
-<h3>“Can I use my insurance?”</h3>
-<p>We link the insurers you work with to their directories or member guidance. Patients can check their cover, then return to your hospital booking link.</p>
-<div class="belt brands-block"><div class="track"><div class="logos brands"><a class="brands__link" target="_blank" rel="noopener" href="https://www.finder.bupa.co.uk/" title="Bupa member information"><img src="insurer-bupa.jpg" alt="Bupa" loading="lazy"></a><a class="brands__link" target="_blank" rel="noopener" href="https://www.axahealth.co.uk/health-insurance/members/making-a-claim/accessing-treatment/" title="AXA Health member information"><img src="insurer-axa.jpg" alt="AXA Health" loading="lazy"></a><a class="brands__link" target="_blank" rel="noopener" href="https://www.aviva.co.uk/help-and-support/claims/health-insurance/" title="Aviva member information"><img src="insurer-aviva.jpg" alt="Aviva" loading="lazy"></a><a class="brands__link" target="_blank" rel="noopener" href="https://www.vitality.co.uk/support/health/how-to-find-a-consultant/" title="Vitality member information"><img src="insurer-vitality.jpg" alt="Vitality" loading="lazy"></a><a class="brands__link" target="_blank" rel="noopener" href="https://www.wpa.org.uk/healthcare-providers/healthcare-provider-search" title="WPA member information"><img src="insurer-wpa.jpg" alt="WPA" loading="lazy"></a><a target="_blank" rel="noopener" href="https://healix.com/health/members" title="Healix member information"><img src="insurer-healix.jpg" alt="Healix" loading="lazy"></a></div></div></div>
-<div class="belt-note"><div class="caption">Tap a logo to try it. These examples do not confirm cover or imply endorsement.</div><button type="button" class="plain" id="hold">Pause logos</button></div>
+<section class="paper pad" id="experience" aria-labelledby="booking-title">
+<div class="bound">
+<div class="editorial"><div><div class="category-line">Interactive design · Concept</div><h2 id="booking-title">One practice.<br>Two ways in.</h2></div>
+<p>Drag left to reveal the da Vinci robot. Select an arm to explore a urology service.</p></div>
+<div class="duel">
+<div id="compare" role="group" aria-label="Choose a view"><button aria-pressed="false">Services list</button><button aria-pressed="true">Compare</button><button aria-pressed="false">Robot view</button></div>
+<div id="reveal" class="split">
+<div class="basic" inert><img src="consult.jpg" alt="" loading="lazy"><div class="basiccopy"><small>Private urology</small><h3>Our services</h3><ul><li>Prostate surgery</li><li>Kidney surgery</li><li>Bladder surgery</li><li>Reconstruction</li></ul><a href="#booking">Contact us</a></div></div>
+<div class="bespoke">
+<img src="robot-studio.webp" width="1680" height="946" draggable="false" alt="A da Vinci surgical robot with four selectable arms" loading="lazy">
+<div class="robotBrand">Robotic urology <small>Explore a service</small></div>
+<button class="hot" style="left:17%;top:87%" aria-controls="service" aria-expanded="false"><b>01</b>Prostate surgery</button>
+<button class="hot" style="left:27%;top:42%" aria-controls="service" aria-expanded="false"><b>02</b>Kidney surgery</button>
+<button class="hot" style="left:45%;top:19%" aria-controls="service" aria-expanded="false"><b>03</b>Bladder surgery</button>
+<button class="hot end" style="left:80%;top:36%" aria-controls="service" aria-expanded="false"><b>04</b>Reconstruction</button>
 </div>
-</div></section>
-<section class="about-area pad" id="about"><div class="bound">
-<div class="content"><div class="big-text category-line">The studio</div>
-<h2>Why I build these sites.</h2>
-<div class="bio"><p>I’m Nity G. In clinic, I hear the questions patients bring to their first appointment. I build your website around those questions, from finding the right hospital to understanding a procedure.</p>
-<strong>Nity G</strong><span>Founder, UroRef Studio<br>Urology Trainee</span></div></div>
-<img class="right-image" src="nity-g.webp" alt="Nity G, founder of UroRef Studio" loading="lazy">
-</div></section>
-<section class="paper" id="included" aria-labelledby="service-title">
-<div class="bound editorial">
-<div>
-<div class="category-line">Websites from £990</div>
-<h2 id="service-title">What’s included</h2>
-<a class="plain" href="#packages">Compare all four packages ↓</a>
-<p class="cost-note">Domain, hosting and bespoke media are priced separately.</p>
+<div class="split-grip" aria-hidden="true"><span>↔</span><div class="nudge">Drag left</div></div>
+<input type="range" min="0" max="100" value="50" id="wipe" aria-label="Reveal the robot with the left arrow or the services list with the right arrow">
 </div>
-<div class="service-list">
-<details name="services" open>
-<summary>Hand-coded. A human touch.</summary>
-<p>I build around the questions your patients ask. Then I check the details myself, from the spacing on a phone to the link that takes a patient to the right clinic.</p>
-</details>
-<details name="services">
-<summary>What goes on the page?</summary>
-<p>We agree on the pages, colours and layout. I build a mobile-friendly site around the conditions you treat and the clinics you run.</p>
-</details>
-<details name="services">
-<summary>Enquiries and booking</summary>
-<p>Patients can find your clinics and contact your secretary. Platinum adds direct links to each hospital profile, your insurers and review sites.</p>
-</details>
-<details name="services">
-<summary>Launch and support</summary>
-<p>We review the site together and test every link. You get a written guide and one to six support sessions in the first year, depending on your package.</p>
-</details>
+<div class="caption" id="gesture" aria-live="polite">Drag left or tap Robot view, then choose an arm.</div>
+<div id="service" tabindex="-1" hidden><div><h3></h3><p></p></div><a class="pill" href="#booking">Try booking ↓</a></div>
 </div>
+<div class="twocol" id="booking"><div><div class="category-line">Platinum · Booking demo</div><h3>Where would you like to be seen?</h3><p>Try the insured or self-pay route. The links open real hospital profiles. This example doesn’t book an appointment.</p></div><div class="bespoke clinic"><div id="trial" aria-live="polite"></div><div id="lesson" class="caption"></div></div></div>
+<div id="insurers"><h3>Can I use my insurance?</h3><p>We link to your recognised insurers so patients can check their cover before booking.</p><div><a class="underline" href="https://www.finder.bupa.co.uk/" target="_blank" rel="noopener">Bupa ↗</a><a class="underline" href="https://www.axahealth.co.uk/health-insurance/members/making-a-claim/accessing-treatment/" target="_blank" rel="noopener">AXA Health ↗</a><a class="underline" href="https://www.aviva.co.uk/help-and-support/claims/health-insurance/" target="_blank" rel="noopener">Aviva ↗</a><a class="underline" href="https://www.vitality.co.uk/support/health/how-to-find-a-consultant/" target="_blank" rel="noopener">Vitality ↗</a><a class="underline" href="https://www.wpa.org.uk/healthcare-providers/healthcare-provider-search" target="_blank" rel="noopener">WPA ↗</a><a class="underline" href="https://healix.com/health/members" target="_blank" rel="noopener">Healix ↗</a></div><small>Example links only. Check eligibility directly with the insurer.</small></div></div></section>
+<section id="review" class="pad"><div class="bound twocol"><div><div class="category-line">Free website review</div><h2>Can patients find their way to you?</h2><p>Send your website or hospital profile. I’ll review it on mobile and desktop and send a private summary within five working days.</p><p>You’ll get quick fixes, what patients still can’t do and one idea to try. Five reviews a month, with no obligation.</p></div>
+<form id="reviewForm"><label>Website or hospital profile<input type="text" name="site" inputmode="url" autocomplete="url" required placeholder="yourpractice.co.uk" maxlength="360"></label>
+<div class="fields"><label>Name<input required name="person" autocomplete="name" maxlength="100"></label><label>Email<input required name="email" autocomplete="email" type="email" maxlength="140"></label></div>
+<button class="pill">Get a free review ↗</button><small id="reviewNote" role="status">Opens your email app. Send the draft to <a class="underline" href="mailto:nity@uroref.com">nity@uroref.com</a>.</small></form>
 </div></section>
-<section class="quote slow-burn" aria-labelledby="slow">
-<div class="bound"><h2 id="slow">Focus on<br>the slow<br>burn.</h2></div>
-<img src="slow-burn.webp" loading="lazy" alt="Silver smoke rising from a glowing piece of anthracite.">
-</section>
-<section class="paper pad" id="packages"><div class="bound"><div class="bench">
-<div class="category-line">Pricing</div>
-<h2 id="fees">What does a consultant website cost?</h2>
-<table aria-labelledby="fees" aria-describedby="price-note">
-<thead><tr><th scope="col">Provider</th><th scope="col">What you get</th><th scope="col">Build fee</th></tr></thead>
-<tbody>
-<tr><th scope="row"><a href="https://doctorwebsites.co.uk/packages/" target="_blank" rel="noopener">Doctor Websites ↗</a></th><td>Starter includes five pages, a domain, email and an enquiry form.</td><td>£1,500<small>+ VAT</small></td></tr>
-<tr><th scope="row"><a href="https://wpprodevs.com/services/medical-healthcare-website-design-uk" target="_blank" rel="noopener">WP Pro Devs ↗</a></th><td>Starter covers up to six pages and a booking link. Hosting and domain cost extra.</td><td>£1,500–£2,500</td></tr>
-<tr><th scope="row"><a href="https://tryglister.com/industries/healthcare-marketing" target="_blank" rel="noopener">Glister ↗</a></th><td>Design, copy and a year of hosting and maintenance. Then £100 a month + VAT. Managed plans reduce the build fee.</td><td>£2,500<small>+ VAT</small></td></tr>
-<tr><th scope="row">UroRef Studio</th><td>Bronze gives you one long page. Silver covers up to six pages. Both include a handover guide and first-year support. Domain and hosting cost extra.</td><td>£990<small>Bronze</small>£1,890<small>Silver</small></td></tr>
+<section class="paper pad" id="market"><div class="bound"><div class="bench">
+<div class="category-line">UK price comparison</div>
+<h2 id="fees">What does it cost elsewhere?</h2>
+<p>Elite Digital lists its Practice package from £2,950. Aethus starts at £5,000 for a new site and £15,000 for larger projects. Here’s how monthly fees affect the total.</p>
+<table aria-labelledby="fees" aria-describedby="price-note"><thead><tr><th scope="col">Provider</th><th scope="col">Published fees and scope</th><th scope="col">Three years</th></tr></thead><tbody>
+<tr><th scope="row"><a href="https://www.medicalwebdesigns.co.uk/websites/">Medical Web Designs ↗</a></th><td>Managed site with hosting, email and updates. From £999 plus £29 a month.</td><td>From £2,043</td></tr>
+<tr><th scope="row"><a href="https://elitedigitalagency.io/industries/healthcare/private-consultants-surgeons/">Elite Digital ↗</a></th><td>Practice covers up to 12 pages with booking. From £2,950. Optional care from £299 a month.</td><td>From £2,950<small>Build alone</small>£13,714<small>With 36 months of care</small></td></tr>
+<tr><th scope="row"><a href="https://www.kdweb.co.uk/websites-for-doctors">KD Web ↗</a></th><td>Entry subscription with hosting and support. £250 a month for 36 months.</td><td>£9,000</td></tr>
+<tr><th scope="row"><a href="https://aethus.co.uk/pricing">Aethus ↗</a></th><td>New site from £5,000 plus required managed hosting at £40 a month, excluding VAT.</td><td>From £6,440</td></tr>
+<tr><th scope="row">UroRef Studio</th><td>Platinum covers up to 20 pages and two bespoke options. £3,150 plus estimated hosting at £0–£8 a month, excluding VAT.</td><td>£3,150–£3,438</td></tr>
 </tbody></table>
-<p id="price-note">We checked these published UK prices on 15 December 2026. Each provider sets its own scope and ongoing charges. VAT is shown where specified. Select a provider to check its latest terms.</p>
-</div>
-<div class="twocol"><div><div class="tag">Packages</div><h2>Our four packages.</h2></div><p>Here’s how each build could look. We agree your exact pages, features, timing and price in writing before work starts.</p></div>
+<p id="price-note">Checked 15 December 2026. Select a provider for its terms. Totals use the listed fees for 36 months at unchanged rates. Scope and VAT treatment vary. No additional tax, domains or optional services are added unless shown.</p>
+</div></div></section>
+<section class="paper pad" id="packages"><div class="bound">
+<div class="category-line">UroRef Studio · Prices exclude VAT</div><h2>Four packages. One build fee.</h2>
+<p id="included">Every site includes a mobile layout, copy drafted from your profile, an enquiry route, search setup, visitor counts without tracking cookies and hosting setup in your name. You own your site and get a guide and first-year support.</p>
 <div class="product-nav tabs-nav" id="planview" role="group" aria-label="Compare package details"><button aria-pressed="true">Website</button><button aria-pressed="false">Support</button><button aria-pressed="false">All details</button></div>
 <div id="plans" class="website"></div>
-<div class="found"><div><div class="tag">Founding offer</div><h3>Platinum for £3,490</h3></div><p>For the first three Platinum clients who agree to be named in the portfolio and give an honest review after launch. Ask about availability.</p><a href="#brief" data-tier="Founding Platinum" class="pill">Enquire</a></div>
-<details><summary>What does Platinum include?</summary><p>Patients can browse by symptom, see recognised insurers and reach your profile at each hospital or your secretary. We link to Doctify and Google reviews where available. Booking takes place with the provider.</p><p>Rate limits, firewall rules and bot checks can deter automated scraping. They cannot prevent all copying. Provider capabilities and fees vary.</p></details>
-<details><summary>How do you build my site?</summary><p>I tailor a starting template to your practice using HTML and CSS, with Tailwind where useful. AI tools can help with coding, layout adjustments, images and film. I review the work and you approve the content before launch.</p></details>
-<details><summary>Revisions, support and handover</summary><p>One round means one consolidated set of changes. A support session covers a task of up to 30 minutes during year one. Extra revisions, troubleshooting and ad hoc time are £75 an hour by agreement. Higher tiers take priority, subject to UroRef Ltd’s availability.</p><p>Gold and Platinum include a planned three-hour recorded maintenance course. We confirm delivery in your written scope.</p></details>
-<details id="options"><summary>Film, voice, 3D and optional extras</summary><p>Patient explainer videos start at £490 without filming or £1,290 with filming. We agree the script, captions, edit and rights first. Bespoke models, animation, AR, VR, avatars, narration, photography and branding are quoted separately.</p><div id="extras"></div></details>
-<details><summary>What do I pay separately?</summary><p>For budgeting, allow around £8 a year for a .co.uk domain and £7 a month for entry-level hosting, before VAT. <a href="https://krystal.io/domains" target="_blank">Domain example</a> · <a href="https://krystal.io/hosting" target="_blank">Hosting example</a></p><p>Email, licensed stock, paid fonts, external booking and review tools, specialist software and GPU rendering are separate where needed. We agree those costs first. VAT applies where due.</p></details>
-<a href="UroRef-Studio.pdf" class="download" download><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M8 13h8m-8 4h6"/></svg>Download the technical brochure <span>PDF</span></a>
+<div class="found"><div><div class="tag">Founding offer</div><h3>Platinum for £2,850</h3></div><p>Excluding VAT. For the first three Platinum clients who agree to be named in the portfolio and give an honest review after launch. Ask about availability.</p><a href="#brief" data-tier="Founding Platinum" class="pill">Enquire</a></div>
+<p class="terms">Half on agreement and half at launch. You pay for your domain and hosting directly. Budget £0–£8 a month for hosting. Portraits, stock licences, email and paid third-party services are separate. Optional care costs £290 a year.</p>
+<details id="options"><summary>Bespoke options and extras</summary><p>Choose from 3D, AR, a captioned explainer or an on-site assistant. We agree the scope in writing, including any filming or specialist production costs. Extra videos start at £490 without filming or £1,290 with filming. Other bespoke work is quoted individually. All prices exclude VAT.</p><div id="extras"></div></details>
+<a href="UroRef-Studio.pdf?v=20261215b" class="download" download><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M8 13h8m-8 4h6"/></svg>Download the technical brochure <span>PDF</span></a>
 </div></section>
-<section id="brief" class="black pad"><div class="bound twocol"><div><div class="tag">Project brief</div><h2>Tell me about<br><em>your practice.</em></h2><p>Use the short form here or work through the guided brief at your own pace. Please leave out patient information and passwords.</p><div class="actions"><a class="pill" href="brief.html" id="guided">Start guided brief</a><a class="plain" href="https://wa.me/447354596118">Voice note on WhatsApp</a></div><div class="identity"><img src="mark.svg" width="44" height="44" alt="" loading="lazy"><div><b>Nity G</b><br>Founder, UroRef Studio<br>Urology Trainee<br><a class="plain" href="mailto:nity@uroref.com">nity@uroref.com</a></div></div></div>
+<section class="black pad" id="process"><div class="bound"><h2>How it works.</h2><div class="steps"><div><small>01</small><h3>Brief</h3><p>Send a short brief or a WhatsApp voice note.</p></div><div><small>02</small><h3>Design</h3><p>We agree the pages, design, price and dates by email.</p></div><div><small>03</small><h3>Build</h3><p>I build your site. You review drafts on your phone and sign off the wording.</p></div><div><small>04</small><h3>Launch</h3><p>You get the files, a guide and support sessions throughout your first year.</p></div></div></div></section><section class="about-area pad" id="about"><div class="bound">
+<div class="content"><div class="big-text category-line">The studio</div>
+<h2>Why I build these sites.</h2>
+<div class="bio"><p>I’m Nity G, a urology registrar. In clinic, I hear the questions patients bring to their first appointment. I build your website around those questions, from finding the right hospital to understanding a procedure.</p>
+<strong>Nity G</strong><span>Founder, UroRef Studio<br>Urology Trainee</span></div><button class="watch"><span aria-hidden="true">▶</span> Studio film <small>0:39</small></button>
+</div>
+<img class="right-image" src="nity-g.webp" alt="Nity G, founder of UroRef Studio" loading="lazy">
+</div></section>
+<section id="faq" class="pad paper"><div class="bound"><h2>Before you start.</h2>
+<details><summary>Why can you charge less than a large agency?</summary><p>You work directly with me. There’s no account manager or compulsory retainer.</p></details>
+<details><summary>Do I pay every month?</summary><p>There’s no monthly Studio fee. You pay your domain and hosting providers directly.</p></details>
+<details><summary>Who owns the website?</summary><p>You own the bespoke code and control the accounts. Any developer can take over. Licensed assets keep their own terms.</p></details>
+<details><summary>Will you have time around clinical work?</summary><p>I limit the projects I take on. We agree dates by email and I flag delays early.</p></details>
+<details><summary>What if I want changes later?</summary><p>First-year support sessions last up to 30 minutes. Further work costs £75 an hour excluding VAT, agreed in advance.</p></details>
+<details><summary>What do you need from me?</summary><p>A brief, your portrait and a hospital profile. I draft the copy for you to correct.</p></details>
+<details><summary>How do you build it?</summary><p>I start with HTML and CSS, using Tailwind where it fits. I design the pages around your clinics and test the booking links on mobile.</p></details>
+<details><summary>What can the site assistant answer?</summary><p>It looks up approved information on the device and shows the source. It gives no medical advice and stores no questions.</p></details>
+<details><summary>Who checks the clinical wording?</summary><p>I flag claims and comparisons for review. You approve every page before launch.</p></details>
+<details><summary>Can I start with my current site?</summary><p>Yes. <a class="underline" href="#review">Get a free review</a> before choosing a package.</p></details>
+</div></section>
+<section id="brief" class="black pad"><div class="bound twocol"><div><div class="tag">Project brief</div><h2>Tell me about<br><em>your practice.</em></h2><p>Start here in two minutes or save your progress in the guided brief. Please leave out patient information and passwords.</p><div class="actions"><a class="pill" href="brief.html" id="guided">Start guided brief</a><a class="plain" href="https://wa.me/447354596118">Voice note on WhatsApp</a><a class="plain" href="#review">Get a free review</a></div><div class="identity"><img src="mark.svg" width="44" height="44" alt="" loading="lazy"><div><b>Nity G</b><br>Founder, UroRef Studio<br>Urology Trainee<br><a class="plain" href="mailto:nity@uroref.com">nity@uroref.com</a></div></div></div>
 <form id="builder">
 <div class="fields"><label>Your name<input name="Name" placeholder="Consultant name" autocomplete="name" maxlength="80" required></label><label>Email<input name="Email" type="email" autocomplete="email" required></label><label>Specialty<input name="Specialty" required placeholder="Your specialty" maxlength="90"></label></div>
-<label>Package<select name="Package" id="package"><option>Help me choose</option></select></label>
+<label>Package (excl. VAT)<select name="Package" id="package"><option>Help me choose</option></select></label>
 <details open><summary>Look and feel</summary><div id="colours" class="chips"></div><div class="palette"><div><small>YOUR PRACTICE</small><span id="preview">Consultant profile</span></div><b>Book a visit</b></div>
 <label>Style, colours and websites you admire<textarea name="Style" rows="2" maxlength="450" placeholder="Calm and precise. I like the typography on…"></textarea></label></details>
 <details><summary>Clinics, bookings and pages</summary><label>Where do you see patients?<textarea rows="3" name="Clinics" placeholder="Hospitals, insurer list, review links, secretary or booking portals" maxlength="550"></textarea></label><label>What should the website cover?<textarea rows="3" name="Pages" placeholder="Conditions, treatments, fees, research or referral information" maxlength="450"></textarea></label></details>
@@ -688,8 +797,7 @@ header .brand i{color:#ee522b;font-weight:bold}
 </main>
 <footer><div class="bound"><a href="https://uroref.com/">UroRef home</a><span>UroRef site created in February 2025<br>© 2025–2026 UroRef Ltd. All rights reserved.<br>Company number 17504491</span><a href="#main-content">Back to top</a></div></footer>
 <dialog id="film" aria-label="Why UroRef Studio"><button aria-label="Close film" id="close">×</button><video src="UroRef-Studio.mp4" poster="theatre.jpg" preload="none" playsinline controls><track src="film.vtt" kind="captions" srclang="en" label="English"></video></dialog>
-<script>const files={"laser.jpg": "laser.jpg", "laser.mp4": "laser.mp4", "laser.glb": "laser.glb", "laser-qr.png": "laser-qr.png", "stone.jpg": "stone.jpg", "stone.mp4": "stone.mp4", "stone.glb": "stone.glb", "stone-qr.png": "stone-qr.png", "rezum.jpg": "rezum.jpg", "rezum.mp4": "rezum.mp4", "rezum.glb": "rezum.glb", "rezum-qr.png": "rezum-qr.png", "prostate.jpg": "prostate.jpg", "prostate.mp4": "prostate.mp4", "prostate.glb": "prostate.glb", "prostate-qr.png": "prostate-qr.png", "studio-hands.jpg": "studio-hands.jpg", "studio-iris.jpg": "studio-iris.jpg", "studio-doctor.jpg": "studio-doctor.jpg", "model-viewer.min.js": "./model-viewer.min.js"};const briefURL='brief.html';document.querySelector("header .pill").href=briefURL;document.querySelector("#guided").href=briefURL;</script>
-<dialog id="concept-preview" aria-label="Design concept"><button id="concept-close" aria-label="Close concept">×</button><h2>Concept</h2><div class="preview-pane"></div></dialog>
+<script>const files={"laser.jpg": "laser.jpg", "laser.mp4": "laser.mp4", "laser.glb": "laser.glb", "laser-qr.png": "laser-qr.png", "stone.jpg": "stone.jpg", "stone.mp4": "stone.mp4", "stone.glb": "stone.glb", "stone-qr.png": "stone-qr.png", "rezum.jpg": "rezum.jpg", "rezum.mp4": "rezum.mp4", "rezum.glb": "rezum.glb", "rezum-qr.png": "rezum-qr.png", "prostate.jpg": "prostate.jpg", "prostate.mp4": "prostate.mp4", "prostate.glb": "prostate.glb", "prostate-qr.png": "prostate-qr.png", "studio-hands.jpg": "studio-hands.jpg", "project-uroref.jpg": "project-uroref.jpg", "studio-doctor.jpg": "studio-doctor.jpg", "model-viewer.min.js": "./model-viewer.min.js"};const briefURL='brief.html';document.querySelector("header .pill").href=briefURL;document.querySelector("#guided").href=briefURL;</script>
 <script src="jquery-3.7.1.min.js"></script><script src="catalog-slider.min.js"></script><script>const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const dialog=$('#film'),video=$('#film video');
@@ -721,35 +829,70 @@ function show(step=0,focus=true){
  }
  if(focus){const h3=trial.querySelector('h3');h3.tabIndex=-1;h3.focus({preventScroll:true})}
 }
-const wipe=$('#wipe'),reveal=$('#reveal'),screen=$('.bespoke'),basic=$('.basic');
-function compare(value){
- wipe.value=value;reveal.style.setProperty('--cut',value+'%')
- const split=value>0&&value<100
- reveal.classList.toggle('split',split);reveal.classList.toggle('generic',value===100)
- screen.inert=value!==0;basic.inert=value!==100
- $$('#compare button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===(split?1:value===100?0:2))))
- wipe.setAttribute('aria-valuetext',value+'% template, '+(100-value)+'% hand-coded')
- if(!trial.firstChild||value===0)show(0,false)
- lesson.textContent=split?'Choose Template or Hand-coded to try the booking journey.':value?'Try contacting the practice.':'Choose a hospital to see its booking route.'
+show(0,false)
+const wipe=$('#wipe'),reveal=$('#reveal'),screen=$('#reveal .bespoke'),basic=$('.basic'),service=$('#service'),hot=$$('.hot')
+const services=[
+ ['Prostate surgery','For a prostate cancer consultation, bring your biopsy report if available and ask how each treatment could affect daily life.'],
+ ['Kidney surgery','Ask your surgeon to show you the position of the kidney lump and explain whether part of the kidney can be preserved.'],
+ ['Bladder surgery','If bladder removal is being discussed, ask how urine would leave your body and what support is available after surgery.'],
+ ['Reconstruction','If the tube draining the kidney has narrowed, ask where the narrowing is and what a repair would involve.']
+]
+function compare(val){
+ const v=Math.round(Math.min(100,Math.max(0,val)))
+ wipe.value=v;reveal.style.setProperty('--cut',v+'%')
+ reveal.classList.toggle('split',v>0&&v<100);reveal.classList.toggle('generic',v===100)
+ basic.inert=v!==100;screen.inert=v===100
+ hot.forEach(btn=>{btn.inert=parseFloat(btn.style.left)<v+3&&v>0;btn.setAttribute('aria-expanded','false')})
+ $$('#compare button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===(v===100?0:v===0?2:1))))
+ wipe.setAttribute('aria-valuetext',(100-v)+'% robot view')
+ service.hidden=true
+ $('#gesture').textContent=v===0?'Select an arm to explore a service.':v===100?'Choose Compare to slide between the designs.':'Drag left or tap Robot view, then choose an arm.'
 }
-$('#generic-contact').onclick=()=>{const answer=$('#contact-answer');answer.hidden=!answer.hidden;$('#generic-contact').textContent=answer.hidden?'Contact us':'Go back'}
-wipe.oninput=()=>compare(+wipe.value)
-wipe.onchange=()=>{if(+wipe.value<7)compare(0);else if(+wipe.value>93)compare(100)}
-group('#compare',i=>compare([100,50,0][i]))
+function touched(){reveal.classList.add('used')}
+group('#compare',i=>{touched();compare([100,50,0][i])})
+wipe.oninput=()=>{touched();compare(+wipe.value)}
+wipe.onchange=()=>{if(+wipe.value<10)compare(0);else if(+wipe.value>90)compare(100)}
+let drag=null
+reveal.addEventListener('pointerdown',e=>{
+ if(e.button||e.target.closest('button,a'))return
+ touched();let {left,width}=reveal.getBoundingClientRect();drag={id:e.pointerId,left,width,start:e.clientX,v:+wipe.value};reveal.setPointerCapture(e.pointerId)
+})
+reveal.onpointermove=e=>{if(drag?.id===e.pointerId)compare(drag.v+100*(e.clientX-drag.start)/drag.width)}
+reveal.onpointerup=e=>{
+ if(drag?.id!==e.pointerId)return
+ if(Math.abs(e.clientX-drag.start)<5)compare(+wipe.value===0?50:0)
+ else if(+wipe.value<=30)compare(0);else if(+wipe.value>=80)compare(100)
+ drag=null
+}
+reveal.onpointercancel=()=>drag=null
+hot.forEach((btn,i)=>btn.onclick=()=>{
+ touched();compare(0);btn.setAttribute('aria-expanded','true')
+ const [heading,details]=services[i];$('#service h3').textContent=heading;$('#service p').textContent=details
+ service.hidden=false;service.focus({preventScroll:true});service.scrollIntoView({block:'nearest',behavior:reduce?'instant':'smooth'})
+})
 compare(50)
+if(!reduce&&'IntersectionObserver' in window){
+ const cue=new IntersectionObserver(([entry])=>{
+ if(!entry.isIntersecting)return
+ cue.disconnect()
+ if(reveal.classList.contains('used'))return
+ let hand=new Image();hand.alt='';hand.src='swipe-studio.webp';$('.nudge').prepend(hand)
+ setTimeout(()=>reveal.classList.add('used'),3900)
+ },{threshold:.4});cue.observe(reveal)
+}
 group('#planview',i=>$('#plans').className=['website','support','all'][i]);
-const plans=[['Bronze','990','One long page',1,1,''],['Silver','1,890','Up to 6 pages',2,2,''],['Gold','2,990','Up to 12 pages',2,4,'Maintenance course*'],['Platinum','4,990','Up to 20 pages',3,6,'Maintenance course*']];
-const sitesByTier={Bronze:'One page with your biography, specialties, clinic details and a secretary contact link.',Silver:'Separate pages for your profile, conditions, procedures, locations, fees and contact details.',Gold:'Room for a treatment library, patient FAQs and individual clinic pages.',Platinum:'A symptom finder, hospital booking routes, insurer links, reviews and bot controls.'};
-const offers=[['Annual care plan','£290 a year'],['QR clinic cards','£150'],['Easy read mode','£290'],['PubMed updates','£190'],['Second language','From £390'],['Google profile and structured data','£190'],['Matching stationery','£190'],['Aftercare timelines','£150 each']];
+const plans=[['Platinum','3,150','Up to 20 pages',3,6,'Maintenance course*'],['Gold','2,600','Up to 12 pages',2,4,'Maintenance course*'],['Silver','2,050','Up to 6 pages',2,2,''],['Bronze','1,500','Up to 3 pages',1,1,'']];
+const sitesByTier={Bronze:'Your profile, the conditions you treat, clinic details and a contact form.',Silver:'Dedicated condition and procedure pages, fees, locations and a page for referring GPs.',Gold:'One bespoke option, a treatment library, clinic pages and patient FAQs.',Platinum:'£550 more than Gold adds a second bespoke option, hospital booking routes, insurer links, reviews and a symptom finder.'};
+const offers=[['Annual care plan','£290 a year'],['QR clinic cards','£150'],['Easy read mode','£290'],['PubMed updates','£190'],['Second language','From £390'],['Matching stationery','£190'],['Aftercare timelines','£150 each']];
 for(let [k,v] of offers)$('#extras').insertAdjacentHTML('beforeend','<div><span>'+k+'</span><b>'+v+'</b></div>');
 const sel=$('#package');for(let [tier,price,pages,r,s,extra] of plans){
- sel.add(new Option(tier+' · £'+price,tier));$('#plans').insertAdjacentHTML('beforeend','<article class="plan"><h3>'+tier+'</h3><b>£'+price+'</b><div class="size">'+pages+'</div><div class="use">'+sitesByTier[tier]+'</div><p class="supportinfo">'+r+' revision round'+(r>1?'s':'')+'<br>'+s+' support session'+(s>1?'s':'')+'<br>'+extra+'</p><a class="plain" data-tier="'+tier+'" href="#brief">Choose '+tier+'</a></article>')}
+ sel.add(new Option(tier+' · £'+price+' excl. VAT',tier));$('#plans').insertAdjacentHTML('beforeend','<article class="plan">'+(tier==='Platinum'?'<span class="recommended">Recommended</span>':'')+'<h3>'+tier+'</h3><b>£'+price+'</b><small>Excl. VAT · You own the site</small><div class="size">'+pages+'</div><div class="use">'+sitesByTier[tier]+'</div><p class="supportinfo">'+r+' revision round'+(r>1?'s':'')+'<br>'+s+' support session'+(s>1?'s':'')+'<br>'+extra+'</p><a class="plain" data-tier="'+tier+'" href="#brief">Choose '+tier+'</a></article>')}
 $('#plans').insertAdjacentHTML('afterend','<p style="font-size:14px;margin:15px 0 25px">* Three hours of recorded training are planned. We confirm availability before agreement.</p>');
-sel.add(new Option('Founding Platinum · £3,490','Founding Platinum'));$$('[data-tier]').forEach(a=>a.onclick=()=>{sel.value=a.dataset.tier;refreshSummary()});
+sel.add(new Option('Founding Platinum · £2,850 excl. VAT','Founding Platinum'));$$('[data-tier]').forEach(a=>a.onclick=()=>{sel.value=a.dataset.tier;refreshSummary()});
 const form=$('#builder');form.elements.Name.oninput=e=>$('#preview').textContent=e.target.value||'Consultant profile';
 for(let [name,tone,bg] of [['Graphite','#151515','#e9e9e9'],['Teal','#005555','#ddf1ef'],['Navy','#182947','#e7eefb'],['Plum','#572343','#f5e9f2'],['Forest','#284821','#e9f1e6']]){
  const l=document.createElement('label');l.innerHTML='<input type="radio" name="Palette" value="'+name+'" '+(name==='Graphite'?'checked':'')+'>'+name;$('#colours').append(l);l.onchange=()=>{$('.palette').style.background=bg;$('.palette').style.setProperty('--tone',tone)}}
-for(let item of ['Hospital links','Insurer logos','3D diagnosis','3D procedure','AR','VR','Narration','Clinician film','AI avatar','Pictures']){const l=document.createElement('label');l.className='asset';l.innerHTML=item+'<select name="'+item+'"><option>Undecided</option><option>Not needed</option><option>Commission</option><option>Licensed stock</option><option>I can provide</option></select>';$('#assets').append(l)}
+for(let item of ['Hospital links','Insurer links','3D diagnosis','3D procedure','AR','VR','Narration','Clinician film','Site assistant','Pictures']){const l=document.createElement('label');l.className='asset';l.innerHTML=item+'<select name="'+item+'"><option>Undecided</option><option>Not needed</option><option>Commission</option><option>Licensed stock</option><option>I can provide</option></select>';$('#assets').append(l)}
 function refreshSummary(){
  const data=new FormData(form),tier=sel.value,plan=plans.find(row=>row[0]===(tier==='Founding Platinum'?'Platinum':tier));
  const entries=[['Package',sel.selectedOptions[0].textContent],['Palette',data.get('Palette')]];
@@ -766,17 +909,9 @@ $('#save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjec
 function linkedFilm(){if(location.hash==='#film'&&!dialog.open){$('.sample video').pause();dialog.showModal();video.play().catch(()=>{});}}
 window.addEventListener('hashchange',linkedFilm);linkedFilm();
 
-(()=>{
- const belt=$('.belt'),track=$('.track'),hold=$('#hold');
- const copy=$('.logos').cloneNode(true);copy.setAttribute('aria-hidden','true');
- copy.querySelectorAll('a').forEach(a=>a.tabIndex=-1);track.append(copy);
- function pause(v){belt.classList.toggle('still',v);hold.textContent=v?'Animate logos':'Pause logos'}
- pause(reduce);hold.onclick=()=>pause(!belt.classList.contains('still'));
- belt.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))pause(true)});
-})();
 // Studio edition of the Mollee catalogue. Slick is loaded locally.
 (()=>{
-const tabs=$$('.products-nav button'),prev=$('.js-catalog-prev'),next=$('.js-catalog-next');
+const tabs=[],prev=$('.js-catalog-prev'),next=$('.js-catalog-next');
 let rail, size=0, wheelTime=0;
 const jq=window.jQuery;
 function report(i){
@@ -790,7 +925,7 @@ function activate(id){
  tabs.forEach(t=>t.setAttribute('aria-pressed',String(t.dataset.rail===id)))
  if(!jq?.fn?.slick){rail.scrollLeft=0;return}
  jq(rail).on('beforeChange.studio',(e,s,i,n)=>report(n)).slick({
-   dots:false,arrows:false,slidesToShow:3,slidesToScroll:1,infinite:true,speed:reduce?0:420,
+   dots:false,arrows:false,slidesToShow:2,slidesToScroll:1,infinite:true,speed:reduce?0:420,
    autoplay:false,swipeToSlide:true,touchThreshold:7,rows:0,accessibility:true,
    responsive:[{breakpoint:1030,settings:{slidesToShow:2}},{breakpoint:680,settings:{slidesToShow:1}}]
  })
@@ -805,21 +940,39 @@ $('.rail-window').addEventListener('wheel',e=>{
  if(!delta)return;e.preventDefault()
  if(Date.now()-wheelTime>490&&Math.abs(delta)>3){shift(Math.sign(delta));wheelTime=Date.now()}
 },{passive:false})
-tabs.forEach(t=>t.onclick=()=>{activate(t.dataset.rail);history.replaceState(null,'',t.dataset.rail==='work'?'#work':'#products')})
-function showCollection(){if(['#work','#products'].includes(location.hash)){activate(location.hash==='#work'?'work':'catalog');$('#products').scrollIntoView()}}
-activate(location.hash==='#work'?'work':'catalog')
-window.addEventListener('hashchange',showCollection)
-for(let a of $$('a[href="#work"],a[href="#products"]'))a.onclick=e=>{e.preventDefault();history.pushState(null,'',a.hash);showCollection()}
-if(location.hash==='#work')requestAnimationFrame(showCollection)
-$('.rail-window').addEventListener('click',e=>{
- const btn=e.target.closest('[data-concept]');if(!btn)return
- const modal=$('#concept-preview');modal.querySelector('.preview-pane').replaceChildren(btn.querySelector('.art').cloneNode(true))
- modal.querySelector('h2').textContent=btn.querySelector('strong').textContent;modal.showModal()
-})
-$('#concept-close').onclick=()=>$('#concept-preview').close()
-function options(){if(location.hash==='#options')$('#options').open=true}
-window.addEventListener('hashchange',options);options()
+activate('work-list')
 })();
+group('#chooseDemo',i=>{
+ $('.sample video').pause()
+ $$('.feature').forEach((panel,n)=>panel.hidden=i!==n)
+})
+const answers=[
+ [/insur|bupa|axa|aviva|vitality|wpa|healix|cover|policy/i,'Check that your policy covers both the consultant and the hospital before you book.','Insurer links','#insurers'],
+ [/where|clinic|hospital|location|macclesfield|spire|circle/i,'The example includes Spire Regency in Macclesfield and a Circle Health Group consultant profile.','See clinic choices','#booking'],
+ [/book|appointment|contact|secretary|pay|fees|cost/i,'Choose a clinic and payment route. The hospital handles the booking and can confirm fees.','Try the booking route','#booking']
+]
+function answer(q){
+ const result=$('#result')
+ const item=answers.find(a=>a[0].test(q))
+ if(!item){result.textContent='No match on these pages. Try asking about booking, clinics or insurance. For medical questions, speak to a clinician.';return}
+ const a=document.createElement('a');a.href=item[3];a.textContent=item[2]+' ↗';a.className='underline'
+ result.replaceChildren(item[1]+' ',a)
+}
+$('#localSearch').onsubmit=e=>{e.preventDefault();answer($('#searchTerm').value)}
+$$('#examples button').forEach(b=>b.onclick=()=>{answer($('#searchTerm').value=b.textContent)})
+$('#reviewForm').onsubmit=e=>{
+ e.preventDefault()
+ let {site,email,person}=e.target.elements
+ let url=site.value.trim()
+ try{let parsed=new URL(/^https?:\/\//i.test(url)?url:'https://'+url);if(!parsed.hostname.includes('.')||parsed.username||parsed.password)throw Error();url=parsed.href}
+ catch{site.setCustomValidity('Enter the address of your website or hospital profile.');site.reportValidity();return}
+ const a=document.createElement('a');a.className='underline';a.href='mailto:nity@uroref.com';a.textContent='nity@uroref.com'
+ $('#reviewNote').replaceChildren('Send the draft to finish. If it didn’t open, email your name and link to ',a,'.')
+ location.href=a.href+'?subject=Free%20website%20review&body='+encodeURIComponent(['Please review my website or hospital profile.',url,person.value,email.value].join('\n'))
+}
+$('#reviewForm input').oninput=e=>e.target.setCustomValidity('')
+function showExtra(){if(location.hash==='#options')$('#options').open=true;if(location.hash==='#assistant')$('#chooseDemo button:last-child').click()}
+window.addEventListener('hashchange',showExtra);showExtra()
 function syncPlan(){const url=briefURL+(sel.value&&sel.value!=='Help me choose'?'?plan='+encodeURIComponent(sel.value):'');document.querySelector('#guided').href=url;document.querySelector('header .pill').href=url}
 sel.addEventListener('change',syncPlan)
 document.querySelectorAll('[data-tier]').forEach(a=>a.addEventListener('click',syncPlan))
@@ -828,7 +981,7 @@ document.querySelectorAll('[data-tier]').forEach(a=>a.addEventListener('click',s
 const named=new URLSearchParams(location.search).get('demo')
 if(!['laser','rezum','stone','prostate'].includes(named)&&!['#lab','#consent'].includes(location.hash))return
 $('#models').hidden=false
-if(location.hash==='#lab')requestAnimationFrame(()=>$('#lab').scrollIntoView({behavior:'instant'}))
+if(['#lab','#consent'].includes(location.hash))requestAnimationFrame(()=>$(location.hash).scrollIntoView({behavior:'instant'}))
 const examples=[
  ['laser','Laser ureteroscopy','How does the laser reach a stone?', 'A thin camera passes through the urethra and bladder into the ureter. A laser fibre inside the scope breaks the stone into smaller pieces. Your surgeon may remove fragments with a tiny basket.', 'Would I need a temporary stent afterwards?', 'https://www.ruh.nhs.uk/patients/patient_information/URO017_Ureteroscopic_stone_removal.pdf', 'A scope runs through the bladder into the ureter. A stone near the tip breaks into fragments.'],
  ['rezum','Water vapour therapy','Why does improvement take time?', 'The blue channel is the urethra. Water vapour heats the enlarged prostate tissue on either side. Over the following weeks, treated tissue can shrink, leaving more room for urine to pass. The animation compresses time. Results vary.', 'When might I notice a change in my symptoms?', 'https://www.uhcw.nhs.uk/download/clientfiles/files/Patient%20Information%20Leaflets/Surgical%20Services/Urology/Rezum.pdf', 'Cutaway of the bladder and prostate. The two lateral lobes shrink gradually and the blue passage between them widens.'],

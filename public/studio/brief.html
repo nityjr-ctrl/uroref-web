@@ -80,17 +80,17 @@ nav{margin-top:25px}.link{border:none;padding:6px 0;text-decoration:underline;te
     ""
    ],
    [
-    "Which package are you thinking of?",
+    "Which package are you thinking of? Prices exclude VAT.",
     "Tap one",
     [
-     "Bronze £990",
-     "Silver £1,890",
-     "Gold £2,990",
-     "Platinum £4,990",
-     "Founding Platinum £3,490",
+     "Bronze £1,500 excl. VAT",
+     "Silver £2,050 excl. VAT",
+     "Gold £2,600 excl. VAT",
+     "Platinum £3,150 excl. VAT",
+     "Founding Platinum £2,850 excl. VAT",
      "Not sure, advise me"
     ],
-    ""
+    "Bronze up to 3 pages, Silver 6, Gold 12 with one bespoke option, Platinum 20 with two. Founding places subject to availability."
    ],
    [
     "How should I reach you?",
@@ -1111,7 +1111,7 @@ nav{margin-top:25px}.link{border:none;padding:6px 0;text-decoration:underline;te
     ""
    ],
    [
-    "Hospital and insurer logos",
+    "Hospital and insurer links",
     "Tap one",
     [
      "I have permission",
@@ -1383,11 +1383,13 @@ nav{margin-top:25px}.link{border:none;padding:6px 0;text-decoration:underline;te
   ]
  ]
 ]</script><script>const $=s=>document.querySelector(s), box=$('#fields'),key='studio-brief-v1'
+sections.find(v=>v[0]==="Premium features and add-ons")[1].push(["Site assistant","Feature",["Yes","Maybe, tell me more","No"],"Which questions do patients ask about your clinics?"])
 let state={pos:0,answers:{},locations:1},list=[],recording,url,timer
 try{state=JSON.parse(localStorage.getItem(key))||state}catch{}
 const a=state.answers
 const plan=new URLSearchParams(location.search).get('plan')
-if(plan && !a['0-4']){const choice=sections[0][1][4][2].find(v=>v.startsWith(plan+' £'));if(choice)a['0-4']=[choice]}
+if(a['0-4']?.[0]&&!sections[0][1][4][2].includes(a['0-4'][0]))delete a['0-4']
+if(plan){const choice=sections[0][1][4][2].find(v=>v.startsWith(plan+' £'));if(choice)a['0-4']=[choice]}
 function save(){
  try{localStorage.setItem(key,JSON.stringify(state));$('#status').textContent='Draft saved on this device.'}
  catch{$('#status').textContent='Storage unavailable. Keep this page open.'}

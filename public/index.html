@@ -20,7 +20,6 @@
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
-<div class="progress" role="presentation"></div>
 
 <header class="hdr">
   <div class="wrap hdr-in">
@@ -40,6 +39,7 @@
     <button class="navtoggle" type="button" aria-expanded="false" aria-label="Open menu">
       <svg class="ic-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
       <svg class="ic-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      <span class="navtoggle-txt">Menu</span>
     </button>
   </div>
   <nav class="mobile-menu" aria-label="Mobile">
@@ -58,95 +58,74 @@
   <div class="hero-bg">
     <img src="assets/hero-corridor.jpg" alt="" width="2000" height="1116" fetchpriority="high"
          style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%">
-    <span class="hero-glow hero-glow-a" style="position:absolute;inset:0"></span>
-    <span class="hero-glow hero-glow-b" style="position:absolute;inset:0"></span>
-    <span class="hero-scrim" style="position:absolute;inset:0"></span>
-    <span class="hero-shade" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,15,28,.55),rgba(5,15,28,.18) 40%,rgba(5,15,28,.92))"></span>
-    <div class="hero-grid" data-px="0.05"></div>
+    <span class="hero-shade" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,15,28,.6),rgba(5,15,28,.3) 40%,rgba(5,15,28,.94))"></span>
   </div>
-
-  <aside class="chip chip-1" aria-hidden="true">
-    <small>Emergencies</small>
-    <b>Obstructed infected kidney</b>
-    <span class="cline"><span class="cdot" style="background:var(--cat-oncall)"></span>Resus, then decompress</span>
-  </aside>
-  <aside class="chip chip-2" aria-hidden="true">
-    <small>Drugs</small>
-    <b>Gentamicin, renal dosing</b>
-    <span class="cline"><span class="cdot" style="background:var(--cat-oncology)"></span>Checked against eGFR</span>
-  </aside>
-  <aside class="chip chip-3" aria-hidden="true">
-    <small>BAUS leaflets</small>
-    <b>Handed over by QR code</b>
-    <span class="cline"><span class="cdot" style="background:var(--teal-500)"></span>At the bedside</span>
-  </aside>
 
   <div class="wrap hero-copy">
-    <span class="kicker" data-reveal style="--d:0s"><span class="dot"></span>iOS · Android · Web · Free</span>
-    <h1 class="js-words"><span class="w" style="--wi:0">Smarter</span> <span class="w" style="--wi:1">on-call.</span><br><span class="accent"><span class="w" style="--wi:2">Better</span> <span class="w" style="--wi:3">decisions.</span></span></h1>
-    <p class="hero-sub" data-reveal style="--d:.25s">The urology reference I wanted in my pocket at 2am.</p>
-    <div class="hero-cta" data-reveal style="--d:.4s">
+    <h1>Smarter on-call.<br><span class="accent">Better decisions.</span></h1>
+    <p class="hero-sub">The urology reference I wanted in my pocket at 2am.</p>
+    <div class="hero-cta">
       <a class="btn btn-lg btn-primary" href="https://apps.apple.com/us/app/uroref/id6761680168">App Store</a>
       <a class="btn btn-lg btn-ghost" href="https://play.google.com/store/apps/details?id=com.nityg.uroref">Google Play</a>
-      <a class="btn btn-lg btn-quiet" href="#projects">The projects ↓</a>
+      <a class="btn btn-lg btn-quiet" href="#projects">See the projects</a>
     </div>
+    <p class="hero-note">Free on iOS, Android and the web. The core reference works without signal.</p>
   </div>
-  <a class="scroll-hint" href="#stats" aria-label="Scroll to statistics"><span></span>Scroll</a>
 </section>
 
-<!-- ============================================== stats -->
+<!-- ============================================== facts -->
 <div class="band" id="stats">
   <div class="wrap">
-    <div class="stats" data-countup>
-      <div class="stat" data-reveal style="--d:0s"><b><span data-count="700">700</span><sup>+</sup></b><span>Combined downloads*</span></div>
-      <div class="stat" data-reveal style="--d:.06s"><b><span data-count="6">6</span></b><span>Modules in the app</span></div>
-      <div class="stat" data-reveal style="--d:.12s"><b><span data-count="31">31</span></b><span>BAUS patient leaflets</span></div>
-      <div class="stat" data-reveal style="--d:.18s"><b><span data-count="0">0</span></b><span>Bars of signal required</span></div>
-    </div>
-    <p class="caveat stats-caveat" data-reveal style="--d:.2s">* Combined App Store and Google Play download total as of August 2026. Downloads do not represent verified unique users, active users or trainee status. The core reference works offline; leaflet downloads and Ariadne need a connection.</p>
+    <dl class="facts">
+      <div class="fact"><dd>700<sup>+</sup></dd><dt>Combined downloads, August 2026*</dt></div>
+      <div class="fact"><dd>6</dd><dt>Modules in the app</dt></div>
+      <div class="fact"><dd>31</dd><dt>BAUS patient leaflets</dt></div>
+      <div class="fact"><dd>Offline</dd><dt>Core reference, no signal needed</dt></div>
+    </dl>
+    <p class="caveat stats-caveat">* Combined App Store and Google Play download total as of August 2026. Downloads do not represent verified unique users, active users or trainee status. The core reference works offline; leaflet downloads and Ariadne need a connection.</p>
   </div>
 </div>
 
 <!-- ============================================== 01 the app -->
 <section class="section" id="app" aria-labelledby="app-h">
   <div class="wrap">
-    <div class="seclabel" data-reveal style="--d:0s"><span class="num">01</span><span class="txt">The app</span><span class="rule"></span></div>
-    <h2 class="h-section" id="app-h" data-reveal style="--d:.06s">Six things, reachable in <span class="accent">seconds.</span></h2>
+    <div class="seclabel"><span class="num">01</span><span class="txt">The app</span><span class="rule"></span></div>
+    <h2 class="h-section" id="app-h">Six things, reachable in <span class="accent">seconds.</span></h2>
 
-    <div class="cards-3" style="margin-top:56px">
-      <article class="card" data-reveal style="--d:0s;--accent:var(--teal-500)">
-        <span class="glyph" aria-hidden="true">🩺</span><span class="tag">Reference</span>
+    <ul class="modules" aria-label="Modules in the app">
+      <li class="module">
+        <span class="module-cat">Reference</span>
         <h3>Procedures</h3>
         <p>Consent risks, operative steps, post-op orders, ward round checklists.</p>
-      </article>
-      <article class="card" data-reveal style="--d:.06s;--accent:var(--cat-oncall)">
-        <span class="glyph" aria-hidden="true">🚨</span><span class="tag" style="color:var(--cat-oncall)">On call</span>
+      </li>
+      <li class="module">
+        <span class="module-cat">On call</span>
         <h3>Emergencies</h3>
         <p>Haematuria, retention, torsion, priapism, penile fracture, paraphimosis, catheter trouble.</p>
-      </article>
-      <article class="card" data-reveal style="--d:.12s;--accent:var(--cat-oncology)">
-        <span class="glyph" aria-hidden="true">💊</span><span class="tag" style="color:var(--cat-oncology)">Prescribing</span>
+      </li>
+      <li class="module">
+        <span class="module-cat">Prescribing</span>
         <h3>Drugs</h3>
         <p>Doses, antibiotic protocols, renal adjustment, interaction flags.</p>
-      </article>
-      <article class="card" data-reveal style="--d:0s;--accent:var(--cat-frcs)">
-        <span class="glyph" aria-hidden="true">🧮</span><span class="tag" style="color:var(--cat-frcs)">Scoring</span>
+      </li>
+      <li class="module">
+        <span class="module-cat">Scoring</span>
         <h3>Calculators</h3>
         <p>IDENTIFY, MIMIC, TWIST, eGFR, CPG, prostate volume.</p>
-      </article>
-      <article class="card" data-reveal style="--d:.06s;--accent:var(--cat-landmark)">
-        <span class="glyph" aria-hidden="true">🏥</span><span class="tag" style="color:var(--cat-landmark)">Outpatients</span>
+      </li>
+      <li class="module">
+        <span class="module-cat">Outpatients</span>
         <h3>Clinic</h3>
         <p>Presentation frameworks, investigation pathways, referral guidance.</p>
-      </article>
-      <article class="card" data-reveal style="--d:.12s;--accent:var(--cat-default)">
-        <span class="glyph" aria-hidden="true">📄</span><span class="tag" style="color:var(--cat-default)">Patients</span>
-        <h3>BAUS Leaflets</h3>
+      </li>
+      <li class="module">
+        <span class="module-cat">Patients</span>
+        <h3>BAUS leaflets</h3>
         <p>31 leaflets, handed over by QR code at the bedside.</p>
-      </article>
-    </div>
+      </li>
+    </ul>
 
-    <div class="shots" data-reveal style="--d:.1s" role="group" aria-label="Example app screens">
+    <div class="shots" role="group" aria-label="Illustrative app screens">
       <div class="shot">
         <div class="appui" aria-hidden="true">
           <div class="appui-bar"><b>Emergencies</b><span class="mono-label">On call</span></div>
@@ -181,43 +160,40 @@
         </div>
       </div>
     </div>
-    <div class="shot-caps" aria-hidden="true"><span>Emergencies</span><span>Procedures</span><span>Calculators</span></div>
-    <p class="caveat section-caveat" data-reveal style="--d:.1s">A reference aid for clinicians in training. It does not replace local guidelines, senior review or your own judgement.</p>
+    <p class="shot-note">Illustrative screens drawn from the Emergencies, Procedures and Calculators modules. The real app runs in the phone preview under project 01.</p>
+    <p class="caveat section-caveat">A reference aid for clinicians in training. It does not replace local guidelines, senior review or your own judgement.</p>
   </div>
 </section>
 
 <!-- ============================================== 02 projects intro -->
 <section class="section-deep" id="projects" style="padding:92px 0" aria-labelledby="projects-h">
   <div class="wrap">
-    <div class="seclabel" data-reveal style="--d:0s"><span class="num">02</span><span class="txt">The work</span><span class="rule"></span></div>
+    <div class="seclabel"><span class="num">02</span><span class="txt">The work</span><span class="rule"></span></div>
     <div class="split">
-      <h2 class="h-section" id="projects-h" data-reveal style="--d:.06s">One clinical problem. One focused tool. <span class="accent">Repeated.</span></h2>
-      <p class="voice-lead voice" data-reveal style="--d:.12s">Six of them so far. Each one started as something that took too long.</p>
+      <h2 class="h-section" id="projects-h">One clinical problem at a time, <span class="accent">one focused tool for each.</span></h2>
+      <p class="voice-lead voice">Six so far. Each started as something that took too long on a shift.</p>
     </div>
   </div>
 </section>
 
 <!-- ============================================== scene 01 uroref -->
 <section class="scene" id="scene-uroref" style="--sa:var(--proj-uroref)" aria-labelledby="sc1-h">
-  <span class="scene-tint" style="background:linear-gradient(180deg,transparent,rgba(0,212,200,.05) 50%,transparent)"></span>
-  <span class="scene-numeral right voice" aria-hidden="true" data-px="0.07" data-px-center>01</span>
   <div class="wrap scene-grid">
-    <div class="scene-head" data-reveal style="--d:0s">
+    <div class="scene-head">
       <div class="idx"><span class="n">01</span><span class="cat">Reference app</span><span class="status status-live"><span class="sdot"></span>Deployed · education only</span></div>
       <div class="scene-title"><img class="scene-logo" src="assets/uroref-mark.svg" alt="" width="44" height="44"><h3 id="sc1-h"><a href="https://uroref.com/">UroRef</a></h3></div>
       <p class="tagline voice">Smarter on-call. Better decisions.</p>
       <p class="scene-body">Pathways, procedures, doses and calculators in one place. The core works with no signal.</p>
-      <div class="pills"><span class="pill">Offline core</span><span class="pill">iOS · Android · Web</span><span class="pill">On-device state</span><span class="pill">No account</span></div>
+      <p class="meta-line">Offline core · iOS, Android and web · state kept on the device · no account</p>
       <a class="btn btn-md btn-primary scene-try" href="/try/" data-emu-trigger aria-haspopup="dialog">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg>
         See it on a phone
       </a>
     </div>
-    <figure class="scene-fig" data-reveal style="--d:.1s">
-      <span class="scene-frame-ghost ghost-r"></span>
-      <div class="scene-frame tiltable">
+    <figure class="scene-fig">
+      <div class="scene-frame">
         <img src="assets/scene-uroref-desk.jpg" alt="A phone glowing on a ward desk at night, next to a mug of tea and a spiral notebook of handwritten notes" style="width:100%;height:100%;object-fit:cover" loading="lazy">
-        <span class="frame-cap frame-cap-photo">On call · 02:00</span>
+        <span class="frame-cap">On call · 02:00</span>
       </div>
     </figure>
   </div>
@@ -225,11 +201,8 @@
 
 <!-- ============================================== scene 02 prostateview -->
 <section class="scene" id="scene-prostateview" style="--sa:var(--proj-prostateview)" aria-labelledby="sc2-h">
-  <span class="scene-tint" style="background:linear-gradient(180deg,transparent,rgba(246,196,83,.05) 50%,transparent)"></span>
-  <span class="scene-numeral left voice" aria-hidden="true" data-px="0.07" data-px-center>02</span>
   <div class="wrap scene-grid flip">
-    <figure class="scene-fig" data-reveal style="--d:.1s">
-      <span class="scene-frame-ghost ghost-l"></span>
+    <figure class="scene-fig">
       <div class="scene-frame mv-frame">
         <model-viewer class="mv" data-mv-src="assets/prostateview/pv-case-001-gland.glb" poster="/prostateview/demo-cases/pv-case-001/preview/t2_full_slice_overlay.png" camera-controls touch-action="pan-y" camera-orbit="0deg 155deg 105%" exposure="0.9" shadow-intensity="0.55" interaction-prompt="none" alt="Rotatable 3D prostate model from the Prostate158 public dataset, viewed from the apex: the gland capsule with its peripheral and transition zones and a marked lesion. The apex points towards you, the base sits at the back, and the patient's right appears on the left of the screen">
           <div class="mv-hotspot" slot="hotspot-apex" data-position="0 -0.027 0" data-normal="0 -1 0">Apex · towards you</div>
@@ -240,34 +213,31 @@
         <span class="frame-cap">Prostate158 public data · pv-case-001 · apex towards you · drag to rotate</span>
       </div>
     </figure>
-    <div class="scene-head" data-reveal style="--d:0s">
+    <div class="scene-head">
       <div class="idx"><span class="n">02</span><span class="cat">MRI and spatial anatomy</span><span class="status status-live"><span class="sdot"></span>Live teaching prototype</span></div>
       <div class="scene-title"><img class="scene-logo" src="assets/prostateview-mark.svg" alt="" width="44" height="44"><h3 id="sc2-h"><a href="https://prostateview.com/v2/">ProstateView</a></h3></div>
       <p class="tagline voice">From MRI to 3D understanding.</p>
       <p class="scene-body">A public-research-data teaching prototype that connects MRI slices, sector anatomy, mental rotation and browser-based 3D exploration.</p>
-      <div class="pills"><span class="pill">Public MRI data</span><span class="pill">Browser 3D</span><span class="pill">Slice ↔ model</span><span class="pill">Mental rotation</span><span class="pill">Phone AR</span></div>
+      <p class="meta-line">Public MRI data · browser 3D · slice to model · mental rotation · phone AR</p>
       <p class="caveat" style="margin-top:22px">Teaching only. Not for diagnosis, PI-RADS assignment, biopsy planning or navigation.</p>
-      <a class="scene-visit" href="https://prostateview.com/v2/">Visit prostateview.com ↗</a>
+      <a class="scene-visit" href="https://prostateview.com/v2/">Visit prostateview.com <span aria-hidden="true">↗</span></a>
     </div>
   </div>
 </section>
 
 <!-- ============================================== scene 03 calyxview -->
 <section class="scene" id="scene-calyxview" style="--sa:var(--proj-calyxview)" aria-labelledby="sc3-h">
-  <span class="scene-tint" style="background:linear-gradient(180deg,transparent,rgba(110,231,183,.05) 50%,transparent)"></span>
-  <span class="scene-numeral right voice" aria-hidden="true" data-px="0.07" data-px-center>03</span>
   <div class="wrap scene-grid">
-    <div class="scene-head" data-reveal style="--d:0s">
+    <div class="scene-head">
       <div class="idx"><span class="n">03</span><span class="cat">Renal anatomy and stones</span><span class="status status-dev"><span class="sdot"></span>Research prototype</span></div>
       <div class="scene-title"><img class="scene-logo" src="assets/calyxview-mark.svg" alt="" width="44" height="44"><h3 id="sc3-h"><a href="https://calyxview.com/">CalyxView</a></h3></div>
       <p class="tagline voice">See every calyx. Plan every step.</p>
       <p class="scene-body">A de-identified, CT-derived teaching prototype for talking through collecting-system orientation, with a simulated scope route and calyceal search.</p>
-      <div class="pills"><span class="pill">CT-to-3D</span><span class="pill">Layered GLB</span><span class="pill">Scope simulation</span><span class="pill">Local-first</span></div>
+      <p class="meta-line">CT to 3D · layered GLB · scope simulation · local-first</p>
       <p class="caveat" style="margin-top:22px">Not for diagnosis, treatment selection, patient-specific surgical planning or intra-operative guidance.</p>
-      <a class="scene-visit" href="https://calyxview.com/">Visit calyxview.com ↗</a>
+      <a class="scene-visit" href="https://calyxview.com/">Visit calyxview.com <span aria-hidden="true">↗</span></a>
     </div>
-    <figure class="scene-fig" data-reveal style="--d:.1s">
-      <span class="scene-frame-ghost ghost-r"></span>
+    <figure class="scene-fig">
       <div class="scene-frame mv-frame">
         <model-viewer class="mv" data-mv-src="assets/calyxview/left-renal-tract-anterior.glb" camera-controls touch-action="pan-y" exposure="1" shadow-intensity="0.4" interaction-prompt="none" alt="Rotatable CT-derived left renal tract from the CalyxView case library, seen from in front: the collecting system and calyces at the top, the ureter descending to the bladder entry, a simulated flexible scope inside the lumen and a simulated stone"></model-viewer>
         <span class="frame-cap">CT-derived left renal tract · anterior view · drag to rotate</span>
@@ -278,46 +248,40 @@
 
 <!-- ============================================== scene 04 uroops3d -->
 <section class="scene" id="scene-uroops3d" style="--sa:var(--proj-uroops3d)" aria-labelledby="sc4-h">
-  <span class="scene-tint" style="background:linear-gradient(180deg,transparent,rgba(184,164,255,.06) 50%,transparent)"></span>
-  <span class="scene-numeral left voice" aria-hidden="true" data-px="0.07" data-px-center>04</span>
   <div class="wrap scene-grid flip">
-    <figure class="scene-fig" data-reveal style="--d:.1s">
-      <span class="scene-frame-ghost ghost-l"></span>
+    <figure class="scene-fig">
       <div class="scene-frame mv-frame">
         <model-viewer class="mv" data-mv-src="assets/uroops3d/pelvic-atlas.glb" camera-controls touch-action="pan-y" exposure="1" shadow-intensity="0.5" interaction-prompt="none" alt="Rotatable stylised pelvic atlas from UrOops3D: the bladder with both ureters, the prostate below it, the urethra running down and the seminal vesicles behind"></model-viewer>
         <span class="frame-cap">UrOops3D pelvic atlas · bladder, prostate and urethra · drag to rotate</span>
       </div>
     </figure>
-    <div class="scene-head" data-reveal style="--d:0s">
+    <div class="scene-head">
       <div class="idx"><span class="n">04</span><span class="cat">Operative rehearsal</span><span class="status status-live"><span class="sdot"></span>Live teaching project</span></div>
       <div class="scene-title"><img class="scene-logo" src="assets/uroops3d-mark.svg" alt="" width="44" height="44"><h3 id="sc4-h"><a href="https://uroops3d.com/">UrOops3D</a></h3></div>
       <p class="tagline voice">Learn the operation, not just the steps.</p>
       <p class="scene-body">A browser-based operative and complications atlas using stylised 3D scenes, danger zones and active recall, built for rehearsal before a viva or a supervised procedure.</p>
-      <div class="pills"><span class="pill">Browser 3D</span><span class="pill">Danger zones</span><span class="pill">Active recall</span><span class="pill">Exam prep</span></div>
+      <p class="meta-line">Browser 3D · danger zones · active recall · exam preparation</p>
       <p class="caveat" style="margin-top:22px">Schematic anatomy for teaching only. Review status varies by item and remains visible in the project.</p>
-      <a class="scene-visit" href="https://uroops3d.com/">Visit uroops3d.com ↗</a>
+      <a class="scene-visit" href="https://uroops3d.com/">Visit uroops3d.com <span aria-hidden="true">↗</span></a>
     </div>
   </div>
 </section>
 
 <!-- ============================================== scene 05 cystosight -->
 <section class="scene" id="scene-cystosight" style="--sa:var(--proj-cystosight)" aria-labelledby="sc5-h">
-  <span class="scene-tint" style="background:linear-gradient(180deg,transparent,rgba(143,199,255,.05) 50%,transparent)"></span>
-  <span class="scene-numeral right voice" aria-hidden="true" data-px="0.07" data-px-center>05</span>
   <div class="wrap scene-grid">
-    <div class="scene-head" data-reveal style="--d:0s">
+    <div class="scene-head">
       <div class="idx"><span class="n">05</span><span class="cat">Bladder vision and cystoscopy</span><span class="status status-dev"><span class="sdot"></span>Educational prototype</span></div>
-      <div class="scene-title"><img class="scene-logo" src="assets/cystosight-mark.svg" alt="" width="44" height="44"><h3 id="sc5-h"><a href="https://cystosight.netlify.app/">Cystosight</a> <span style="font-size:.55em;font-weight:600;color:var(--text-muted)">by UroRef</span></h3></div>
+      <div class="scene-title"><img class="scene-logo" src="assets/cystosight-mark.svg" alt="" width="44" height="44"><h3 id="sc5-h"><a href="https://cystosight.netlify.app/">Cystosight</a> <span class="by-line">by UroRef</span></h3></div>
       <p class="tagline voice">Recognise the view. Rehearse the scope.</p>
       <p class="scene-body">Browser-based exercises for spatial bladder and cystoscopy practice, using schematic teaching meshes rather than patient imaging.</p>
-      <div class="pills"><span class="pill">Animated 3D</span><span class="pill">Scope assembly</span><span class="pill">Spatial drills</span><span class="pill">Schematic meshes</span><span class="pill">No patient data</span></div>
+      <p class="meta-line">Animated 3D · scope assembly · spatial drills · schematic meshes · no patient data</p>
       <p class="caveat" style="margin-top:22px">No patient imaging or data. Simplified teaching pathways do not replace current guidance or local policy.</p>
-      <a class="scene-visit" href="https://cystosight.netlify.app/">Open Cystosight ↗</a>
+      <a class="scene-visit" href="https://cystosight.netlify.app/">Open Cystosight <span aria-hidden="true">↗</span></a>
     </div>
-    <figure class="scene-fig" data-reveal style="--d:.1s">
-      <span class="scene-frame-ghost ghost-r"></span>
+    <figure class="scene-fig">
       <div class="scene-frame mv-frame">
-        <model-viewer class="mv" data-mv-src="assets/cystosight/scope-assembly.glb" camera-controls touch-action="pan-y" exposure="1.05" shadow-intensity="0.5" interaction-prompt="none" alt="Animated 3D scope assembly from Cystosight: a 22 Ch rigid cystoscope assembling itself step by step, from sheath and obturator to bridge, telescope, camera head and light lead, then coming apart again"></model-viewer>
+        <model-viewer class="mv" data-mv-src="assets/cystosight/scope-assembly.glb" data-mv-animate camera-controls touch-action="pan-y" exposure="1.05" shadow-intensity="0.5" interaction-prompt="none" alt="Animated 3D scope assembly from Cystosight: a 22 Ch rigid cystoscope assembling itself step by step, from sheath and obturator to bridge, telescope, camera head and light lead, then coming apart again"></model-viewer>
         <span class="frame-cap">Scope assembly · 22 Ch rigid cystoscope · drag to rotate</span>
       </div>
     </figure>
@@ -326,22 +290,19 @@
 
 <!-- ============================================== scene 06 ariadne -->
 <section class="scene" id="scene-ariadne" style="--sa:var(--proj-uroref);padding-bottom:110px" aria-labelledby="sc6-h">
-  <span class="scene-tint" style="background:linear-gradient(180deg,transparent,rgba(0,212,200,.05) 50%,transparent)"></span>
-  <span class="scene-numeral left voice" aria-hidden="true" data-px="0.07" data-px-center>06</span>
   <div class="wrap scene-grid flip">
-    <figure class="scene-fig" data-reveal style="--d:.1s">
-      <span class="scene-frame-ghost ghost-l"></span>
+    <figure class="scene-fig">
       <div class="scene-frame ariadne-frame">
         <iframe class="ariadne-embed" data-ariadne-src="assets/ariadne/ariadne-thread.html" title="Ariadne: an interactive scene where a golden thread finds its way past the minotaur" loading="lazy"></iframe>
-        <span class="frame-cap frame-cap-photo">Optional · online · off by default</span>
+        <span class="frame-cap">Optional · online · off by default</span>
       </div>
     </figure>
-    <div class="scene-head" data-reveal style="--d:0s">
+    <div class="scene-head">
       <div class="idx"><span class="n">06</span><span class="cat">Optional feature · inside UroRef</span><span class="status status-live"><span class="sdot"></span>Included in the app</span></div>
       <h3 id="sc6-h">Ariadne</h3>
       <p class="tagline voice">A thread through the pathway.</p>
-      <p class="scene-body">A retrieval-augmented assistant built into UroRef. Each query is routed through a Cloudflare Worker and combined with curated UroRef guidance, recent chat context and the selected hospital profile when available. Common requests are handled directly by the service; others use Google Gemini to return source-linked educational navigation, with pseudonymous rate limiting and explicit safety boundaries.</p>
-      <div class="pills ariadne-tech" aria-label="Ariadne technical architecture"><span class="pill">RAG</span><span class="pill">Source citations</span><span class="pill">Site-aware context</span><span class="pill">Cloudflare Worker</span><span class="pill">Google Gemini</span></div>
+      <p class="scene-body">A retrieval-augmented assistant built into UroRef. Each query is routed through a Cloudflare Worker and combined with curated UroRef guidance, recent chat context and the selected hospital profile when available. The service answers common requests directly; the rest go to Google Gemini, which returns source-linked educational navigation under pseudonymous rate limiting and explicit safety boundaries.</p>
+      <p class="meta-line" aria-label="Ariadne technical architecture">Retrieval-augmented · source citations · site-aware context · Cloudflare Worker · Google Gemini</p>
       <div class="callout" style="max-width:46ch"><b>Do not enter patient-identifiable information.</b> Ariadne is optional, online, and off unless you turn it on.</div>
     </div>
   </div>
@@ -350,110 +311,43 @@
 <!-- ============================================== hospital track -->
 <section class="section" id="hospital" style="--sa:var(--teal-500)" aria-labelledby="hospital-h">
   <div class="wrap">
-    <div class="seclabel" data-reveal style="--d:0s"><span class="txt">In the hospital</span><span class="rule"></span></div>
+    <div class="seclabel"><span class="txt">In the hospital</span><span class="rule"></span></div>
     <div class="split">
-      <h2 class="h-section" id="hospital-h" data-reveal style="--d:.06s">Built inside the <span class="accent">day job.</span></h2>
-      <p class="voice-lead voice" data-reveal style="--d:.12s">Service tools, built for the team that uses them.</p>
+      <h2 class="h-section" id="hospital-h">Built inside the <span class="accent">day job.</span></h2>
+      <p class="voice-lead voice">Service tools, built for the team that uses them.</p>
     </div>
 
     <div class="scene-grid" style="margin-top:60px">
-      <div class="scene-head" data-reveal style="--d:0s">
+      <div class="scene-head">
         <div class="idx"><span class="cat">Patient-reported outcomes</span><span class="status status-live"><span class="sdot"></span>In service</span></div>
         <h3 class="h-card" id="sensate-h">Sensate Outcomes</h3>
         <p class="tagline voice">Recovery, gently tracked.</p>
         <p class="scene-body">Structured patient-reported outcomes for consultant follow-up after feminising genital gender-affirming surgery. Patients complete calm, skippable check-ins on their own device against a non-identifying reference code, from a pre-operative baseline to 24 months; the clinician sees explainable flags, change over time and a summary that is never a diagnosis. No names, NHS numbers or dates of birth are collected.</p>
-        <div class="pills"><span class="pill">Structured PROMs</span><span class="pill">Pseudonymous by design</span><span class="pill">Explainable flags</span><span class="pill">Audit-ready export</span></div>
+        <p class="meta-line">Structured PROMs · pseudonymous by design · explainable flags · audit-ready export</p>
         <p class="caveat" style="margin-top:22px">Not a medical device. It does not replace clinical review.</p>
       </div>
-      <figure class="scene-fig" data-reveal style="--d:.1s">
-        <span class="scene-frame-ghost ghost-r"></span>
+      <figure class="scene-fig">
         <div class="scene-frame frame-tall">
           <img src="assets/sensate-app-home.webp" alt="Sensate patient app home screen: recovery check-ins introduced calmly, with a reference number entry point" loading="lazy" width="720" height="1367" style="width:100%;height:100%;object-fit:cover;object-position:top">
-          <span class="half-tag">Patient app · demonstration build</span>
+          <span class="frame-cap">Patient app · demonstration build</span>
         </div>
       </figure>
     </div>
 
     <div class="scene-grid flip" style="margin-top:64px">
-      <figure class="scene-fig" data-reveal style="--d:.1s">
-        <span class="scene-frame-ghost ghost-l"></span>
+      <figure class="scene-fig">
         <div class="scene-frame frame-tall">
           <img src="assets/stent-database-home.webp" alt="Stent Database home screen: overdue, due soon and active at a glance, with search and add record actions" loading="lazy" width="720" height="1082" style="width:100%;height:100%;object-fit:cover;object-position:top">
-          <span class="half-tag">Home screen · demonstration view</span>
+          <span class="frame-cap">Home screen · demonstration view</span>
         </div>
       </figure>
-      <div class="scene-head" data-reveal style="--d:0s">
+      <div class="scene-head">
         <div class="idx"><span class="cat">Ureteric stent tracking</span><span class="status status-live"><span class="sdot"></span>In service</span></div>
         <h3 class="h-card" id="stentdb-h">MCHT Stent Database</h3>
         <p class="tagline voice">No stent forgotten.</p>
         <p class="scene-body">A register built in-house that closes the loop on ureteric stent tracking at Mid Cheshire Hospitals NHS Foundation Trust. Insertions are logged at the point of care, every stent is held against its intended exchange date, automated alerts flag what is coming due, and completed exchanges are archived with an audit trail. In service since April 2026.</p>
-        <div class="pills"><span class="pill">Point-of-care entry</span><span class="pill">Automated alerts</span><span class="pill">Audit trail</span><span class="pill">Mobile and desktop</span></div>
+        <p class="meta-line">Point-of-care entry · automated alerts · audit trail · mobile and desktop</p>
       </div>
-    </div>
-
-    <div class="scene-grid" style="margin-top:64px">
-      <div class="scene-head" data-reveal style="--d:0s">
-        <div class="idx"><span class="cat">Service evaluation data</span><span class="status status-dev"><span class="sdot"></span>Synthetic demo</span></div>
-        <h3 class="h-card" id="echolaser-h">EchoLaser Service Evaluation</h3>
-        <p class="tagline voice">One coded case, start to finish.</p>
-        <p class="scene-body">A data-collection tool for the EchoLaser service evaluation at the Royal Liverpool University Hospital. A separate coding step issues a random study code, so the clinical app never holds a name or NHS number. Each coded case then runs through baseline, procedure and recovery, follow-up and safety events, with dropdowns for fixed choices, BMI worked out from height and weight, and the 0 to 10 pain card entered on a slider.</p>
-        <div class="pills"><span class="pill">Pseudonymised study codes</span><span class="pill">Structured case record</span><span class="pill">Pain-score branching</span><span class="pill">Power Apps and Lists</span></div>
-        <p class="caveat" style="margin-top:22px">Tested end to end with synthetic cases only. Not yet approved for real patient data.</p>
-      </div>
-      <figure class="scene-fig" data-reveal style="--d:.1s">
-        <span class="scene-frame-ghost ghost-r"></span>
-        <div class="scene-frame frame-tall">
-          <img src="assets/echolaser-app-home.webp" alt="EchoLaser Data Collection Tool home screen: the route from patient coding to cases, baseline, procedure, follow-up and safety, noting that only the study code is carried into the clinical workflow" loading="lazy" width="720" height="740" style="width:100%;height:100%;object-fit:cover;object-position:top">
-          <span class="half-tag">Clinical app · synthetic demonstration build</span>
-        </div>
-      </figure>
-    </div>
-
-    <div class="scene-grid flip" style="margin-top:64px">
-      <figure class="scene-fig" data-reveal style="--d:.1s">
-        <span class="scene-frame-ghost ghost-l"></span>
-        <div class="scene-frame frame-tall">
-          <img src="assets/bsm-tumour-details.webp" alt="Bladder cancer waiting list card, tumour details step: clinical findings checkboxes and a numbered bladder map for marking tumour sites" loading="lazy" width="720" height="740" style="width:100%;height:100%;object-fit:cover;object-position:top">
-          <span class="half-tag">Tumour details · blank card, development build</span>
-        </div>
-      </figure>
-      <div class="scene-head" data-reveal style="--d:0s">
-        <div class="idx"><span class="cat">Bladder Scheduling Meeting</span><span class="status status-dev"><span class="sdot"></span>In development</span></div>
-        <h3 class="h-card" id="bsm-h">Bladder Cancer Waiting List Card</h3>
-        <p class="tagline voice">Filled in at the scope, ready for the meeting.</p>
-        <p class="scene-body">A structured card completed straight after flexible cystoscopy, while the findings are fresh: lesion count and size, key findings, frailty, day-case suitability and a numbered bladder map for tumour site. Cards land in one shared list that becomes the worklist for the weekly Bladder Scheduling Meeting, where priority, consultant and theatre list are set, and the cancer trackers follow the same list through to TURBT. The dataset follows the June 2026 GIRFT guide to suspected bladder cancer.</p>
-        <div class="pills"><span class="pill">Post-flexi capture</span><span class="pill">BSM worklist</span><span class="pill">Bladder map</span><span class="pill">Pathway tracker</span><span class="pill">Power Apps</span></div>
-        <p class="caveat" style="margin-top:22px">Development build holding test data only, being set up with the team at University Hospitals of Liverpool Group.</p>
-      </div>
-    </div>
-
-    <div class="scene-grid" style="margin-top:64px">
-      <div class="scene-head" data-reveal style="--d:0s">
-        <div class="idx"><span class="cat">Patient-reported outcomes</span><span class="status status-dev"><span class="sdot"></span>Prototype</span></div>
-        <h3 class="h-card" id="prom-h">Urethral Stricture PROM</h3>
-        <p class="tagline voice">The follow-up questionnaire, without the paper.</p>
-        <p class="scene-body">Electronic PROMs for follow-up after urethral stricture treatment, including Optilume. Patients scan one QR code, type a single-use code and answer on their own phone: a two-minute IPSS, quality-of-life and stream-picture check at 3 and 6 months, and the full questionnaire with USS-PROM, EQ-5D-3L and SHIM before treatment and at 12 months. Answers are checked and scored automatically, then set side by side on a clinician dashboard with amber flags and a summary line to copy into the clinic letter.</p>
-        <div class="pills"><span class="pill">Patient QR access</span><span class="pill">No identifiers on the form</span><span class="pill">Automatic scoring</span><span class="pill">Clinician dashboard</span><span class="pill">Microsoft 365</span></div>
-        <p class="caveat" style="margin-top:22px">Working end to end with made-up patients. Needs a Trust-owned home, IG review and clinical-safety sign-off before any pilot.</p>
-      </div>
-      <figure class="scene-fig" data-reveal style="--d:.1s">
-        <span class="scene-frame-ghost ghost-r"></span>
-        <div class="scene-frame frame-tall">
-          <img src="assets/prom-clinician-timeline.webp" alt="Clinician dashboard for a made-up patient, DEMO-H2MX: baseline and 3-month results side by side, with IPSS severity and change from baseline, quality of life, stream picture, satisfaction and individual IPSS item scores" loading="lazy" width="700" height="720" style="width:100%;height:100%;object-fit:cover;object-position:left top">
-          <span class="half-tag">Clinician view · made-up patient</span>
-        </div>
-      </figure>
-    </div>
-
-    <div class="affil" data-reveal style="--d:0s">
-      <div class="seclabel"><span class="txt">Professional role</span><span class="rule"></span></div>
-      <a class="affil-link" href="https://www.baus.org.uk/committees/22/digital_innovation_group/public/" target="_blank" rel="noopener noreferrer">
-        <span class="affil-text">
-          <span class="affil-title">BAUS Digital Innovation Group</span>
-          <span class="affil-role">Member · British Association of Urological Surgeons</span>
-        </span>
-        <span class="affil-cta">View BAUS Digital Innovation&nbsp;Group&nbsp;<span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></span>
-      </a>
     </div>
   </div>
 </section>
@@ -461,20 +355,20 @@
 <!-- ============================================== 03 who built it -->
 <section class="section-deep" id="about" style="padding:104px 0" aria-labelledby="who-h">
   <div class="wrap">
-    <div class="seclabel" data-reveal style="--d:0s"><span class="num">03</span><span class="txt">Who built it</span><span class="rule"></span></div>
+    <div class="seclabel"><span class="num">03</span><span class="txt">Who built it</span><span class="rule"></span></div>
     <div class="who-grid">
-      <figure class="portrait-fig" data-reveal style="--d:.06s">
+      <figure class="portrait-fig">
         <div class="portrait-frame">
           <img src="assets/portrait.jpg" alt="Portrait of Nity G" width="920" height="1227" loading="lazy">
         </div>
-        <span class="portrait-chip"><b>Nity G</b><small>ST5 Urology · North West</small></span>
+        <figcaption class="portrait-cap"><b>Nity G</b><small>ST5 Urology · North West</small></figcaption>
       </figure>
-      <div class="who-copy" data-reveal style="--d:.12s">
+      <div class="who-copy">
         <h2 class="h-section" id="who-h">Clinician by training,<br><span class="accent">builder by instinct.</span></h2>
         <blockquote class="pullquote" style="margin-top:24px"><p>I built the thing I wanted in my pocket, then kept building.</p></blockquote>
         <p>Clinics, lists, nights, on-calls, and the hundreds of small decisions that sit between them. The tools came out of the gaps.</p>
         <nav class="who-actions" aria-label="Nity G profile links">
-          <a class="btn btn-md btn-ghost" href="/about/">Read the longer story →</a>
+          <a class="btn btn-md btn-ghost" href="/about/">Read the longer story</a>
           <a class="btn btn-md btn-ghost" href="https://www.linkedin.com/in/nityg" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
             LinkedIn
@@ -491,56 +385,55 @@
 
 <!-- ============================================== 04 reading log -->
 <section class="section" id="reading" style="padding-bottom:40px" aria-labelledby="log-h">
-  <div class="wrap" data-reveal style="--d:0s">
+  <div class="wrap">
     <div class="log-card">
-      <span class="eyebrow mono-label" style="color:var(--teal-500)">Reading log</span>
+      <span class="eyebrow mono-label">Reading log</span>
       <h2 id="log-h">What did I read yesterday?</h2>
       <p class="sub voice">A quick route back into the latest UroRef deep dives.</p>
       <div class="log-rule"></div>
       <div class="log-list">
         <a class="log-item" href="https://uroref.com/deep-dives/emergency-holep-refractory-haematuria">
-          <span class="cat" style="color:var(--cat-oncall)">BPH</span>
+          <span class="cat">BPH</span>
           <span class="ttl">Emergency HoLEP for Refractory Haematuria: Stop Washing, Start Enucleating</span>
           <span class="meta">August 2026 · 6 min read</span>
         </a>
         <a class="log-item" href="https://uroref.com/deep-dives/rice-grain-magnetic-robot-stones">
-          <span class="cat" style="color:var(--cat-oncall)">Endourology</span>
+          <span class="cat">Endourology</span>
           <span class="ttl">Rice-Grain Robots for Uric Acid Stones: Cool Tech, Long Road</span>
           <span class="meta">July 2026 · 5 min read</span>
         </a>
         <a class="log-item" href="https://uroref.com/deep-dives/milep-sui-miles-trial">
-          <span class="cat" style="color:var(--cat-oncall)">Endourology</span>
+          <span class="cat">Endourology</span>
           <span class="ttl">A Smaller Scope, Fewer Pads: The MILES Trial on MiLEP vs Standard EEP</span>
           <span class="meta">June 2026 · 4 min read</span>
         </a>
         <a class="log-item" href="https://uroref.com/deep-dives/mps2-as-surveillance-biopsy">
-          <span class="cat" style="color:var(--cat-oncology)">Oncology</span>
+          <span class="cat">Oncology</span>
           <span class="ttl">The Urine Test That Might Finally Spare Men the Surveillance Biopsy</span>
           <span class="meta">June 2026 · 4 min read</span>
         </a>
         <a class="log-item" href="https://uroref.com/deep-dives/zamenix-robotic-rirs">
-          <span class="cat" style="color:var(--cat-oncall)">Endourology</span>
+          <span class="cat">Endourology</span>
           <span class="ttl">Zamenix and Robotic RIRS: A New Technology Worth Understanding</span>
           <span class="meta">June 2026 · 4 min read</span>
         </a>
       </div>
       <div class="log-rule" style="margin-bottom:0"></div>
-      <div class="log-more"><a href="https://uroref.com/deep-dives">View all deep dives →</a></div>
+      <div class="log-more"><a href="https://uroref.com/deep-dives">All deep dives</a></div>
     </div>
   </div>
 </section>
 
 <!-- ============================================== closing cta -->
 <section class="cta" aria-labelledby="cta-h">
-  <span class="cta-glow"></span>
-  <div class="cta-in" data-reveal style="--d:0s">
+  <div class="cta-in">
     <span class="wordmark" aria-hidden="true"><b>Uro</b><span>Ref</span><i>●</i></span>
     <h2 id="cta-h">Put it in your pocket before your next <span class="accent">set of nights.</span></h2>
     <div class="cta-btns">
       <a class="btn btn-lg btn-primary" href="https://apps.apple.com/us/app/uroref/id6761680168">App Store</a>
       <a class="btn btn-lg btn-ghost" href="https://play.google.com/store/apps/details?id=com.nityg.uroref">Google Play</a>
     </div>
-    <p class="fine">Free · No account required for the core</p>
+    <p class="fine">Free. No account required for the core.</p>
   </div>
 </section>
 
@@ -564,11 +457,10 @@
 
 <footer class="ur-footer" role="contentinfo">
   <div class="ur-footer-inner">
-    <p class="ur-footer-label">UROREF · THE UROREF PROJECT</p>
+    <p class="ur-footer-label">UroRef · The UroRef Project</p>
     <p class="ur-footer-name"><strong>Nityanandan G</strong> &nbsp;·&nbsp; <a href="mailto:nity@uroref.com">nity@uroref.com</a></p>
     <p class="ur-footer-small ur-footer-links">UroRef projects: <span class="ur-footer-current">UroRef</span> (urology reference for trainees) · <a href="https://prostateview.com/">ProstateView</a> (prostate MRI to 3D) · <a href="https://calyxview.com/">CalyxView</a> (ureter-to-calyx navigation) · <a href="https://uroops3d.com/">UroOps3D</a> (procedure and complications atlas) · <a href="https://cystosight.netlify.app/">CystoSight</a> (cystoscopy and bladder cancer drills)</p>
-    <p class="ur-footer-small">&copy; 2026 UroRef Ltd. All rights reserved. All content on this site, including its text, bullet points, logos, images and AI-generated imagery, drill cards, 3D models, and underlying code, was created by Nityanandan G and is the property of UroRef Ltd. It may not be reproduced, copied, or used to train AI systems without prior written permission.</p>
-    <p class="ur-footer-small">UroRef Ltd is a company registered in England and Wales (company number 17504491). Registered office: 71-75 Shelton Street, Covent Garden, London WC2H 9JQ, United Kingdom. ProstateView is a trading name of UroRef Ltd.</p>
+    <p class="ur-footer-small">&copy; 2026 Nityanandan G. All rights reserved. All content on this site, including its text, bullet points, logos, images and AI-generated imagery, drill cards, 3D models, and underlying code, is the work and property of Nityanandan G and may not be reproduced, copied, or used to train AI systems without prior written permission.</p>
     <p class="ur-footer-small">Content is provided for professional reference and education only and is not medical advice.</p>
   </div>
 </footer>
@@ -598,7 +490,7 @@
   </div>
   <div class="emu-foot">
     <span class="emu-note" role="note" aria-label="Safe-use notice"><b>Educational reference only.</b> Do not enter patient-identifiable or confidential information.</span>
-    <a class="emu-open-full" href="/try/">Open full size ↗</a>
+    <a class="emu-open-full" href="/try/">Open full size <span aria-hidden="true">↗</span></a>
   </div>
 </div>
 

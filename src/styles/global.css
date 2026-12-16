@@ -136,7 +136,7 @@
 .skip-link:focus { transform: translateY(0); }
 
 /* ════════════════════════════════════════════════════════════
-   Shared utilities — re-skinned to v1 (navy/teal, no more amber).
+   Shared utilities, re-skinned to v1 (navy/teal, no more amber).
    Existing pages use u-hero / u-hero-bg / u-hero-grid etc., so
    updating them here propagates the new aesthetic automatically.
    ════════════════════════════════════════════════════════════ */

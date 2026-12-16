@@ -1,6 +1,8 @@
 /* UroRef portfolio - interactions.
-   Everything motion-related routes through motionOK() so that
-   Easy read mode and prefers-reduced-motion switch it all off. */
+   Motion is limited to direct feedback (hover, focus, the easy-read
+   switch, the phone preview panel). Everything that moves still routes
+   through motionOK() so Easy read mode and prefers-reduced-motion
+   switch it off. */
 (function () {
   'use strict';
   var root = document.documentElement;
@@ -51,24 +53,11 @@
   toggles.forEach(function (b) { b.addEventListener('click', function () { toggleMode(b); }); });
   renderToggleState();
 
-  /* ---------------------------------------------- header + progress */
-  var progress = document.querySelector('.progress');
-  var hdr = document.querySelector('.hdr');
-  var lastY = 0;
+  /* ---------------------------------------------- scroll: nav spy + ariadne */
   var ticking = false;
   function onScrollFrame() {
     ticking = false;
-    var h = root;
-    var max = h.scrollHeight - h.clientHeight;
-    var y = h.scrollTop || document.body.scrollTop;
-    if (progress) progress.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')';
-    if (hdr) {
-      if (y > 420 && y > lastY + 4) hdr.classList.add('hdr-hidden');
-      else if (y < lastY - 4 || y < 420) hdr.classList.remove('hdr-hidden');
-    }
-    lastY = y;
-    if (motionOK()) parallaxFrame(y);
-    spyFrame(y);
+    spyFrame();
     ariadneProgress();
   }
   window.addEventListener('scroll', function () {
@@ -79,52 +68,42 @@
   var navBtn = document.querySelector('.navtoggle');
   var menu = document.querySelector('.mobile-menu');
   if (navBtn && menu) {
+    function closeMenu() {
+      menu.classList.remove('open');
+      navBtn.setAttribute('aria-expanded', 'false');
+    }
     navBtn.addEventListener('click', function () {
       var open = menu.classList.toggle('open');
       navBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
     menu.addEventListener('click', function (e) {
-      if (e.target.closest('a')) {
-        menu.classList.remove('open');
-        navBtn.setAttribute('aria-expanded', 'false');
-      }
+      if (e.target.closest('a')) closeMenu();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && menu.classList.contains('open')) { closeMenu(); navBtn.focus(); }
     });
   }
 
-  /* ---------------------------------------------- reveals + draw-in */
-  var io = null;
-  if ('IntersectionObserver' in window) {
-    io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        e.target.classList.add('in-view');
-        if (e.target.classList.contains('draw')) e.target.classList.add('drawn');
-        if (e.target.hasAttribute('data-countup')) runCountups(e.target);
-        io.unobserve(e.target);
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
-    document.querySelectorAll('[data-reveal], .draw, [data-countup]').forEach(function (el) { io.observe(el); });
-  } else {
-    root.classList.add('no-io');
-    document.querySelectorAll('.draw').forEach(function (el) { el.classList.add('drawn'); });
-  }
+  /* ---------------------------------------------- reveals (about page) */
+  // Pages that still carry data-reveal markup show their content at once;
+  // there is no scroll-triggered fade any more.
+  document.querySelectorAll('[data-reveal]').forEach(function (el) { el.classList.add('in-view'); });
 
-  /* ---------------------------------------------- count-up stats */
-  function runCountups(scope) {
-    scope.querySelectorAll('[data-count]').forEach(function (el) {
-      var target = parseInt(el.getAttribute('data-count'), 10);
-      if (!motionOK()) { el.textContent = target; return; }
-      var start = null;
-      var dur = 1400;
-      function step(ts) {
-        if (!start) start = ts;
-        var p = Math.min(1, (ts - start) / dur);
-        var eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = Math.round(target * eased);
-        if (p < 1) requestAnimationFrame(step);
-      }
-      requestAnimationFrame(step);
-    });
+  /* ---------------------------------------------- about page: draw-in art */
+  var drawEls = document.querySelectorAll('.draw');
+  if (drawEls.length) {
+    if ('IntersectionObserver' in window && motionOK()) {
+      var drawIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          e.target.classList.add('drawn');
+          drawIO.unobserve(e.target);
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+      drawEls.forEach(function (el) { drawIO.observe(el); });
+    } else {
+      drawEls.forEach(function (el) { el.classList.add('drawn'); });
+    }
   }
 
   /* ---------------------------------------------- lazy 3D models */
@@ -141,13 +120,23 @@
       tag.src = base + 'model-viewer.min.js';
       document.head.appendChild(tag);
     }
+    // Models sit still until dragged. A model marked data-mv-animate carries
+    // its own animation (the scope assembling itself), which is the content
+    // of that frame, so it plays whenever motion is allowed.
+    function syncModelMotion(el) {
+      if (!el.hasAttribute('data-mv-animate')) return;
+      if (motionOK()) {
+        el.setAttribute('autoplay', '');
+        if (typeof el.play === 'function') { try { el.play(); } catch (e) {} }
+      } else {
+        el.removeAttribute('autoplay');
+        if (typeof el.pause === 'function') { try { el.pause(); el.currentTime = 0; } catch (e) {} }
+      }
+    }
     function armModel(el) {
       loadMvLib();
       el.setAttribute('src', el.getAttribute('data-mv-src'));
-      if (motionOK()) {
-        el.setAttribute('auto-rotate', '');
-        el.setAttribute('autoplay', '');
-      }
+      syncModelMotion(el);
     }
     if ('IntersectionObserver' in window) {
       var mvIO = new IntersectionObserver(function (entries) {
@@ -163,50 +152,10 @@
     }
   }
 
-  /* ---------------------------------------------- headline cascade */
-  var words = document.querySelector('.js-words');
-  if (words) {
-    if (motionOK()) requestAnimationFrame(function () { words.classList.add('play'); });
-    else words.classList.add('play');
-  }
-
-  /* ---------------------------------------------- parallax */
-  var pxEls = [];
-  document.querySelectorAll('[data-px]').forEach(function (el) {
-    pxEls.push({ el: el, k: parseFloat(el.getAttribute('data-px')) || 0.1 });
-  });
-  function parallaxFrame(y) {
-    for (var i = 0; i < pxEls.length; i++) {
-      var it = pxEls[i];
-      var host = it.el.closest('section') || it.el.parentElement;
-      var r = host.getBoundingClientRect();
-      if (r.bottom < -80 || r.top > innerHeight + 80) continue;
-      var mid = r.top + r.height / 2 - innerHeight / 2;
-      var extra = it.el.hasAttribute('data-px-center') ? ' translateY(-50%)' : '';
-      it.el.style.transform = 'translateY(' + (-mid * it.k).toFixed(1) + 'px)' + extra;
-    }
-  }
   function resetMotionState() {
-    if (!motionOK()) {
-      pxEls.forEach(function (it) {
-        it.el.style.transform = it.el.hasAttribute('data-px-center') ? 'translateY(-50%)' : '';
-      });
-      document.querySelectorAll('[data-count]').forEach(function (el) {
-        el.textContent = el.getAttribute('data-count');
-      });
-      document.querySelectorAll('.tiltable').forEach(function (el) { el.style.transform = ''; });
-      document.querySelectorAll('model-viewer[src]').forEach(function (el) {
-        el.removeAttribute('auto-rotate');
-        el.removeAttribute('autoplay');
-        if (typeof el.pause === 'function') { try { el.pause(); el.currentTime = 0; } catch (e) {} }
-      });
-    } else {
-      document.querySelectorAll('model-viewer[src]').forEach(function (el) {
-        el.setAttribute('auto-rotate', '');
-        el.setAttribute('autoplay', '');
-        if (typeof el.play === 'function') { try { el.play(); } catch (e) {} }
-      });
-    }
+    document.querySelectorAll('model-viewer[src]').forEach(function (el) {
+      if (typeof syncModelMotion === 'function') syncModelMotion(el);
+    });
     ariadneProgress();
   }
 
@@ -224,42 +173,12 @@
       var r = spySections[i].el.getBoundingClientRect();
       if (r.top <= 140) current = spySections[i];
     }
-    spySections.forEach(function (s) { s.link.classList.toggle('active', s === current); });
+    spySections.forEach(function (s) {
+      s.link.classList.toggle('active', s === current);
+      if (s === current) s.link.setAttribute('aria-current', 'true');
+      else s.link.removeAttribute('aria-current');
+    });
   }
-
-  /* ---------------------------------------------- card cursor glow */
-  document.querySelectorAll('.card, .mini').forEach(function (card) {
-    card.addEventListener('pointermove', function (e) {
-      if (!motionOK()) return;
-      var r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
-    });
-  });
-
-  /* ---------------------------------------------- magnetic buttons */
-  document.querySelectorAll('.btn-primary, .btn-ghost').forEach(function (btn) {
-    btn.addEventListener('pointermove', function (e) {
-      if (!motionOK()) return;
-      var r = btn.getBoundingClientRect();
-      var dx = (e.clientX - (r.left + r.width / 2)) / r.width;
-      var dy = (e.clientY - (r.top + r.height / 2)) / r.height;
-      btn.style.transform = 'translate(' + (dx * 5).toFixed(1) + 'px,' + (dy * 4 - 2).toFixed(1) + 'px)';
-    });
-    btn.addEventListener('pointerleave', function () { btn.style.transform = ''; });
-  });
-
-  /* ---------------------------------------------- scene frame tilt */
-  document.querySelectorAll('.tiltable').forEach(function (fig) {
-    fig.addEventListener('pointermove', function (e) {
-      if (!motionOK()) return;
-      var r = fig.getBoundingClientRect();
-      var dx = (e.clientX - (r.left + r.width / 2)) / r.width;
-      var dy = (e.clientY - (r.top + r.height / 2)) / r.height;
-      fig.style.transform = 'perspective(1100px) rotateY(' + (dx * 4).toFixed(2) + 'deg) rotateX(' + (-dy * 3.2).toFixed(2) + 'deg)';
-    });
-    fig.addEventListener('pointerleave', function () { fig.style.transform = ''; });
-  });
 
   /* ---------------------------------------------- ariadne scene embed */
   var ariadne = document.querySelector('iframe[data-ariadne-src]');

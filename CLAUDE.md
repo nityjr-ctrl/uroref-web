@@ -26,7 +26,7 @@ Project names, links, stages, descriptions, accents and safety notices come from
 - Prefer shared tokens and primitives in `src/styles/global.css`; keep page-specific rules with their page or component.
 - Preserve the shared shell in `src/layouts/Base.astro`, including metadata, navigation, search, skip link, main landmark, footer and deployment marker.
 - Keep existing URLs working. Preserve `/showcase/`, `/deep-dives/`, `/app/`, `/about/`, `/contact/`, `/privacy/`, `/terms/`, `/nity/` and `/imaging-lab/`.
-- Do not overwrite the mirrored application under `public/prostateview/` unless the user explicitly places that mirror in scope.
+- The ProstateView mirror that used to sit under `public/prostateview/` was removed at the user's instruction (16 Dec 2026). ProstateView lives at `https://prostateview.com`; do not re-add the mirror unless the user asks. Old `/prostateview/...` addresses are forwarded by `src/pages/404.astro`.
 - Use supplied logo files rather than recreating them with text or generic icons.
 - Do not fabricate engagement, adoption, validation, outcome or endorsement claims. Keep dates, denominators, provenance and limitations beside any metric.
 - Keep educational-use boundaries visible. Do not imply diagnosis, clinical decision support, medical-device status, NHS endorsement or BAUS endorsement.

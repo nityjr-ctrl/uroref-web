@@ -6,8 +6,8 @@ Status date: 27 August 2026. Core integration versions are pinned in `package.js
 | --- | --- | --- | --- |
 | Pagefind | Integrated | Production builds generate `dist/pagefind`; the global dialog searches locally and exposes audience, topic and content-type filters. | Recheck filters and index size after major content imports. |
 | Google model-viewer | Integrated | The showcase and imaging lab use one local public-research teaching GLB, explicit USDZ and an independent static poster. | Device-test AR on the final HTTPS URL; retain static/video fallback. |
-| Offline presentation | Safe local pack | `npm run build` produces a versioned static presentation pack; `npm run presentation` serves it on localhost. | Resolve the ProstateView service-worker retirement script and agree stale-clinical-content controls before adding a root PWA. |
-| vite-plugin-pwa | Gated | Listed transparently in the public technology map, but not installed. Existing mirrored ProstateView pages unregister every service worker, so a root worker would be silently removed after a project visit and could leave clinical content stale. | Fix the mirror at its source, then evaluate a post-Pagefind Workbox build with explicit content-version and update UX. |
+| Offline presentation | Safe local pack | `npm run build` produces a versioned static presentation pack; `npm run presentation` serves it on localhost. | Agree stale-clinical-content controls before adding a root PWA. |
+| vite-plugin-pwa | Gated | Listed transparently in the public technology map, but not installed. A root worker could leave clinical content stale. The ProstateView mirror that used to unregister service workers was removed on 16 December 2026. | Evaluate a post-Pagefind Workbox build with explicit content-version and update UX. |
 | Promptfoo | Fixture gate integrated | Offline response-contract fixtures run without an API; a separate live-endpoint configuration refuses to run without `ARIADNE_EVAL_ENDPOINT`. | Connect an approved evaluation-only endpoint and add source-ground-truth, red-team and abstention thresholds. |
 | axe-core | Automated gate | Playwright scans every authored route, landmark/heading structure, overflow, search, the mobile menu and the offline 3D load. | Keep manual keyboard, 200% zoom, contrast, screen-reader and reduced-motion review. |
 | Umami | Connection-ready | `Analytics.astro` loads Umami only when both public environment values exist; search text is never emitted. | Approve hosting, retention, consent and the minimum aggregate event dictionary before enabling. |
@@ -16,7 +16,7 @@ Status date: 27 August 2026. Core integration versions are pinned in `package.js
 
 ## Why there is no root service worker yet
 
-The mirrored ProstateView build contains code that calls `navigator.serviceWorker.getRegistrations()` and unregisters every registration it finds. A root UroRef worker would therefore be removed after visiting those pages. A service worker also introduces a stale-content risk for clinical education material. The local static server provides the Sunday resilience benefit without disguising either problem.
+A service worker introduces a stale-content risk for clinical education material. The local static server provides the Sunday resilience benefit without disguising that problem. The earlier conflict with the mirrored ProstateView build, which unregistered every service worker, ended when the mirror was removed on 16 December 2026.
 
 ## Analytics contract
 

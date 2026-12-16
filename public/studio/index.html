@@ -636,6 +636,7 @@ html{scroll-padding-top:78px}header{position:sticky;top:0;z-index:30}
 @media(max-width:359px){#compare button{font-size:11px;padding:13px 8px}.proof .bound{font-size:11px}.primary-cta{gap:6px;padding:12px}.hero-actions{gap:10px}.hero-actions .primary-cta span{display:none}#reveal .robotBrand{font-size:16px}}
 #reveal.split{min-height:0}
 @media(min-width:600px) and (max-width:780px){#reveal{height:calc(60vw + 60px)}}
+#review p{color:#25201f}
 </style><link rel="preload" as="image" href="project-uroref.jpg">
 <link rel="icon" href="mark.svg" type="image/svg+xml"></head>
 <body>
@@ -675,7 +676,9 @@ html{scroll-padding-top:78px}header{position:sticky;top:0;z-index:30}
 <div class="sample"><video controls playsinline preload="none" poster="clinician-colour.jpg" src="Clinician-Colour.mp4" aria-label="Welcome to the stone clinic, fictional avatar demonstration"><track src="welcome.vtt" kind="captions" srclang="en" label="English"></video>
 <div class="caption">Stone clinic welcome &nbsp; / &nbsp; Avatar demo in colour &nbsp; / &nbsp; 0:24</div></div></div>
 
-<div class="feature twocol" hidden><div><h3>How does the laser reach the stone?</h3><p>Patients can turn and pause a 3D model to see where the scope goes during ureteroscopy.</p><a class="plain" href="?demo=laser#lab">Explore four 3D examples ↗</a></div><a class="preview3d" href="?demo=laser#lab"><img src="laser.jpg" loading="lazy" alt="Open the laser ureteroscopy model"></a></div>
+<div class="feature" id="anatomy" hidden><p>Patients can rotate the model and move the slider to see how a prostate enlarges or how a laser breaks up a kidney stone.</p>
+<iframe title="Interactive 3D models of prostate enlargement and laser stone treatment" id="atlas" style="display:block;width:100%;height:620px;border:0;margin-top:20px"></iframe>
+<a class="plain" href="?demo=laser#lab">Explore four more animations and AR ↗</a></div>
 <div class="feature twocol" hidden><div><h3>Can you show me where it is?</h3><p>Place the model on a table with a compatible phone and use it to guide questions during the consent discussion.</p><a class="plain" href="?demo=laser#lab">Open the model and select View in AR ↗</a><br><a class="plain" href="?demo=laser#consent">AR instructions and related VR research ↓</a></div><div class="phoneAR"><img src="laser-qr.png" loading="lazy" alt="Scan to open the model on your phone"><div><strong>Try it in your room.</strong><br>Scan with your phone.<br>Choose “View in AR”.</div></div></div>
 <div class="feature twocol" id="assistant" hidden><div><h3>Can I use my insurance?</h3><p>A search box finds answers on your approved pages and links to the source, keeping questions on the visitor’s device.</p><small>Demo only. Please leave out personal information. For urgent help in England use <a class="underline" href="https://111.nhs.uk/">NHS 111</a>. In a life-threatening emergency call 999.</small></div>
 <div class="finder"><form id="localSearch" autocomplete="off"><label for="searchTerm">Ask about this example practice</label><div><input id="searchTerm" type="search" spellcheck="false" placeholder="How do I book?" required maxlength="160"><button>Find</button></div></form><div id="examples"><button>Insurance</button><button>Clinics</button><button>Booking</button></div><div id="result" role="status">Search the booking demo and insurer links. This tool cannot give medical advice.</div></div></div>
@@ -942,7 +945,12 @@ $('.rail-window').addEventListener('wheel',e=>{
 },{passive:false})
 activate('work-list')
 })();
+window.addEventListener('message',e=>{
+ if(e.origin===location.origin&&e.source===$('#atlas').contentWindow&&Number.isFinite(e.data?.atlasHeight)&&e.data.atlasHeight>180)$('#atlas').style.height=Math.ceil(Math.min(1500,e.data.atlasHeight)+2)+'px'
+})
 group('#chooseDemo',i=>{
+ if(i===1&&!$('#atlas').hasAttribute('src'))$('#atlas').src='atlas/index.html'+(location.hash==='#stone-laser'?'#laser':'')
+
  $('.sample video').pause()
  $$('.feature').forEach((panel,n)=>panel.hidden=i!==n)
 })
@@ -971,7 +979,7 @@ $('#reviewForm').onsubmit=e=>{
  location.href=a.href+'?subject=Free%20website%20review&body='+encodeURIComponent(['Please review my website or hospital profile.',url,person.value,email.value].join('\n'))
 }
 $('#reviewForm input').oninput=e=>e.target.setCustomValidity('')
-function showExtra(){if(location.hash==='#options')$('#options').open=true;if(location.hash==='#assistant')$('#chooseDemo button:last-child').click()}
+function showExtra(){if(['#anatomy','#stone-laser'].includes(location.hash)){$$('#chooseDemo button')[1].click();$('#welcome').scrollIntoView({behavior:'instant'})}if(location.hash==='#options')$('#options').open=true;if(location.hash==='#assistant')$('#chooseDemo button:last-child').click()}
 window.addEventListener('hashchange',showExtra);showExtra()
 function syncPlan(){const url=briefURL+(sel.value&&sel.value!=='Help me choose'?'?plan='+encodeURIComponent(sel.value):'');document.querySelector('#guided').href=url;document.querySelector('header .pill').href=url}
 sel.addEventListener('change',syncPlan)

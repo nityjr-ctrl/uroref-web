@@ -1,0 +1,224 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>UroRef Studio · Interactive patient explanations</title><style>@font-face{font-family:Montserrat;src:url(../Montserrat_400Regular.ttf)}@font-face{font-family:Montserrat;src:url(../Montserrat_700Bold.ttf);font-weight:700}.skip{position:absolute;top:-100px;padding:15px;background:white;color:black}.skip:focus{top:0;z-index:5}body{margin:0;background:#0a2828;color:white}</style><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head><body><a href="#main-content" class="skip">Skip to content</a><main id="main-content"><section class="b3d" aria-labelledby="b3d-title" data-prostate="prostate.glb" data-kidney="kidney.glb" data-libs="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/">
+  <style>
+    .b3d{--b3d-bg:#0b0b0c;--b3d-ink:#f5f5f7;--b3d-soft:#a1a1a6;--b3d-line:#2a2a2d;--b3d-accent:#ff976e;
+      background:var(--b3d-bg);color:var(--b3d-ink);font-family:Montserrat,"Helvetica Neue",Arial,sans-serif;padding:72px 24px}
+    .b3d *{box-sizing:border-box}
+    .b3d-in{max-width:1180px;margin:0 auto}
+    .b3d-eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--b3d-soft);margin:0 0 10px}
+    .b3d h1{font-size:clamp(30px,4.4vw,56px);line-height:1.05;letter-spacing:-.02em;margin:0 0 22px;font-weight:700}
+    .b3d-tabs{display:inline-flex;border:1px solid var(--b3d-line);margin-bottom:20px}
+    .b3d-tab{appearance:none;border:0;background:transparent;color:var(--b3d-soft);font:inherit;font-size:14px;font-weight:600;padding:12px 18px;cursor:pointer;min-height:44px}
+    .b3d-tab[aria-selected=true]{background:var(--b3d-ink);color:#111}
+    .b3d-tab:focus-visible,.b3d-play:focus-visible,.b3d input:focus-visible{outline:3px solid var(--b3d-accent);outline-offset:2px}
+    .b3d-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:36px;align-items:center}
+    .b3d-stage{position:relative;aspect-ratio:4/3;background:radial-gradient(circle at 50% 45%,#1b1b1e 0,#0b0b0c 70%);border:1px solid var(--b3d-line);overflow:hidden}
+    .b3d-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+    .b3d-stage canvas:active{cursor:grabbing}
+    .b3d-note{position:absolute;left:14px;bottom:12px;font-size:12px;color:var(--b3d-soft);pointer-events:none}
+    .b3d-load{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;color:var(--b3d-soft);text-align:center;padding:24px}
+    .b3d-step{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--b3d-accent);margin:0 0 10px}
+    .b3d-cap{font-size:clamp(20px,2.3vw,28px);line-height:1.25;font-weight:600;margin:0 0 22px;min-height:3.75em}
+    .b3d-row{display:flex;align-items:center;gap:14px}
+    .b3d-play{appearance:none;border:1px solid var(--b3d-ink);background:transparent;color:var(--b3d-ink);font:inherit;font-size:14px;font-weight:600;padding:0 18px;height:44px;cursor:pointer;white-space:nowrap}
+    .b3d-play:hover{background:var(--b3d-ink);color:#111}
+    .b3d input[type=range]{flex:1;accent-color:var(--b3d-accent);height:44px;min-width:0}
+    .b3d-ends{display:flex;justify-content:space-between;font-size:13px;color:var(--b3d-soft);margin-top:2px}
+    .b3d-xs{display:flex;align-items:center;gap:16px;margin-top:26px;padding-top:22px;border-top:1px solid var(--b3d-line)}
+    .b3d-xs svg{width:92px;height:92px;flex:none}
+    .b3d-xs p{margin:0;font-size:15px;line-height:1.45;color:var(--b3d-soft)}
+    .b3d-xs strong{color:var(--b3d-ink);font-weight:600}
+    .b3d-small{font-size:13px;color:var(--b3d-soft);margin:22px 0 0}
+    @media (max-width:820px){.b3d{padding:48px 20px}.b3d-grid{grid-template-columns:1fr;gap:22px}.b3d-cap{min-height:0}.b3d-tabs{display:flex}.b3d-tab{flex:1;padding:12px 8px}}
+  .b3d{padding:0;background:#0a2828;--b3d-line:#47716c;--b3d-soft:#c1d7d3}
+.b3d-in{padding:clamp(16px,2vw,30px)}.b3d-stage{aspect-ratio:1.42}.b3d h1{font-size:clamp(22px,3vw,40px);letter-spacing:-.055em;margin-bottom:16px}.b3d a{color:white}.b3d-cap{font-size:clamp(18px,1.85vw,27px)}
+.b3d-tab{font-size:clamp(12px,1.25vw,16px)}.b3d-xs{margin-top:14px;padding-top:14px}.b3d-xs svg{width:72px;height:72px}.b3d-note{color:#fff;background:#0009;padding:5px;bottom:2px;left:6px}
+@media(max-width:820px){.b3d-grid{gap:12px}.b3d-stage{width:min(100%,425px);justify-self:center}.b3d-cap,.b3d-tabs{margin-bottom:10px}.b3d-xs p{font-size:14px}.b3d-small{margin-top:14px}.b3d-grid{grid-template-columns:minmax(0,1fr)}}
+  </style>
+  <div class="b3d-in">
+    
+    <h1 id="b3d-title">See what changes.</h1>
+    <div class="b3d-tabs" role="tablist" aria-label="Choose an example">
+      <button class="b3d-tab" role="tab" aria-controls="lesson" type="button" aria-selected="true" data-tab="bph">Enlarged prostate</button>
+      <button class="b3d-tab" role="tab" aria-controls="lesson" type="button" aria-selected="false" data-tab="ursl">Kidney stone laser</button>
+    </div>
+    <div class="b3d-grid" role="tabpanel" id="lesson" aria-label="Interactive explanation">
+      <div class="b3d-stage">
+        <canvas aria-label="3D model. Drag sideways to turn it."></canvas>
+        <div class="b3d-load">Loading the model…</div>
+        <div class="b3d-note">Drag to turn · Simplified illustration</div>
+      </div>
+      <div class="b3d-panel">
+        <p class="b3d-step"></p>
+        <p class="b3d-cap" aria-live="polite"></p>
+        <div class="b3d-row">
+          <button class="b3d-play" type="button">Play</button>
+          <input type="range" min="0" max="1000" value="0" aria-label="Move through the explanation">
+        </div>
+        <div class="b3d-ends"><span data-end="a"></span><span data-end="b"></span></div>
+        <div class="b3d-xs" data-only="bph">
+          <svg viewBox="0 0 100 100" role="img" aria-label="Cross-section of the prostate and the urine channel">
+            <circle cx="50" cy="50" r="46" fill="#e7a7a0"/><circle cx="50" cy="50" r="46" fill="none" stroke="#b9736c" stroke-width="2"/>
+            <ellipse class="b3d-lumen" cx="50" cy="50" rx="13" ry="13" fill="#0b0b0c"/>
+          </svg>
+          <p><strong>The urine channel.</strong><br><span class="b3d-xs-t"></span></p>
+        </div>
+        <p class="b3d-small">Illustrative only. <a id="clinical" target="_blank" rel="noopener" href="https://www.nhs.uk/conditions/enlarged-prostate/">NHS information ↗</a></p>
+      </div>
+    </div>
+  </div>
+  <script>setTimeout(()=>{const x=document.querySelector('.b3d-load');if(x.innerText.includes('Loading'))x.innerHTML='Still loading. <a target="_top" href="../?demo=laser#lab">Try the alternative viewer ↗</a>'},18000)</script>
+  <script type="module">
+  import * as THREE from 'three';
+  import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+  import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+  import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
+  import {KTX2Loader} from 'three/addons/loaders/KTX2Loader.js';
+  import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+  const root=document.querySelector('.b3d'), canvas=root.querySelector('canvas'), stage=root.querySelector('.b3d-stage'),
+        loadEl=root.querySelector('.b3d-load'), stepEl=root.querySelector('.b3d-step'), capEl=root.querySelector('.b3d-cap'),
+        slider=root.querySelector('input[type=range]'), playBtn=root.querySelector('.b3d-play'),
+        tabs=[...root.querySelectorAll('.b3d-tab')], lumen=root.querySelector('.b3d-lumen'), xsT=root.querySelector('.b3d-xs-t'),
+        xs=root.querySelector('.b3d-xs'), endA=root.querySelector('[data-end=a]'), endB=root.querySelector('[data-end=b]');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const COPY={
+    bph:{ends:['Normal','Enlarged'],dur:4500,steps:[
+      [0,'The prostate','The prostate sits below the bladder. It surrounds the urethra, the tube you pass urine through.'],
+      [.34,'As it grows','The prostate often grows with age. It can press on the urethra.'],
+      [.75,'What you notice','You may notice a weaker stream or need to pass urine more often.']]},
+    ursl:{ends:['Start','Finish'],dur:10000,steps:[
+      [0,'Step 1','A thin telescope passes through the urethra and bladder, then up the ureter to the kidney.'],
+      [.56,'Step 2','A laser breaks the stone into small pieces.'],
+      [.84,'Step 3','The surgeon can remove fragments. Small pieces may pass in the urine.']]}
+  };
+
+  let renderer;
+  try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'low-power'});}
+  catch(e){loadEl.textContent='This 3D example needs a newer browser. The explanation still works with the slider.';}
+  const scene=new THREE.Scene(), cam=new THREE.PerspectiveCamera(35,4/3,.01,100);
+  let bph={}, ur={}, controls, groups={}, S={tab:'bph',t:{bph:0,ursl:0},playing:false,ready:{}}, views={};
+  const lerp=(a,b,t)=>a+(b-a)*t, clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+
+  if(renderer){
+    renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+    renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.05; renderer.outputColorSpace=THREE.SRGBColorSpace;
+    renderer.setClearColor(0x000000,0);
+    scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),.04).texture;
+    const key=new THREE.DirectionalLight(0xffffff,1.6); key.position.set(3,4,5); scene.add(key);
+    const rim=new THREE.DirectionalLight(0x9db8ff,.7); rim.position.set(-4,2,-3); scene.add(rim);
+    controls=new OrbitControls(cam,canvas); controls.enablePan=false; controls.enableZoom=false; controls.enableDamping=true;
+    controls.rotateSpeed=.7; canvas.style.touchAction='pan-y';
+    const libs=root.dataset.libs;
+    const draco=new DRACOLoader().setDecoderPath(libs+'draco/gltf/');
+    const ktx=new KTX2Loader().setTranscoderPath(libs+'basis/').detectSupport(renderer);
+    const loader=new GLTFLoader().setDRACOLoader(draco).setKTX2Loader(ktx);
+    loader.load(root.dataset.prostate,g=>{buildBph(g.scene);ready('bph')},undefined,()=>fail());
+    loader.load(root.dataset.kidney,g=>{buildUrsl(g.scene);ready('ursl')},undefined,()=>fail());
+    new ResizeObserver(resize).observe(stage); resize();
+    let vis=true; new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(stage);
+    const clock=new THREE.Clock();
+    (function loop(){requestAnimationFrame(loop); if(!vis)return; const dt=Math.min(.08,clock.getDelta()), now=clock.elapsedTime;
+      if(S.playing){const c=COPY[S.tab]; S.t[S.tab]=Math.min(1,S.t[S.tab]+dt*1000/c.dur); slider.value=Math.round(S.t[S.tab]*1000); if(S.t[S.tab]>=1)stop(); apply();}
+      tick(now); controls.update(); renderer.render(scene,cam);})();
+  }
+  function fail(){loadEl.style.display='grid';loadEl.textContent='This model could not load. Use the animation link below.';}
+  function ready(k){S.ready[k]=true; if(k===S.tab){loadEl.style.display='none'; show(k);apply();} }
+  function resize(){const w=stage.clientWidth,h=stage.clientHeight; if(!w||!h)return; renderer.setSize(w,h,false); cam.aspect=w/h; cam.updateProjectionMatrix();}
+  function frame(k,target,radius,az,el){views[k]={target,radius,az,el};}
+  function show(k){
+    for(const n in groups)groups[n].visible=(n===k);
+    const v=views[k]; if(!v)return;
+    const narrow=cam.aspect<1?1.25:1, dist=v.radius/Math.sin(THREE.MathUtils.degToRad(17.5))*narrow, a=THREE.MathUtils.degToRad(v.az), e=THREE.MathUtils.degToRad(v.el);
+    cam.position.set(v.target.x+dist*Math.sin(a)*Math.cos(e),v.target.y+dist*Math.sin(e),v.target.z+dist*Math.cos(a)*Math.cos(e));
+    controls.target.copy(v.target); const pol=Math.PI/2-e; controls.minPolarAngle=pol; controls.maxPolarAngle=pol; controls.update();
+  }
+
+  /* ---------- enlarged prostate ---------- */
+  function buildBph(g){
+    const grp=new THREE.Group(); grp.add(g); scene.add(grp); groups.bph=grp; grp.visible=false; g.updateMatrixWorld(true);
+    const pro=g.getObjectByName('Prostate'), c=new THREE.Box3().setFromObject(pro).getCenter(new THREE.Vector3());
+    const pivot=new THREE.Group(); pivot.position.copy(c); g.add(pivot); pivot.attach(pro); bph.pivot=pivot;
+    frame('bph',new THREE.Vector3(c.x,c.y+1.05,c.z-.15),2.35,28,6);
+  }
+  /* ---------- kidney stone laser ---------- */
+  function mat(o){return new THREE.MeshPhysicalMaterial(Object.assign({roughness:.5,clearcoat:.35,clearcoatRoughness:.4},o));}
+  function buildUrsl(g){
+    const grp=new THREE.Group(); grp.add(g); scene.add(grp); groups.ursl=grp; grp.visible=false; g.updateMatrixWorld(true);
+    const M={cortex:mat({color:0x9a3f37,transparent:true,opacity:.30,depthWrite:false,roughness:.38,clearcoat:.7}),
+      sinus:mat({color:0xe2c27a,transparent:true,opacity:.10,depthWrite:false}),
+      tract:mat({color:0xf0d9b5,roughness:.5,transparent:true,opacity:.42,depthWrite:false,side:THREE.DoubleSide})};
+    g.traverse(o=>{
+      if(/Clamp|Repair|Tumour/.test(o.name)){o.visible=false;return;}
+      if(!o.isMesh)return; const n=o.name;
+      if(/Cortex/.test(n)){o.material=M.cortex;o.renderOrder=3;}
+      else if(/Sinus/.test(n)){o.material=M.sinus;o.renderOrder=2;}
+      else if(/Calyx|Pelvis|Ureter/.test(n)){o.material=M.tract;o.renderOrder=2;}
+      else if(/Artery|Vein/.test(n))o.visible=false;
+    });
+    const box=n=>new THREE.Box3().setFromObject(g.getObjectByName(n));
+    const cal=box('PN_Kidney_Calyx_1'), pel=box('PN_Kidney_Pelvis').getCenter(new THREE.Vector3());
+    const stoneAt=new THREE.Vector3(lerp(cal.min.x,cal.max.x,.2),lerp(cal.min.y,cal.max.y,.2),(cal.min.z+cal.max.z)/2);
+    // centre line of the ureter, from its own vertices
+    const um=g.getObjectByName('PN_Kidney_Ureter'), pos=um.geometry.attributes.position, v=new THREE.Vector3(), bins=new Map();
+    for(let i=0;i<pos.count;i++){v.fromBufferAttribute(pos,i).applyMatrix4(um.matrixWorld); const k=Math.round(v.y/.07); const b=bins.get(k)||[0,0,0,0]; b[0]+=v.x;b[1]+=v.y;b[2]+=v.z;b[3]++; bins.set(k,b);}
+    const pts=[...bins.entries()].sort((a,b)=>a[0]-b[0]).map(([,b])=>new THREE.Vector3(b[0]/b[3],b[1]/b[3],b[2]/b[3]));
+    const low=pts[0].clone(); low.y-=.25; pts.unshift(low);
+    pts.push(pel.clone(), pel.clone().lerp(stoneAt,.55), stoneAt.clone().add(new THREE.Vector3(.035,.03,0)));
+    const curve=new THREE.CatmullRomCurve3(pts,false,'centripetal'); ur.curve=curve; ur.SEG=220; ur.RAD=8;
+    const scope=new THREE.Mesh(new THREE.TubeGeometry(curve,ur.SEG,.0125,ur.RAD,false),new THREE.MeshStandardMaterial({color:0x7fa6c4,roughness:.35,metalness:.2,emissive:0x1b3a52,emissiveIntensity:.9}));
+    scope.renderOrder=1; grp.add(scope); ur.scope=scope;
+    const tip=new THREE.Mesh(new THREE.SphereGeometry(.02,16,12),new THREE.MeshBasicMaterial({color:0xcfe8ff})); grp.add(tip); ur.tip=tip;
+    const laser=new THREE.PointLight(0x5cffc8,0,.9,2); grp.add(laser); ur.laser=laser;
+    const flash=new THREE.Mesh(new THREE.SphereGeometry(.03,16,12),new THREE.MeshBasicMaterial({color:0x8dffe0,transparent:true,opacity:0,depthWrite:false,depthTest:false})); flash.renderOrder=5; grp.add(flash); ur.flash=flash;
+    const sg=new THREE.IcosahedronGeometry(.05,2), sp=sg.attributes.position; let seed=7; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+    for(let i=0;i<sp.count;i++){v.fromBufferAttribute(sp,i); const s=1+.22*(Math.sin(v.x*90)+Math.sin(v.y*70+1)+Math.sin(v.z*110+2))/3; sp.setXYZ(i,v.x*s,v.y*s,v.z*s);} sg.computeVertexNormals();
+    const stoneMat=new THREE.MeshStandardMaterial({color:0xcdb07a,roughness:.95,flatShading:true});
+    const stone=new THREE.Mesh(sg,stoneMat); stone.position.copy(stoneAt); grp.add(stone); ur.stone=stone;
+    ur.frags=[]; for(let i=0;i<11;i++){const f=new THREE.Mesh(new THREE.IcosahedronGeometry(.012+rnd()*.012,0),stoneMat); f.userData.d=new THREE.Vector3(rnd()-.5,rnd()-.5,rnd()-.5).normalize().multiplyScalar(.03+rnd()*.05); f.position.copy(stoneAt); f.visible=false; grp.add(f); ur.frags.push(f);}
+    ur.stoneAt=stoneAt;
+    frame('ursl',new THREE.Vector3(-.06,-.22,.05),1.02,18,4);
+  }
+
+  function apply(){
+    const k=S.tab,t=S.t[k],c=COPY[k]; let s=c.steps[0]; for(const x of c.steps)if(t>=x[0])s=x;
+    if(stepEl.textContent!==s[1])stepEl.textContent=s[1]; if(capEl.textContent!==s[2])capEl.textContent=s[2];
+    if(k==='bph'){
+      if(bph.pivot)bph.pivot.scale.setScalar(lerp(1,1.6,t));
+      lumen.setAttribute('rx',lerp(13,2.2,t).toFixed(1)); lumen.setAttribute('ry',lerp(13,9,t).toFixed(1));
+      xsT.textContent=t<.34?'The opening in cross-section.':t<.75?'Getting narrower.':'A narrower channel can slow the flow.';
+    }else if(ur.curve){
+      const adv=t<.86?clamp(t/.54):1-clamp((t-.86)/.14)*.55, n=Math.max(1,Math.floor(ur.SEG*adv));
+      ur.scope.geometry.setDrawRange(0,n*ur.RAD*6); ur.tip.position.copy(ur.curve.getPointAt(clamp(n/ur.SEG)));
+      const b=clamp((t-.58)/.22), gone=clamp((t-.84)/.13);
+      ur.stone.scale.setScalar(Math.max(.001,1-b)); ur.stone.visible=b<.999;
+      for(const f of ur.frags){f.visible=b>.04&&gone<.999; f.position.copy(ur.stoneAt).addScaledVector(f.userData.d,b); f.scale.setScalar(clamp(b*1.6)*(1-gone));}
+      ur.lasing=t>.57&&t<.81;
+    }
+  }
+  function tick(now){ if(!ur.laser)return; const on=ur.lasing&&S.tab==='ursl', p=on?(reduce?.6:.5+.5*Math.sin(now*5)):0;
+    ur.laser.intensity=p*1.6; ur.laser.position.copy(ur.tip.position); ur.flash.position.copy(ur.stoneAt); ur.flash.material.opacity=p*.55; ur.flash.scale.setScalar(1+p*.8); }
+  function stop(){S.playing=false; playBtn.textContent=S.t[S.tab]>=1?'Replay':'Play';}
+  function setTab(k){S.tab=k; stop(); tabs.forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===k)));
+    xs.style.display=k==='bph'?'flex':'none'; endA.textContent=COPY[k].ends[0]; endB.textContent=COPY[k].ends[1];
+    slider.value=Math.round(S.t[k]*1000); playBtn.textContent=S.t[k]>=1?'Replay':'Play';
+    if(renderer){loadEl.style.display=S.ready[k]?'none':'grid'; show(k);} apply();
+    const src=document.querySelector('#clinical');src.href=k==='bph'?'https://www.nhs.uk/conditions/enlarged-prostate/':'https://www.uhsussex.nhs.uk/resources/flexible-ureteroscopy-for-kidney-stones-urs/';}
+  tabs.forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));
+  slider.addEventListener('input',()=>{stop(); S.t[S.tab]=slider.value/1000; playBtn.textContent='Play'; apply();});
+  playBtn.addEventListener('click',()=>{ if(S.playing){stop();return;} if(S.t[S.tab]>=1)S.t[S.tab]=0; S.playing=true; playBtn.textContent='Pause'; });
+  setTab(location.hash==='#laser'?'ursl':'bph');
+  if(!renderer)playBtn.hidden=true;
+  document.querySelector('.b3d-tabs').addEventListener('keydown',e=>{
+    if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+    e.preventDefault();const t=e.key==='Home'?tabs[0]:e.key==='End'?tabs[1]:tabs.find(t=>t.getAttribute('aria-selected')==='false');t.focus();t.click()
+  })
+
+  </script>
+</section>
+
+</main><script>
+function fit(){if(parent!==window)parent.postMessage({atlasHeight:document.querySelector('main').offsetHeight},location.origin)}
+new ResizeObserver(fit).observe(document.querySelector('main'));fit()
+</script></body></html>

@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-const lastUpdated = '28 August 2026';
+const lastUpdated = '29 September 2026';
 ---
 <Base title="Privacy" description="UroRef privacy notice — how the website, offline reference library, Ask Ariadne and site-aware tools handle data.">
 
@@ -75,26 +75,45 @@ const lastUpdated = '28 August 2026';
         SDKs, does not use cross-app tracking and does not sell personal data.
       </p>
 
-      <h2>Ask Ariadne — optional online feature</h2>
+      <h2>Ask Ariadne: optional online feature</h2>
       <p>
         Ariadne requires an internet connection. When you submit a question, the app sends the
-        text you enter, up to six recent chat messages, a persistent random pseudonymous device identifier,
-        a session identifier, your selected hospital (if any), and identifiers for hospital
-        contacts already shown in that chat to a UroRef service hosted on Cloudflare. The device
-        identifier is used for service security and rate limiting, not advertising.
+        following to a UroRef service hosted on Cloudflare:
       </p>
+      <ul>
+        <li>the text you enter, and up to six recent chat messages about the current patient;</li>
+        <li>
+          a persistent random pseudonymous device identifier, used for service security and rate
+          limiting, not advertising;
+        </li>
+        <li>a random session identifier for the current patient;</li>
+        <li>
+          your selected hospital (if any), and identifiers for hospital contacts already shown in
+          that chat;
+        </li>
+        <li>
+          structured details you tap rather than type: the type of message (for example typed,
+          suggested question or explain), your answers to Ariadne's tap questions (yes, no, not
+          known, a number or a listed option), case toggles such as "pregnant" or "solitary
+          kidney" (yes or no), the items you pick when a patient deteriorates, the urgency band
+          of the previous answer, and the UroRef page you started from.
+        </li>
+      </ul>
+      <p>None of the structured details is free text.</p>
       <p>
         Some common responses are produced within that service. Other requests are processed
         using Google Gemini. The prompt sent to Gemini may include your question, recent chat
-        context, relevant guidance and selected-hospital operational context. Creating an SBAR
-        also sends the question, answer, recent history and selected site to the UroRef service;
-        the SBAR is generated there without a further Gemini request.
+        context, relevant guidance and selected-hospital operational context. In current app
+        versions, SBAR and notes summaries are built on your device. Older versions send the
+        question, answer, recent history and selected site to the UroRef service, which builds
+        the SBAR without a Gemini request.
       </p>
       <p>
         <strong>Never enter patient-identifiable or confidential information</strong>, including
         names, NHS or hospital numbers, exact dates of birth, addresses or contact details. The
-        app displays this warning, but it does not automatically detect or remove identifiers.
-        If you enter them, they may be transmitted to and processed by the services above.
+        app and the service check for common identifiers and do not send questions that contain
+        them to the AI model, but detection is not perfect. If you enter identifiers the check
+        misses, they may be transmitted to and processed by the services above.
       </p>
 
       <h2>Chat storage and service logs</h2>
@@ -113,7 +132,8 @@ const lastUpdated = '28 August 2026';
           <strong>Security counters and logs:</strong> hashed rate-limit counters are retained for
           up to one hour and one day. UroRef's custom service logs record metadata such as session
           and selected-site identifiers, response mode, errors, and hashes and lengths of questions
-          and answers; they are designed not to place raw question or answer text in those logs.
+          and answers and safety-check outcomes such as the urgency band; they are designed not to
+          place raw question or answer text in those logs.
         </li>
       </ul>
       <p>

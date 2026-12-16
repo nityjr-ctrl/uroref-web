@@ -26,5 +26,6 @@ jobs:
       - run: npm run check:links
       - run: npm run audit:production
       - run: npm run eval:ariadne:fixtures
+      - run: node --test evals/graders.test.mjs
       - run: npx playwright install --with-deps chromium
       - run: npm run check:a11y

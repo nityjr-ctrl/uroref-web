@@ -80,7 +80,7 @@
   </div></section>
 
   <section class="sec" id="compare"><div class="wrap">
-    <div class="sec-title"><h2><span>How the four</span> Compare</h2><p>Typical figures. They vary between surgeons and between people.</p></div>
+    <div class="sec-title"><h2><span>How the four</span> Compare</h2><p>Typical figures. They vary between surgeons and between people. <a href="#sources">See the sources</a>.</p></div>
     <div class="table-wrap"><table class="cmp-table" id="cmp"></table></div>
   </div></section>
 
@@ -93,6 +93,11 @@
   <section class="sec" id="before"><div class="wrap">
     <div class="sec-title"><h2><span>Before any of</span> These Operations</h2><p>What most services ask for, and what to plan.</p></div>
     <div class="grid2" id="prep"></div>
+  </div></section>
+
+  <section class="sec soft" id="sources"><div class="wrap">
+    <div class="sec-title"><h2><span>Where the</span> Figures Come From</h2><p>The small numbers on this site link to these sources. Figures are averages from published studies and patient information; your own team's results will differ.</p></div>
+    <ol class="src-list" id="srclist"></ol>
   </div></section>
 </div>
 
@@ -117,7 +122,8 @@
         <p id="d-aka"></p>
       </div>
       <div class="player"><video id="vid" controls preload="metadata" playsinline></video></div>
-      <p class="vnote"><svg class="ic"><use href="#i-info"/></svg> Silent animation. Use the step list to jump to any point; every step is also written out below.</p>
+      <p class="now-step" id="nowstep"></p>
+      <p class="vnote"><svg class="ic"><use href="#i-info"/></svg> Silent animation. Each step is labelled on the film, and you can jump to any step from the list. Every step is also written out below.</p>
       <p class="byline">Built by Nity G, urology registrar.</p>
 
       <p class="lead-p" id="d-sum"></p>
@@ -154,6 +160,12 @@
         <ul class="q-list" id="d-qlist"></ul>
       </div>
 
+      <div class="block" id="d-src">
+        <h3>Sources for this page</h3>
+        <p>Figures come from published studies and patient information. Each team's own results differ; ask your surgeon for theirs.</p>
+        <ol class="src-list" id="d-srclist"></ol>
+      </div>
+
       <div class="nextprev"><a class="btn ghost" id="prev"></a><a class="btn" id="next"></a></div>
     </div>
   </div>
@@ -165,11 +177,11 @@
     <div class="foot-draft">
       <svg class="ic big"><use href="#i-warning"/></svg>
       <span class="fd-text">Draft for clinical review</span>
-      <span class="fd-ver">Version 0.4 · 19 December 2026</span>
+      <span class="fd-ver">Version 0.5 · 19 December 2026</span>
     </div>
     <div class="foot-cols">
       <div><h2 class="foot-h">Operations</h2><ul class="foot-links" id="footlinks"></ul></div>
-      <div><h2 class="foot-h">About this site</h2><p>General information only. It does not replace advice from your own surgical team. Surgeons vary the details of each operation, and your team will tell you what applies to you.</p></div>
+      <div><h2 class="foot-h">About this site</h2><p>General information only. It does not replace advice from your own surgical team. Surgeons vary the details of each operation, and your team will tell you what applies to you. <a href="#sources">Where the figures come from</a>.</p></div>
       <div><h2 class="foot-h">Credits</h2><p>Built by Nity G, urology registrar.</p>
         <details class="foot-more"><summary>Sources and licences</summary><p>Anatomy adapted from BodyParts3D, © The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The models were changed for these animations.</p></details></div>
     </div>
@@ -179,102 +191,120 @@
 
 <script>
 {
-const OPS = [
-{ id:'vaginoplasty', goal:'I want a vulva and a vaginal canal', name:'Penile inversion vaginoplasty', aka:'Also called full-depth vaginoplasty',
-  short:'Creates a vulva and a vaginal canal lined with penile and scrotal skin.',
-  sum:'The most widely performed genital gender-affirming operation. The surgeon makes a vulva, with a clitoris made from part of the glans, and a vaginal canal lined with the skin of the penis and scrotum.',
-  facts:['Vaginal canal','Lifelong dilation','About 4 to 7 nights in hospital'],
-  hours:'The operation usually takes 3 to 5 hours under general anaesthetic.',
-  why:['You want a vaginal canal, for example for penetrative sex.','It is the operation with the longest track record and the most published results.','It uses your own penile and scrotal skin, so nothing is taken from elsewhere in the body.','It aims to keep sensation: the clitoris keeps the nerves and blood vessels of the glans.'],
-  weigh:['The canal needs dilating several times a day at first, then less often, for life.','Skin that will line the canal needs permanent hair removal first, which can take many months.','If there is not enough penile and scrotal skin, a graft from another site or a pull-through may be needed.','Recovery is longer than for vulvoplasty or nullification.'],
-  steps:{
-    A2:['Before surgery','The penis contains two erectile bodies and the urethra, the tube that carries urine. The nerves and blood vessels that give the glans its sensation run along the top.'],
-    V1:['Removing the testes','Both testes are removed (orchiectomy) and the spermatic cords are tied off near the groin.'],
-    V2:['Keeping scrotal skin as a graft','Skin from the scrotum is removed, thinned and kept. It will line the deepest part of the canal.'],
-    V3:['Freeing the penile skin','The skin of the penis is peeled back off the shaft as a tube. It stays attached at its base so it keeps its blood supply.'],
-    V4:['Making the clitoris','A small part of the glans is lifted off on its nerves and blood vessels. This becomes the clitoris.'],
-    V5:['Shortening the urethra and removing the erectile bodies','The urethra is separated and shortened, and the erectile bodies are removed back to the pubic bone.'],
-    V6:['Opening a space for the vagina','A space is opened between the urethra and prostate in front and the rectum behind. The prostate is left in place.'],
-    V7:['Lining the space with skin','The scrotal graft is stitched to the end of the skin tube. The tube is turned inside out and placed in the space to line the canal.'],
-    V8:['Shaping the vulva','The clitoris and the urethral opening are brought out through the skin, and the labia are shaped from the remaining skin.'],
-    V9:['The result','A vulva and a vaginal canal. The side view shows how the canal sits between the bladder and prostate in front and the rectum behind.']},
-  risks:[
-    ['Expected after surgery',false,['Swelling, bruising and pain for some weeks','Some bleeding or discharge from the canal','Changes in sensation while the nerves settle']],
-    ['Possible complications',false,['Bleeding or a collection of blood (haematoma) needing treatment','Infection, or slow wound healing','Partial loss of the skin graft','Narrowing of the urethral opening, or a spraying urine stream','Granulation tissue (raw, bleeding spots) in the canal','The canal narrowing or losing depth, mostly when dilation is missed','Hair growth inside the canal if hair removal was incomplete','Wanting a second, smaller operation to refine the appearance']],
-    ['Rare but serious',true,['Injury to the rectum during surgery, and a rare connection between rectum and vagina (fistula) that may need further surgery','Partial or full loss of the clitoris','Blood clots in the legs or lungs','Prolapse of the canal']]],
-  rec:[['4 to 7 nights','typical hospital stay'],['About 1 week','urinary catheter and vaginal packing'],['6 to 8 weeks','before desk work, for most people'],['About 3 months','before penetrative sex, if your surgeon agrees']],
-  reclist:['Dilation starts once the packing is out, usually 3 to 4 times a day, and becomes less frequent over the first year. It continues for life to keep the canal\u2019s depth and width.','Avoid heavy lifting, strenuous exercise, baths and swimming until your team says it is safe, usually about 6 weeks.','Swelling can take several months to settle fully, and sensation keeps changing for up to a year or more.','You will have regular follow-up appointments. The prostate stays in place, so you will still need prostate checks later in life.'],
-  qs:['How many of these operations do you do each year?','How deep do you expect my canal to be, and what decides that?','What is your rate of fistula and of needing a second operation?','How much hair removal do I need, and on which skin?','What will my dilation routine be?','Who do I contact if I have a problem after going home?'] },
+const REFS = {
+  1:['Coleman E, Radix AE, Bouman WP, et al. Standards of Care for the Health of Transgender and Gender Diverse People, Version 8. Int J Transgend Health. 2022;23(Suppl 1):S1-S259.','https://doi.org/10.1080/26895269.2022.2100644'],
+  2:['Pariser JJ, Kim N. Transgender vaginoplasty: techniques and outcomes. Transl Androl Urol. 2019;8(3):241-247.','https://doi.org/10.21037/tau.2019.06.03'],
+  3:['Nuffield Health Brighton Hospital. Vaginoplasty: patient information page. Accessed 19 December 2026.','https://www.nuffieldhealth.com/hospitals/brighton/treatments/vaginoplasty'],
+  4:['Bustos SS, Bustos VP, Mascaro A, et al. Complications and patient-reported outcomes in transfemale vaginoplasty: an updated systematic review and meta-analysis. Plast Reconstr Surg Glob Open. 2021;9(3):e3510.','https://doi.org/10.1097/GOX.0000000000003510'],
+  5:['Buncamper ME, van der Sluis WB, van der Pas RSD, et al. Surgical outcome after penile inversion vaginoplasty: a retrospective study of 475 transgender women. Plast Reconstr Surg. 2016;138(5):999-1007.','https://doi.org/10.1097/PRS.0000000000002684'],
+  6:['Ding C, Khan Z, Nasir N, et al. Urinary complications after penile inversion vaginoplasty in transgender women: systematic review and meta-analysis. Can Urol Assoc J. 2023;17(4).','https://doi.org/10.5489/cuaj.8108'],
+  7:['Ferrando CA. Adverse events associated with gender affirming vaginoplasty surgery. Am J Obstet Gynecol. 2020;223(2):267.e1-267.e6.','https://doi.org/10.1016/j.ajog.2020.05.033'],
+  8:['Coon D, Morrison SD, Morris MP, et al. Gender-affirming vaginoplasty: a comparison of algorithms, surgical techniques and management practices across 17 high-volume centers in North America and Europe. Plast Reconstr Surg Glob Open. 2023;11(5):e5033.','https://doi.org/10.1097/GOX.0000000000005033'],
+  9:['Jiang D, Witten J, Berli J, Dugi D. Does depth matter? Factors affecting choice of vulvoplasty over vaginoplasty as gender-affirming genital surgery for transgender women. J Sex Med. 2018;15(6):902-906.','https://doi.org/10.1016/j.jsxm.2018.03.085'],
+  10:['Claeys W, Wolff DT, Zachou A, et al. Variant genital gender-affirming surgery: a systematic review. BJU Int. 2025;135(1):40-53.','https://doi.org/10.1111/bju.16513'],
+  11:['Dy GW, Jun MS, Blasdel G, et al. Outcomes of gender affirming peritoneal flap vaginoplasty using the da Vinci Single Port versus Xi robotic systems. Eur Urol. 2021;79(5).','https://doi.org/10.1016/j.eururo.2020.06.040'],
+  12:['Blasdel G, Kloer C, Parker A, et al. Genital hypoplasia before gender-affirming vaginoplasty: does the robotic peritoneal flap method create equivalent vaginal canal outcomes? Plast Reconstr Surg. 2023;151(4).','https://doi.org/10.1097/PRS.0000000000010011'],
+  13:['Johnston AW, Soyster ME, Koch MO, et al. Gender-affirming robotic tubularized peritoneal vaginoplasty: feasibility and outcomes. Urology. 2025.','https://doi.org/10.1016/j.urology.2024.09.002'],
+  14:['Acar O, Sofer L, Dobbs RW, et al. Single port and multiport approaches for robotic vaginoplasty with the Davydov technique. Urology. 2020;138:166-173.','https://doi.org/10.1016/j.urology.2019.11.043'],
+  15:['Peters BR, Martin LH, Butler C, et al. Robotic peritoneal flap vs. perineal penile inversion techniques for gender-affirming vaginoplasty. Curr Urol Rep. 2022;23(10).','https://doi.org/10.1007/s11934-022-01106-9'],
+  16:['Dy GW, Blasdel G, Shakir NA, et al. Robotic peritoneal flap revision of gender affirming vaginoplasty: a novel technique for treating neovaginal stenosis. Urology. 2021.','https://doi.org/10.1016/j.urology.2021.03.024'],
+  17:['Falcone M, Timpano M, Ceruti C, et al. A single-center analysis on the learning curve of male-to-female penoscrotal vaginoplasty by multiple surgical measures. Urology. 2017;99:234-239.','https://doi.org/10.1016/j.urology.2016.07.012'],
+  18:['Potter E, Sivagurunathan M, Armstrong K, et al. Patient reported symptoms and adverse outcomes seen in Canada\u2019s first vaginoplasty postoperative care clinic. Neurourol Urodyn. 2023;42(2):523-529.','https://doi.org/10.1002/nau.25132'],
+  19:['Zucchi A, Maiolino G, Falcone M, et al. Comparing sexual outcomes and complications in male-to-female gender-affirming surgery: penile inversion vs. robotic peritoneal vaginoplasty. Int J Impot Res. 2026.','https://doi.org/10.1038/s41443-025-01157-9']
+};
 
-{ id:'vulvoplasty', goal:'I want a vulva, without a canal', name:'Vulvoplasty', aka:'Also called zero-depth or shallow-depth vaginoplasty',
-  short:'Creates a vulva with a clitoris and labia, without a vaginal canal.',
-  sum:'The outside looks much the same as after a vaginoplasty, with a clitoris, labia and a urethral opening, but no vaginal canal is made, or only a shallow dimple.',
-  facts:['No canal','No dilation','About 2 to 4 nights in hospital'],
-  hours:'The operation usually takes 2 to 3 hours under general anaesthetic.',
-  why:['You do not want a vaginal canal or penetrative vaginal sex.','There is no dilation afterwards, and recovery is shorter.','No space is opened next to the rectum, so the risk of rectal injury and of canal problems is avoided.','Health problems such as previous pelvic radiotherapy or bowel disease can make a canal riskier.','Little or no hair removal is needed.'],
-  weigh:['There is no canal for penetrative vaginal sex.','A canal can usually be made later, but less tissue may be left to work with, so it may need a graft or a pull-through.','The urethra, clitoris and labia carry the same kinds of risk as in vaginoplasty.'],
+const OPS = [
+{ id:'vaginoplasty', goal:'I want a vulva and a vaginal canal', name:'Penile inversion vaginoplasty', aka:'Also called full-depth vaginoplasty', stay:'5 to 7 nights', opTime:'3 to 4 hours',
+  short:'Creates a vulva and a vaginal canal lined with penile and scrotal skin.',
+  sum:'The standard technique for genital gender-affirming surgery. The surgeon makes a vulva, with a clitoris made from part of the glans, and a vaginal canal lined with the skin of the penis and scrotum. [2,15]',
+  hours:'The operation usually takes about 3 to 4 hours under general anaesthetic. [7,17]',
+  why:['You want a vaginal canal, for example for penetrative sex.','It has the longest track record. In a review of 57 studies (4,680 operations), 91% of people were satisfied and 2% regretted surgery. [4]','It uses your own penile and scrotal skin, so in most people nothing is taken from elsewhere in the body. [2]','It aims to keep sensation: the clitoris keeps the nerves and blood vessels of the glans. [2]'],
+  weigh:['The canal needs dilating several times a day at first, then less often, for life. [2,3]','Skin that will line the canal needs permanent hair removal first, which can take many months. [2]','If there is not enough penile and scrotal skin, a skin graft or a peritoneal pull-through may be needed. [2,15]','The hospital stay and recovery are longer than for vulvoplasty. [8]'],
   steps:{
-    A2:['Before surgery','The penis contains two erectile bodies and the urethra. The nerves and blood vessels that give the glans its sensation run along the top.'],
-    V1:['Removing the testes','Both testes are removed and the spermatic cords are tied off near the groin.'],
-    V3:['Freeing the penile skin','The penile skin is freed from the shaft, keeping its blood supply. Some of it will form the inner labia and the area around the urethral opening.'],
-    V4:['Making the clitoris','A small part of the glans is lifted off on its nerves and blood vessels to become the clitoris.'],
-    V5:['Shortening the urethra and removing the erectile bodies','The urethra is shortened and the erectile bodies are removed back to the pubic bone.'],
-    Z1:['No canal is made','Compared with a vaginoplasty, no space is opened between the prostate and the rectum, and no skin is turned inwards. The tissues behind stay as they were.'],
-    Z2:['The result','A vulva with a clitoris, labia and a urethral opening, with a shallow dimple where a vaginal opening would be.']},
+    A2:['Before surgery','The penis contains two erectile bodies and the urethra, the tube that carries urine. The nerves and blood vessels that give the glans its sensation run along the top. [2]'],
+    V1:['Removing the testes','Both testes are removed (orchiectomy) and the spermatic cords are divided and tied off. [2]'],
+    V2:['Keeping scrotal skin as a graft','Skin from the scrotum is removed, thinned and kept. It will line the deepest part of the canal. [2]'],
+    V3:['Freeing the penile skin','The skin of the penis is peeled back off the shaft as a tube. It stays attached at its base so it keeps its blood supply. [2]'],
+    V4:['Making the clitoris','A small part of the glans is lifted off on its nerves and blood vessels. This becomes the clitoris. [2]'],
+    V5:['Shortening the urethra and removing the erectile bodies','The urethra is divided and shortened, and the erectile bodies are removed back to the pubic bone. [2]'],
+    V6:['Opening a space for the vagina','A space is opened between the urethra and prostate in front and the rectum behind. The prostate is left in place. [2]'],
+    V7:['Lining the space with skin','The scrotal graft is stitched to the end of the skin tube. The tube is turned inside out and placed in the space to line the canal. [2]'],
+    V8:['Shaping the vulva','The clitoris and the urethral opening are brought out through the skin, and the labia are shaped from the remaining skin. [2]'],
+    V9:['The result','A vulva and a vaginal canal. In the review of 57 studies the average canal depth after penile inversion was 9.4 cm. [4]']},
+  risks:[
+    ['Expected after surgery',false,['Swelling, bruising and pain for some weeks','Some bleeding or discharge from the canal','Small areas of wound breakdown at the back of the vulva, which are common and usually heal by themselves [2]']],
+    ['Possible complications',false,['A spraying urine stream: about 12 in 100 people [6]','Narrowing of the urethral opening: about 7 in 100 [6]','The canal narrowing or losing depth: about 11 in 100, mostly when dilation is missed [2,4]','Loss of some of the lining skin: about 4 in 100 [4]','Bleeding needing a transfusion: about 5 in 100 in one large series [5]','Granulation tissue (raw, bleeding spots) in the canal, one of the most common problems seen after surgery [18]','Hair growth inside the canal if hair removal was incomplete [2]','A second operation to revise the canal: about 3 in 100 [5]']],
+    ['Rare but serious',true,['Injury to the rectum during surgery: about 2 in 100 [5]','A connection between rectum and vagina (fistula): about 1 in 100, which may need more surgery [4,5]','Prolapse of the canal: about 3 in 100 [4]','Blood clots in the legs or lungs: about 1 in 100 in one series [2]']]],
+  rec:[['5 to 7 nights','typical hospital stay [2,3]'],['About 5 days','vaginal pack and urinary catheter [2,3]'],['3 times a day','dilation for the first 3 months [2]'],['2.5 to 3 months','off work (UK sick note) [3]']],
+  reclist:['One published schedule: dilate 3 times a day for 3 months, then twice a day for 6 months, then every 1 to 2 days for life. Schedules vary between teams. [2]','You stay in hospital until you are confident with dilation and passing urine. [2,3]','Avoid heavy lifting, strenuous exercise, baths and swimming until your team says it is safe.','You will have regular follow-up appointments. The prostate stays in place, so you will still need prostate checks later in life. [2]'],
+  qs:['How many of these operations do you do each year? Complication rates fall as a team does more. [7,17]','How deep do you expect my canal to be, and what decides that?','What is your rate of fistula and of needing a second operation?','How much hair removal do I need, and on which skin?','What will my dilation routine be?','Who do I contact if I have a problem after going home?'] },
+
+{ id:'vulvoplasty', goal:'I want a vulva, without a canal', name:'Vulvoplasty', aka:'Also called zero-depth or minimal-depth vaginoplasty', stay:'Shorter than vaginoplasty', opTime:'Shorter than vaginoplasty',
+  short:'Creates a vulva with a clitoris and labia, without a vaginal canal.',
+  sum:'The outside looks much the same as after a vaginoplasty, with a clitoris, labia and a urethral opening, but no vaginal canal is made, or only a shallow dimple. [8,9]',
+  hours:'The operation is shorter than a full-depth vaginoplasty and is done under general anaesthetic. [8]',
+  why:['You do not want a vaginal canal or penetrative vaginal sex. In one series, 63% of people who chose it had no medical reason against a canal. [9]','There is no dilation afterwards, and recovery is faster. [8,10]','No space is opened next to the rectum, so the risk of injury to nearby organs is avoided. [10]','Some health problems make a canal riskier, and a surgeon may recommend vulvoplasty instead. [9]','In a series of 30 people booked for or treated with vulvoplasty, 93% of those who had completed it were satisfied. [9]'],
+  weigh:['There is no canal for penetrative vaginal sex.','A canal can sometimes be made later, for example with a peritoneal pull-through, but this is a bigger operation. [15]','The urethra, clitoris and labia carry the same kinds of risk as in vaginoplasty. [10]'],
+  steps:{
+    A2:['Before surgery','The penis contains two erectile bodies and the urethra. The nerves and blood vessels that give the glans its sensation run along the top. [2]'],
+    V1:['Removing the testes','Both testes are removed and the spermatic cords are tied off. [2]'],
+    V3:['Freeing the penile skin','The penile skin is freed from the shaft, keeping its blood supply. Some of it will form the inner labia and the area around the urethral opening. [2]'],
+    V4:['Making the clitoris','A small part of the glans is lifted off on its nerves and blood vessels to become the clitoris. [2]'],
+    V5:['Shortening the urethra and removing the erectile bodies','The urethra is shortened and the erectile bodies are removed back to the pubic bone. [2]'],
+    Z1:['No canal is made','Compared with a vaginoplasty, no space is opened between the prostate and the rectum, and no skin is turned inwards. [8,10]'],
+    Z2:['The result','A vulva with a clitoris, labia and a urethral opening, with a shallow dimple where a vaginal opening would be. [8]']},
   risks:[
     ['Expected after surgery',false,['Swelling, bruising and pain for some weeks','Changes in sensation while the nerves settle']],
-    ['Possible complications',false,['Bleeding or a haematoma needing treatment','Infection, or slow wound healing','Narrowing of the urethral opening, or a spraying urine stream','Wanting a second, smaller operation to refine the appearance']],
+    ['Possible complications',false,['Bleeding or a collection of blood needing treatment','Infection, or slow wound healing','A spraying urine stream or narrowing of the urethral opening [6]','A second, smaller operation to refine the appearance']],
     ['Rare but serious',true,['Partial or full loss of the clitoris','Blood clots in the legs or lungs']]],
-  rec:[['2 to 4 nights','typical hospital stay'],['About 5 days','urinary catheter'],['4 to 6 weeks','before desk work, for most people'],['None','dilation needed']],
-  reclist:['Avoid heavy lifting, strenuous exercise, baths and swimming until your team says it is safe, usually about 6 weeks.','Swelling settles over several months.','You will still need prostate checks later in life.'],
+  rec:[['Shorter','hospital stay than vaginoplasty; it varies by team [8]'],['None','dilation needed [8,10]'],['No canal','so no canal narrowing or fistula [10]'],['93%','satisfied in one small series [9]']],
+  reclist:['Avoid heavy lifting, strenuous exercise, baths and swimming until your team says it is safe.','Swelling settles over several months.','The prostate stays in place, so you will still need prostate checks later in life.'],
   qs:['Will I have a shallow dimple, and how deep will it be?','If I want a canal later, what would that involve?','How will my urine stream be?','Who do I contact if I have a problem after going home?'] },
 
-{ id:'nullification', goal:'I want a smooth, flat area with no external genitals', name:'Penile nullification', aka:'Also called nullo or genital nullification',
+{ id:'nullification', goal:'I want a smooth, flat area with no external genitals', name:'Penile nullification', aka:'Also called nullo or genital nullification', stay:'No reliable figure', opTime:'No reliable figure',
   short:'Removes the penis and testes to leave a smooth, flat area, without a vulva.',
-  sum:'The penis and usually the testes are removed and the skin is closed to a smooth, flat contour. No vulva or canal is made. Urine comes out through a new opening low between the legs.',
-  facts:['No canal','No dilation','About 1 to 3 nights in hospital'],
-  hours:'The operation usually takes 2 to 3 hours under general anaesthetic.',
-  why:['You want no external genitals, a smooth and flat appearance, rather than a vulva.','It suits many non-binary and agender people, and others who want this result.','There is no canal and no dilation, and recovery is usually shorter.','Little or no hair removal is needed.'],
-  weigh:['You will pass urine sitting down, through an opening between the legs.','Fewer surgeons offer this operation, and less long-term research has been published.','Sensation and orgasm vary; some sensitive tissue may be kept if you ask, so discuss this beforehand.','It is hard to change to a vulvoplasty or vaginoplasty later, because the skin has been removed.'],
+  sum:'The penis and usually the testes are removed and the skin is closed to a smooth, flat contour. No vulva or canal is made. Urine comes out through a new opening low between the legs, called a perineal urethrostomy. [10]',
+  hours:'Few results have been published, so there are no reliable figures for operation time or hospital stay. Ask your surgeon what to expect. [10]',
+  why:['You want no external genitals, a smooth and flat appearance, rather than a vulva.','People choose variant operations like this to avoid the risks of steps they do not need, or because some parts of their genitals do not cause them distress. [10]','There is no canal and no dilation. [10]'],
+  weigh:['You will pass urine sitting down, through an opening between the legs.','Fewer surgeons offer this operation, and only small case series have been published. [10]','Sensation and orgasm vary; discuss beforehand whether any sensitive tissue can be kept.','It is hard to change to a vulvoplasty or vaginoplasty later, because the skin has been removed.'],
   steps:{
     A2:['Before surgery','The penis contains two erectile bodies and the urethra, the tube that carries urine.'],
-    N1:['Removing the testes','If they are part of the plan, both testes are removed through a cut in the scrotum and the cords are tied off.'],
+    N1:['Removing the testes','If they are part of the plan, both testes are removed and the cords are tied off. [2]'],
     N2:['Removing the penis, keeping the urethra','The skin and erectile bodies are removed. The urethra is kept and shortened.'],
-    N3:['A new urethral opening','The urethra is brought out low between the legs as a new opening, called a perineal urethrostomy.'],
+    N3:['A new urethral opening','The urethra is brought out low between the legs as a new opening, called a perineal urethrostomy. [10]'],
     N4:['The result','The skin is closed to a smooth, flat contour with a small urethral opening.']},
   risks:[
     ['Expected after surgery',false,['Swelling, bruising and pain for some weeks','Urine may spray or dribble while the area heals']],
-    ['Possible complications',false,['Bleeding or a haematoma needing treatment','Infection, or slow wound healing','Narrowing of the urethral opening, which may need stretching or more surgery','Uneven contour or excess skin needing a small revision']],
+    ['Possible complications',false,['Bleeding or a collection of blood needing treatment','Infection, or slow wound healing','Narrowing of the urethral opening, which may need stretching or more surgery','Uneven contour or excess skin needing a small revision']],
     ['Rare but serious',true,['Blood clots in the legs or lungs','Difficulty passing urine needing a catheter or further surgery']]],
-  rec:[['1 to 3 nights','typical hospital stay'],['A few days','urinary catheter'],['3 to 4 weeks','before desk work, for most people'],['None','dilation needed']],
+  rec:[['Ask','hospital stay: no reliable published figure [10]'],['None','dilation needed [10]'],['Sitting','to pass urine, through the new opening'],['Small','number of published cases so far [10]']],
   reclist:['Avoid heavy lifting, strenuous exercise, baths and swimming until your team says it is safe.','Sitting to pass urine becomes routine; leaning forward slightly helps the stream.','You will still need prostate checks later in life.'],
   qs:['How many nullification operations have you done?','Can any sensitive tissue be kept, and what would that look like?','Where exactly will my urethral opening be?','What happens if the opening narrows?'] },
 
-{ id:'pullthrough', goal:'I want a canal, but I may not have enough skin', name:'Peritoneal pull-through vaginoplasty', aka:'Also called robotic peritoneal vaginoplasty',
+{ id:'pullthrough', goal:'I want a canal, but I may not have enough skin', name:'Peritoneal pull-through vaginoplasty', aka:'Also called robotic peritoneal flap vaginoplasty', stay:'5 to 7 nights', opTime:'4 to 7 hours',
   short:'A vaginoplasty where the top of the canal is lined with peritoneum, using keyhole robotic surgery.',
-  sum:'The outside is made as in penile inversion vaginoplasty. Inside, the deeper part of the canal is lined with peritoneum, the thin lining of the abdomen, which is brought down using a surgical robot through small cuts in the abdomen.',
-  facts:['Vaginal canal','Lifelong dilation','Keyhole abdominal surgery'],
-  hours:'The operation usually takes 4 to 6 hours under general anaesthetic, with two teams working.',
-  why:['There is not enough penile and scrotal skin, for example after puberty blockers, circumcision or earlier surgery.','To revise a canal that has narrowed or lost depth after an earlier vaginoplasty.','The peritoneum lining the top of the canal has no hair, so less hair removal is needed.','The peritoneum makes a little natural moisture.'],
-  weigh:['It adds keyhole surgery inside the abdomen, with its own risks.','The operation is longer and fewer centres offer it.','Lifelong dilation is still needed.','Long-term results are still being collected; it is newer than penile inversion.'],
+  sum:'The outside is made as in penile inversion vaginoplasty. Inside, the deeper part of the canal is lined with peritoneum, the thin lining of the abdomen, which is brought down using a surgical robot through small cuts in the abdomen. [11,15]',
+  hours:'In published series the operation took on average about 4 to 7 hours under general anaesthetic, with teams working from the abdomen and from below. [11,13,14]',
+  why:['There is not enough penile and scrotal skin, for example after puberty blockers. People with less genital skin reached the same canal depth as others. [12,15]','To revise a canal that has narrowed or lost depth after an earlier vaginoplasty. [16]','The peritoneum lining the top of the canal has no hair, so less hair removal is needed. [13]','In two large series the average canal depth was about 14 cm. [11,12]'],
+  weigh:['It adds keyhole surgery inside the abdomen, with its own risks. [15]','The operation is longer and fewer centres offer it. [11,15]','Lifelong dilation is still needed. [13,15]','Long-term results are still being collected; it is newer than penile inversion. [13,19]'],
   steps:{
-    A2:['Before surgery','The penis contains two erectile bodies and the urethra. The nerves and blood vessels that give the glans its sensation run along the top.'],
-    V1:['Removing the testes','Both testes are removed and the spermatic cords are tied off near the groin.'],
-    V3:['Freeing the penile skin','The penile skin is freed as a tube, keeping its blood supply. It will line the lower part of the canal.'],
-    V4:['Making the clitoris','A small part of the glans is lifted off on its nerves and blood vessels to become the clitoris.'],
-    V5:['Shortening the urethra and removing the erectile bodies','The urethra is shortened and the erectile bodies are removed back to the pubic bone.'],
-    P1:['Robotic ports','Five small tubes (ports) are placed through the abdominal wall for the robot\u2019s camera and instruments.'],
-    P2:['The peritoneum between bladder and rectum','Inside the pelvis, flaps of peritoneum are marked on the back of the bladder and the front of the rectum.'],
-    P3:['Opening the space from above and below','The space between the bladder and prostate in front and the rectum behind is opened from above by the robot and from below by the second team, until they meet.'],
-    P4:['Lining the canal','The peritoneal flaps are brought down to line the top of the canal, and the penile skin tube lines the bottom. The two are stitched together.'],
-    P5:['The result','The top of the canal is closed. The side view shows the canal and its peritoneal lining between the bladder and the rectum.']},
+    A2:['Before surgery','The penis contains two erectile bodies and the urethra. The nerves and blood vessels that give the glans its sensation run along the top. [2]'],
+    V1:['Removing the testes','Both testes are removed and the spermatic cords are tied off. [2]'],
+    V3:['Freeing the penile skin','The penile skin is freed as a tube, keeping its blood supply. It will line the lower part of the canal. [11]'],
+    V4:['Making the clitoris','A small part of the glans is lifted off on its nerves and blood vessels to become the clitoris. [2]'],
+    V5:['Shortening the urethra and removing the erectile bodies','The urethra is shortened and the erectile bodies are removed back to the pubic bone. [2]'],
+    P1:['Robotic ports','Small tubes (ports) are placed through the abdominal wall for the robot\u2019s camera and instruments. Some teams use a single port. [11,14]'],
+    P2:['The peritoneum between bladder and rectum','Inside the pelvis, flaps of peritoneum are marked on the back of the bladder and beside the rectum. [11]'],
+    P3:['Opening the space from above and below','The space between the bladder and prostate in front and the rectum behind is opened from above by the robot and from below by the second team, until they meet. [11]'],
+    P4:['Lining the canal','The peritoneal flaps are brought down to line the top of the canal, and the penile skin tube lines the bottom. The two are stitched together. [11]'],
+    P5:['The result','The peritoneal flaps form the top of the canal. The side view shows the canal and its lining between the bladder and the rectum. [11]']},
   risks:[
     ['Expected after surgery',false,['Swelling, bruising and pain, including at the small cuts in the abdomen','Some discharge from the canal','Changes in sensation while the nerves settle']],
-    ['Possible complications',false,['Bleeding or a haematoma needing treatment','Infection, or slow wound healing','Narrowing of the urethral opening, or a spraying urine stream','Granulation tissue in the canal','The canal narrowing or losing depth, mostly when dilation is missed','Hernia at a port site']],
-    ['Rare but serious',true,['Injury to the bowel, bladder or rectum, and a rare fistula needing further surgery','Partial or full loss of the clitoris','Blood clots in the legs or lungs','Prolapse of the canal']]],
-  rec:[['3 to 5 nights','typical hospital stay'],['About 1 week','urinary catheter and vaginal packing'],['6 to 8 weeks','before desk work, for most people'],['About 3 months','before penetrative sex, if your surgeon agrees']],
-  reclist:['Dilation starts once the packing is out and continues for life, becoming less frequent over the first year.','Avoid heavy lifting and strenuous exercise for about 6 weeks, to protect the port sites as well as the canal.','You will have regular follow-up appointments, and you will still need prostate checks later in life.'],
-  qs:['Why do you recommend a pull-through for me rather than penile inversion?','How many robotic pull-through operations has your team done?','How deep do you expect my canal to be?','What are your rates of bowel injury, fistula and port-site hernia?','How much hair removal will I need?'] }
+    ['Possible complications',false,['Bleeding needing a transfusion: about 6 in 100 [11]','The canal narrowing: about 7 in 100 [11]','Narrowing of the urethral opening, or a spraying urine stream [6]','Granulation tissue in the canal [18]','A blocked bowel after abdominal surgery: about 2 in 100 [11]']],
+    ['Rare but serious',true,['A connection between rectum and vagina (fistula): about 1 in 100 [11]','A collection of pus in the pelvis: about 1 in 100 [11]','Injury to the bowel or bladder during surgery [15]','Blood clots in the legs or lungs']]],
+  rec:[['5 to 7 nights','average hospital stay in published series [13,14]'],['4 to 7 hours','average operation time [11,13,14]'],['About 14 cm','average canal depth in two large series [11,12]'],['Lifelong','dilation still needed [13,15]']],
+  reclist:['Dilation starts once the packing is out and continues for life, becoming less frequent over time. [2,15]','Avoid heavy lifting and strenuous exercise until your team says it is safe, to protect the cuts in the abdomen as well as the canal.','You will have regular follow-up appointments, and you will still need prostate checks later in life.'],
+  qs:['Why do you recommend a pull-through for me rather than penile inversion?','How many robotic pull-through operations has your team done?','How deep do you expect my canal to be?','What are your rates of bowel injury and fistula?','How much hair removal will I need?'] }
 ];
 
 const CMP = [
@@ -284,21 +314,25 @@ const CMP = [
   ['Hair removal first', o => ({vaginoplasty:'Yes, on skin lining the canal',pullthrough:'Less: the top of the canal is peritoneum',vulvoplasty:'Little or none',nullification:'Little or none'})[o.id]],
   ['Abdominal surgery', o => o.id==='pullthrough' ? 'Yes, robotic keyhole' : 'No'],
   ['Passing urine', o => o.id==='nullification' ? 'Sitting, through an opening between the legs' : 'Sitting, through a urethral opening in the vulva'],
-  ['Typical hospital stay', o => o.rec[0][0]]
+  ['Typical hospital stay', o => o.stay]
 ];
 const TISSUE = [['Skin','#d8a487'],['Erectile bodies','#a8323a'],['Urethra and its sheath','#e58e9e'],['Glans and new clitoris','#f2a08f'],
   ['Nerves','#e3c04a'],['Arteries','#c9343b'],['Veins','#4b6fc6'],['Testes','#efe6d2'],['Spermatic cords','#b9a8d8'],
   ['Bladder and prostate','#f1c3ab'],['Rectum','#b77a6e'],['Peritoneum (abdominal lining)','#cfe8d6'],['Bone','#eeece4']];
 const PREP = [
-  ['Assessment','Most services ask for an assessment by gender specialists and a referral letter, following international guidance (WPATH Standards of Care, version 8).','M9 11l3 3 8-8M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9'],
-  ['Hormones','Many teams recommend some months of oestrogen first if you want it and it is safe for you. Your team will say whether to pause it around the operation.','M12 2v6M8 4h8M7 8h10l-1 13H8z'],
-  ['Fertility','Removing the testes ends sperm production for good. If you might want biological children, ask about storing sperm before surgery.','M12 21s-8-4.5-8-11a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 6.5-8 11-8 11z'],
-  ['Smoking and general health','Stopping smoking and nicotine weeks before surgery lowers the risk of wound problems. Some teams also have a weight range for safe surgery.','M3 3l18 18M2 15h12M18 15h4M18 11c0-2-2-2-2-4'],
-  ['Hair removal','Skin that will line a vaginal canal needs permanent hair removal first, which can take many months. Vulvoplasty and nullification need little or none.','M4 20 20 4M7 4v4M4 7h4M17 16v4M16 17h4'],
-  ['Support at home','Plan for help with shopping, lifting and getting to appointments for the first few weeks, and time off work.','M3 11l9-8 9 8M5 10v10h14V10']];
+  ['Assessment','Most services ask for an assessment by gender specialists and a referral letter, following international guidance (WPATH Standards of Care, version 8). [1]','M9 11l3 3 8-8M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9'],
+  ['Hormones','International guidance suggests at least 6 months of hormones before genital surgery, if you want them and they are safe for you. Many teams pause oestrogen for a few weeks around the operation. [1,2,3]','M12 2v6M8 4h8M7 8h10l-1 13H8z'],
+  ['Fertility','Removing the testes ends sperm production for good. If you might want biological children, ask about storing sperm before surgery. [1]','M12 21s-8-4.5-8-11a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 6.5-8 11-8 11z'],
+  ['Smoking and general health','You will be asked to stop smoking, vaping and recreational drugs before surgery. Most teams also have a weight (BMI) range for safe surgery. [3]','M3 3l18 18M2 15h12M18 15h4M18 11c0-2-2-2-2-4'],
+  ['Hair removal','Skin that will line a vaginal canal needs permanent hair removal first, which can take many months. A peritoneal pull-through needs less; vulvoplasty and nullification need little or none. [2,13]','M4 20 20 4M7 4v4M4 7h4M17 16v4M16 17h4'],
+  ['Support at home','Plan for help with shopping, lifting and getting to appointments for the first few weeks, and for time off work. In the UK a sick note of 2.5 to 3 months is usual after vaginoplasty. [3]','M3 11l9-8 9 8M5 10v10h14V10']];
 
 
 const PREP_ICON = ['i-clipboard','i-flask','i-heart','i-ban','i-razor','i-home'];
+const cite = s => esc(s).replace(/\s*\[(\d+(?:,\s*\d+)*)\]/g, (m, g) => '<sup class="cite">' + g.split(/,\s*/).map(n => `<a href="#sources" data-ref="${n}" aria-label="Source ${n}">${n}</a>`).join(',') + '</sup>');
+const plain = s => String(s).replace(/\s*\[\d+(?:,\s*\d+)*\]/g, '');
+const refsOf = o => [...new Set((JSON.stringify(o).match(/\[(\d+(?:,\s*\d+)*)\]/g) || []).flatMap(m => m.slice(1,-1).split(/,\s*/).map(Number)))].filter(n => REFS[n]).sort((a,b) => a-b);
+const refItem = (n, pre) => `<li id="${pre}${n}" value="${n}" tabindex="-1">${esc(REFS[n][0])} <a href="${REFS[n][1]}" rel="noopener">${esc(REFS[n][1].replace(/^https:\/\//,''))}</a></li>`;
 const ic = (id, cls='') => `<svg class="ic ${cls}" aria-hidden="true"><use href="#${id}"/></svg>`;
 
 const $ = id => document.getElementById(id);
@@ -316,14 +350,15 @@ function renderHome() {
   $('tablist').innerHTML = OPS.map((o,i) => `<button type="button" role="tab" id="tab-${o.id}" aria-controls="panel-${o.id}" aria-selected="${i===0}" tabindex="${i===0?0:-1}">${esc(o.name)}</button>`).join('');
   $('tabpanels').innerHTML = OPS.map((o,i) => `<div role="tabpanel" id="panel-${o.id}" aria-labelledby="tab-${o.id}" class="panel" ${i?'hidden':''}>
     <a class="film-thumb" href="#${o.id}" aria-label="Watch the ${esc(o.name)} animation"><img src="media/${o.id}.jpg" alt="" loading="lazy" width="1280" height="720"><span class="playbadge">${ic('i-play')}${dur(o) ? ' ' + dur(o) : ''}</span></a>
-    <div class="panel-text"><h3>${esc(o.name)}</h3><p class="aka-p">${esc(o.aka)}</p><p>${esc(o.sum)}</p>
-      <ul class="mini-facts"><li><span>Vaginal canal</span><b>${canal(o)?'Yes':'No'}</b></li><li><span>Dilation</span><b>${canal(o)?'Lifelong':'None'}</b></li><li><span>Hospital stay</span><b>${esc(o.rec[0][0])}</b></li></ul>
+    <div class="panel-text"><h3>${esc(o.name)}</h3><p class="aka-p">${esc(o.aka)}</p><p>${cite(o.sum)}</p>
+      <ul class="mini-facts"><li><span>Vaginal canal</span><b>${canal(o)?'Yes':'No'}</b></li><li><span>Dilation</span><b>${canal(o)?'Lifelong':'None'}</b></li><li><span>Hospital stay</span><b>${esc(o.stay)}</b></li></ul>
       <a class="btn outline" href="#${o.id}">Watch and read more</a></div></div>`).join('');
   const cell = v => /^(Yes|Lifelong)/.test(v) ? `<span class="y">${ic('i-check')}${esc(v)}</span>` : /^No\b/.test(v) ? `<span class="n">${ic('i-minus')}${esc(v)}</span>` : esc(v);
   $('cmp').innerHTML = `<thead><tr><td></td>${OPS.map(o=>`<th scope="col"><a href="#${o.id}">${esc(o.name)}</a></th>`).join('')}</tr></thead><tbody>` +
     CMP.map(([k,f]) => `<tr><th scope="row">${esc(k)}</th>${OPS.map(o=>`<td data-l="${esc(o.name)}">${cell(f(o))}</td>`).join('')}</tr>`).join('') + '</tbody>';
   $('swatches').innerHTML = TISSUE.map(([n,c]) => `<li><i class="sw" style="background:${c}"></i>${esc(n)}</li>`).join('');
-  $('prep').innerHTML = PREP.map(([h,p],i) => `<div class="card plain"><span class="badge">${ic(PREP_ICON[i])}</span><span class="card-body"><span class="card-h">${esc(h)}</span><span class="card-p">${esc(p)}</span></span></div>`).join('');
+  $('prep').innerHTML = PREP.map(([h,p],i) => `<div class="card plain"><span class="badge">${ic(PREP_ICON[i])}</span><span class="card-body"><span class="card-h">${esc(h)}</span><span class="card-p">${cite(p)}</span></span></div>`).join('');
+  $('srclist').innerHTML = Object.keys(REFS).map(n => refItem(n, 'ref-')).join('');
   $('footlinks').innerHTML = OPS.map(o => `<li><a href="#${o.id}">${esc(o.name)}</a></li>`).join('');
 }
 function selectTab(i, focus) {
@@ -345,6 +380,22 @@ function sidebar(o) {
   }).join('');
 }
 
+let trackUrl = null;
+const vtime = s => { const h=Math.floor(s/3600), m=Math.floor(s%3600/60), sec=(s%60).toFixed(3).padStart(6,'0'); return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${sec}`; };
+function clearTrack() { vid.querySelectorAll('track').forEach(t => t.remove()); if (trackUrl) { URL.revokeObjectURL(trackUrl); trackUrl = null; } }
+function setTrack(o) {
+  clearTrack();
+  const f = FILMS[o.id]; if (!f) return;
+  const cs = chapters(o).filter(c => c.t != null);
+  let vtt = 'WEBVTT\n\n';
+  cs.forEach((c,i) => { const end = i+1 < cs.length ? cs[i+1].t : f.duration; vtt += `${i+1}\n${vtime(c.t)} --> ${vtime(Math.max(c.t+0.5, end-0.05))} line:8%\nStep ${i+1} of ${cs.length}: ${plain(c.title)}\n\n`; });
+  trackUrl = URL.createObjectURL(new Blob([vtt], {type:'text/vtt'}));
+  const tr = document.createElement('track');
+  Object.assign(tr, {kind:'captions', srclang:'en', label:'Step labels', src:trackUrl, default:true});
+  vid.appendChild(tr);
+  tr.addEventListener('load', () => { tr.track.mode = 'showing'; });
+  tr.track.mode = 'showing';
+}
 function show(o) {
   cur = o;
   $('home').hidden = true; $('detail').hidden = false;
@@ -356,19 +407,21 @@ function show(o) {
   vid.src = `media/${o.id}.mp4`; vid.poster = `media/${o.id}.jpg`;
   vid.setAttribute('aria-label', 'Animation of ' + o.name);
   sidebar(o);
-  $('d-sum').textContent = o.sum;
-  $('d-facts').innerHTML = [['Vaginal canal', canal(o)?'Yes':'No'],['Dilation', canal(o)?'Lifelong':'None'],['Hospital stay', o.rec[0][0]],
-    ['Operation time', o.hours.replace(/^The operation usually takes /,'').replace(/ under.*$/,'').replace(/, with.*$/,'')],['Film length', dur(o) || '1 to 2 min'],['Abdominal surgery', o.id==='pullthrough'?'Yes, keyhole':'No']]
+  $('d-sum').innerHTML = cite(o.sum);
+  $('d-facts').innerHTML = [['Vaginal canal', canal(o)?'Yes':'No'],['Dilation', canal(o)?'Lifelong':'None'],['Hospital stay', o.stay],
+    ['Operation time', o.opTime],['Film length', dur(o) || '1 to 2 min'],['Abdominal surgery', o.id==='pullthrough'?'Yes, keyhole':'No']]
     .map(([a,b]) => `<li><span>${esc(a)}</span><b>${esc(b)}</b></li>`).join('');
-  $('d-for').innerHTML = o.why.map(x=>`<li>${esc(x)}</li>`).join('');
-  $('d-weigh').innerHTML = o.weigh.map(x=>`<li>${esc(x)}</li>`).join('');
-  $('d-time').textContent = o.hours;
-  $('d-steplist').innerHTML = chapters(o).map((c,i) => `<li><h4>${esc(c.title)}</h4><p>${esc(c.text)}</p>${c.t==null?'':`<button type="button" data-i="${i}">${ic('i-play')} Watch this step (${fmt(c.t)})</button>`}</li>`).join('');
+  $('d-for').innerHTML = o.why.map(x=>`<li>${cite(x)}</li>`).join('');
+  $('d-weigh').innerHTML = o.weigh.map(x=>`<li>${cite(x)}</li>`).join('');
+  $('d-time').innerHTML = cite(o.hours);
+  $('d-steplist').innerHTML = chapters(o).map((c,i) => `<li><h4>${esc(c.title)}</h4><p>${cite(c.text)}</p>${c.t==null?'':`<button type="button" data-i="${i}">${ic('i-play')} Watch this step (${fmt(c.t)})</button>`}</li>`).join('');
   $('risk-acc').innerHTML = o.risks.map(([h,serious,items],i) => `<li class="${serious?'serious':''}"><button type="button" class="risk-h" aria-expanded="false" aria-controls="risk-${i}">${serious?ic('i-warning','lead'):''}${esc(h)} <small>(${items.length})</small>${ic('i-down','chev')}</button>
-    <div class="risk-body" id="risk-${i}" hidden><ul class="dot-list">${items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></li>`).join('');
-  $('d-recfacts').innerHTML = o.rec.map(([a,b]) => `<div class="rec-box"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('');
-  $('d-reclist').innerHTML = o.reclist.map(x=>`<li>${esc(x)}</li>`).join('');
-  $('d-qlist').innerHTML = o.qs.map(x=>`<li>${ic('i-chat')}${esc(x)}</li>`).join('');
+    <div class="risk-body" id="risk-${i}" hidden><ul class="dot-list">${items.map(x=>`<li>${cite(x)}</li>`).join('')}</ul></div></li>`).join('');
+  $('d-recfacts').innerHTML = o.rec.map(([a,b]) => `<div class="rec-box"><b>${esc(a)}</b><span>${cite(b)}</span></div>`).join('');
+  $('d-reclist').innerHTML = o.reclist.map(x=>`<li>${cite(x)}</li>`).join('');
+  $('d-srclist').innerHTML = refsOf(o).map(n => refItem(n, 'dref-')).join('');
+  $('d-qlist').innerHTML = o.qs.map(x=>`<li>${ic('i-chat')}${cite(x)}</li>`).join('');
+  setTrack(o);
   const k = OPS.indexOf(o), pv = OPS[(k+3)%4], nx = OPS[(k+1)%4];
   $('prev').href = '#'+pv.id; $('prev').innerHTML = ic('i-left') + ' ' + esc(pv.name);
   $('next').href = '#'+nx.id; $('next').innerHTML = esc(nx.name) + ' ' + ic('i-right');
@@ -379,12 +432,12 @@ function show(o) {
 function nav(key) { document.querySelectorAll('#mainnav li').forEach(li => li.classList.toggle('is-current', li.dataset.nav === key)); }
 function home() {
   const had = !!cur; cur = null;
-  vid.pause(); vid.removeAttribute('src'); vid.load();
+  vid.pause(); clearTrack(); vid.removeAttribute('src'); vid.load();
   $('detail').hidden = true; $('home').hidden = false;
   document.title = 'Gender-affirming surgery explained: four operations';
   return had;
 }
-const SECT = {operations:'ops', compare:'cmp', reading:'key', before:'prep'};
+const SECT = {operations:'ops', compare:'cmp', reading:'key', before:'prep', sources:'prep'};
 function route() {
   const h = location.hash;
   const o = OPS.find(x => '#'+x.id === h);
@@ -395,6 +448,8 @@ function route() {
   if (el) el.scrollIntoView({behavior: had ? 'instant' : 'smooth'}); else window.scrollTo({top:0,behavior:'instant'});
 }
 document.addEventListener('click', e => {
+  const rf = e.target.closest('[data-ref]');
+  if (rf) { e.preventDefault(); const el = $((cur ? 'dref-' : 'ref-') + rf.dataset.ref); if (el) { el.scrollIntoView({block:'center', behavior:'smooth'}); el.focus({preventScroll:true}); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); } return; }
   const b = e.target.closest('[data-i]');
   if (b && cur) { e.preventDefault(); const c = chapters(cur)[+b.dataset.i]; seek(c.t); document.querySelector('.player').scrollIntoView({block:'center', behavior:'smooth'}); return; }
   const r = e.target.closest('.risk-h');
@@ -415,6 +470,8 @@ vid.addEventListener('timeupdate', () => {
   if (!cur) return;
   let a = -1; chapters(cur).forEach((c,i) => { if (c.t != null && vid.currentTime >= c.t - 0.05) a = i; });
   document.querySelectorAll('.side-sub li').forEach((li,i) => li.classList.toggle('is-current', i===a));
+  const cs = chapters(cur), txt = a < 0 ? '' : `Step ${a+1} of ${cs.length}: ${cs[a].title}`;
+  if ($('nowstep').textContent !== txt) $('nowstep').textContent = txt;
 });
 addEventListener('hashchange', route);
 addEventListener('popstate', route);

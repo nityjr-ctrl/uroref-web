@@ -244,3 +244,15 @@ button{ font:inherit; cursor:pointer; }
 .risk-acc .serious.open .risk-h{ --ic-cut:#7d1f1f; }
 .foot-more summary{ cursor:pointer; color:#fff; text-decoration:underline; font-size:16px; padding:6px 0; }
 .foot-more p{ margin-top:8px; }
+.cite{ font-size:.68em; line-height:0; margin-left:2px; font-weight:700; white-space:nowrap; }
+.cite a{ text-decoration:underline; text-underline-offset:2px; padding:0 1px; }
+.now-step{ margin:10px 0 0; font:700 17px var(--head); color:var(--teal); min-height:1.4em; }
+.src-list{ list-style:decimal; padding-left:28px; }
+.src-list li{ font-size:15px; line-height:1.5; margin-bottom:10px; padding:4px 6px; border-radius:4px; overflow-wrap:anywhere; }
+.src-list li::marker{ font-weight:700; color:var(--ink); }
+.src-list a{ text-decoration:underline; }
+.src-list li.flash{ animation:flash 2s ease-out; }
+@keyframes flash{ from{ background:#fff1c2; } to{ background:transparent; } }
+#sources{ scroll-margin-top:80px; }
+video::cue{ font-family:var(--head); font-weight:700; background:rgba(0,0,0,.72); color:#fff; }
+.sec-title p a, .why-box a, .block p a{ text-decoration:underline; text-underline-offset:2px; }

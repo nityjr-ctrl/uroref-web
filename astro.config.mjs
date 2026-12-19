@@ -10,7 +10,7 @@ export default defineConfig({
     '/ecosystem': '/showcase',
     '/try': '/app',
   },
-  integrations: [mdx(), sitemap({ filter: (page) => !page.includes('/contiregistry') && !page.includes('/echolaser') && !page.includes('/bsmgirftapp') && !page.includes('/perovialregistry') && !page.includes('/aau2026') && !page.includes('/gender-surgery') })],
+  integrations: [mdx(), sitemap({ filter: (page) => !page.includes('/contiregistry') && !page.includes('/echolaser') && !page.includes('/perovialregistry') && !page.includes('/gender-surgery') })],
   vite: {
     plugins: [tailwindcss()],
   },

@@ -6,18 +6,7 @@
 // or consciously extended.
 import { spawnSync } from 'node:child_process';
 
-const ALLOWED = [
-  {
-    id: 'GHSA-fc5q-39xc-vjpf',
-    package: 'picomatch',
-    added: '2026-11-17',
-    reviewBy: '2027-01-31',
-    reason:
-      'ReDoS in glob matching. No fixed release exists yet (latest is 4.0.7). picomatch is used only ' +
-      'while the site is being built, on glob patterns from this repository; the published site is ' +
-      'static files and never runs it. Remove this entry as soon as a patched picomatch is released.',
-  },
-];
+const ALLOWED = [];
 
 // npm is npm.cmd on Windows, which spawnSync can only start through a shell.
 const run = process.platform === 'win32'

@@ -2,8 +2,7 @@ name: UroRef quality gates
 
 on:
   pull_request:
-  push:
-    branches: [master]
+  # Pushes to master run the same gates in deploy.yml before publishing.
 
 permissions:
   contents: read

@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
+import sharp from 'sharp';
 
 export async function getStaticPaths() {
   const articles = await getCollection('deep-dives');
@@ -14,6 +15,8 @@ export async function getStaticPaths() {
 
 const { article } = Astro.props;
 const { Content } = await render(article);
+// Real pixel size of the hero, so the browser reserves its space before it loads.
+const hero = article.data.image ? await sharp(`public${article.data.image}`).metadata() : null;
 ---
 <Base
   title={article.data.title}
@@ -47,7 +50,7 @@ const { Content } = await render(article);
   <!-- Hero image -->
   {article.data.image && (
     <div class="article-hero-image">
-      <img src={article.data.image} alt={article.data.imageAlt || article.data.title} />
+      <img src={article.data.image} alt={article.data.imageAlt || article.data.title} width={hero?.width} height={hero?.height} decoding="async" />
     </div>
   )}
 
@@ -276,6 +279,7 @@ const { Content } = await render(article);
     }
     .article-hero-image img {
       width: 100%;
+      height: auto;
       display: block;
       border-radius: 12px;
       border: 1px solid rgba(255,255,255,0.08);

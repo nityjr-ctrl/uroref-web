@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-const lastUpdated = '13 December 2026';
+const lastUpdated = '20 December 2026';
 // Both flags are fixed when the site is built, so the wording below always matches what the
 // published pages actually load. See src/components/Analytics.astro and src/lib/analytics.ts.
 const hasPosthog = Boolean(import.meta.env.PUBLIC_POSTHOG_KEY?.trim());
@@ -121,6 +121,18 @@ const hasUmami = Boolean(import.meta.env.PUBLIC_UMAMI_SRC && import.meta.env.PUB
         If you enter them, they may be transmitted to and processed by the services above.
       </p>
 
+      <h3>Voice input (optional)</h3>
+      <p>
+        Ask Ariadne has an optional microphone button for speaking a question instead of typing it.
+        The microphone is used only after you tap that button, and only until listening stops. Your
+        speech is converted to text by your device's own speech service: Google's on Android,
+        Apple's on iPhone and iPad, or your browser's (for example Google in Chrome) on the web.
+        That service may process the audio on its servers under the provider's own terms. UroRef
+        does not receive, record or store any audio. The recognised text appears in the question
+        box, and nothing is sent to Ariadne until you check it and press send. The same rule
+        applies: <strong>never say patient-identifiable information</strong>.
+      </p>
+
       <h2>Chat storage and service logs</h2>
       <ul>
         <li>
@@ -187,6 +199,7 @@ const hasUmami = Boolean(import.meta.env.PUBLIC_UMAMI_SRC && import.meta.env.PUB
         <li>GitHub Pages: website hosting and ordinary web-request processing needed to serve the site.</li>
         <li>Cloudflare Workers and KV: Ariadne, live hospital data, rate limiting and site requests.</li>
         <li>Google Gemini: generation of some Ariadne responses.</li>
+        <li>Google and Apple speech services: turning speech into text, only when you use Ariadne's optional voice input.</li>
         <li>Google Apps Script, Gmail and Google Forms: site-request notification and feedback.</li>
         <li>Google Fonts: website typefaces; system fonts provide an offline fallback.</li>
         <li>api.qrserver.com and linked clinical websites: QR images and external resources.</li>

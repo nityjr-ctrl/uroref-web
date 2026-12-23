@@ -121,9 +121,12 @@
         <h2 id="d-h"></h2>
         <p id="d-aka"></p>
       </div>
-      <div class="player"><video id="vid" controls preload="metadata" playsinline></video></div>
+      <div class="player"><video id="vid" controls muted playsinline webkit-playsinline preload="metadata"></video>
+        <button type="button" class="bigplay" id="bigplay"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><span>Play the film</span></button></div>
+      <p class="film-err" id="filmerr" role="alert" hidden>The film did not load here.</p>
       <p class="now-step" id="nowstep"></p>
-      <p class="vnote"><svg class="ic"><use href="#i-info"/></svg> Silent animation. Each step is labelled on the film, and you can jump to any step from the list. Every step is also written out below.</p>
+      <p class="vnote"><svg class="ic"><use href="#i-info"/></svg> Silent animation. Each step is labelled on the film, and you can jump to any step from the list. <a id="filmlink" href="">Open the film on its own</a> if it does not play here.</p>
+      <div class="step-nav"><h3 id="stepnav-h"></h3><ol id="stepnav" aria-labelledby="stepnav-h"></ol></div>
       <p class="byline">Built by Nity G, urology registrar. Clinical supervisor: Mr Christian Seipp.</p>
 
       <p class="lead-p" id="d-sum"></p>
@@ -177,7 +180,7 @@
     <div class="foot-draft">
       <svg class="ic big"><use href="#i-warning"/></svg>
       <span class="fd-text">Draft for clinical review</span>
-      <span class="fd-ver">Version 0.6 · 23 December 2026</span>
+      <span class="fd-ver">Version 0.7 · 23 December 2026</span>
     </div>
     <div class="foot-cols">
       <div><h2 class="foot-h">Operations</h2><ul class="foot-links" id="footlinks"></ul></div>
@@ -248,9 +251,11 @@ const OPS = [
   steps:{
     A2:['Before surgery','The penis contains two erectile bodies and the urethra. The nerves and blood vessels that give the glans its sensation run along the top. [2]'],
     V1:['Removing the testes','Both testes are removed and the spermatic cords are tied off. [2]'],
-    V3:['Freeing the penile skin','The penile skin is freed from the shaft, keeping its blood supply. Some of it will form the inner labia and the area around the urethral opening. [2]'],
-    V4:['Making the clitoris','A small part of the glans is lifted off on its nerves and blood vessels to become the clitoris. [2]'],
-    V5:['Shortening the urethra and removing the erectile bodies','The urethra is shortened and the erectile bodies are removed back to the pubic bone. [2]'],
+    S2:['Removing the spare scrotal skin','Scrotal skin that is not needed is removed. The labia are shaped later from the skin that is left. [2]'],
+    S3:['Freeing the penile skin','The penile skin is freed from the shaft, keeping its blood supply. Some of it will form the inner labia and the area around the urethral opening. [2]'],
+    S4:['Making the clitoris','A small part of the glans is lifted off on its nerves and blood vessels to become the clitoris. [2]'],
+    S5:['Shortening the urethra and removing the erectile bodies','The urethra is shortened and the erectile bodies are removed back to the pubic bone. [2]'],
+    S8:['Shaping the vulva','The clitoris and the urethral opening are brought out through the skin, and the labia are shaped from the remaining skin. [2]'],
     Z1:['No canal is made','Compared with a vaginoplasty, no space is opened between the prostate and the rectum, and no skin is turned inwards. [8,10]'],
     Z2:['The result','A vulva with a clitoris, labia and a urethral opening, with a shallow dimple where a vaginal opening would be. [8]']},
   risks:[
@@ -271,7 +276,7 @@ const OPS = [
     A2:['Before surgery','The penis contains two erectile bodies and the urethra, the tube that carries urine.'],
     N1:['Removing the testes','If they are part of the plan, both testes are removed and the cords are tied off. [2]'],
     N2:['Removing the penis, keeping the urethra','The skin and erectile bodies are removed. The urethra is kept and shortened.'],
-    N3:['A new urethral opening','The urethra is brought out low between the legs as a new opening, called a perineal urethrostomy. [10]'],
+    N3:['Making the new urethral opening and closing the skin','The urethra is brought out low between the legs as a new opening, called a perineal urethrostomy. The skin is then closed flat over the area. [10]'],
     N4:['The result','The skin is closed to a smooth, flat contour with a small urethral opening.']},
   risks:[
     ['Expected after surgery',false,['Swelling, bruising and pain for some weeks','Urine may spray or dribble while the area heals']],
@@ -290,13 +295,15 @@ const OPS = [
   steps:{
     A2:['Before surgery','The penis contains two erectile bodies and the urethra. The nerves and blood vessels that give the glans its sensation run along the top. [2]'],
     V1:['Removing the testes','Both testes are removed and the spermatic cords are tied off. [2]'],
-    V3:['Freeing the penile skin','The penile skin is freed as a tube, keeping its blood supply. It will line the lower part of the canal. [11]'],
-    V4:['Making the clitoris','A small part of the glans is lifted off on its nerves and blood vessels to become the clitoris. [2]'],
-    V5:['Shortening the urethra and removing the erectile bodies','The urethra is shortened and the erectile bodies are removed back to the pubic bone. [2]'],
+    S2:['Removing the spare scrotal skin','Scrotal skin that is not needed is removed. The labia are shaped later from the skin that is left. [2]'],
+    S3:['Freeing the penile skin','The penile skin is freed as a tube, keeping its blood supply. It will line the lower part of the canal. [11]'],
+    S4:['Making the clitoris','A small part of the glans is lifted off on its nerves and blood vessels to become the clitoris. [2]'],
+    S5:['Shortening the urethra and removing the erectile bodies','The urethra is shortened and the erectile bodies are removed back to the pubic bone. [2]'],
     P1:['Robotic ports','Small tubes (ports) are placed through the abdominal wall for the robot\u2019s camera and instruments. Some teams use a single port. [11,14]'],
     P2:['Raising the peritoneal flaps','Inside the pelvis, the peritoneum is the thin lining over the bladder and rectum. One flap of it is cut free from the back of the bladder and one from the front of the rectum, staying attached at one end so it keeps its blood supply. [11,15]'],
     P3:['Opening the space from above and below','The space between the bladder and prostate in front and the rectum behind is opened from above by the robot and from below by the second team, until they meet. [11]'],
     P4:['Lining the canal','The two peritoneal flaps (shown in green) are drawn down into the new space and stitched into a tube that lines the top of the canal. The penile skin tube lines the bottom, and the two are stitched together. [11]'],
+    V8:['Shaping the vulva','The clitoris and the urethral opening are brought out through the skin, and the labia are shaped from the remaining skin. [2]'],
     P5:['The result','The outside looks the same as after penile inversion. Inside, the peritoneal flaps (green) form the top of the canal and penile skin forms the bottom, between the bladder and the rectum. [11]']},
   risks:[
     ['Expected after surgery',false,['Swelling, bruising and pain, including at the small cuts in the abdomen','Some discharge from the canal','Changes in sensation while the nerves settle']],
@@ -370,7 +377,13 @@ function selectTab(i, focus) {
 const vid = $('vid');
 let cur = null;
 const chapters = o => Object.keys(o.steps).map(sid => ({ sid, t: FILMS[o.id]?.chapters?.[sid] ?? null, title: o.steps[sid][0], text: o.steps[sid][1] }));
-function seek(t) { if (t == null) return; vid.currentTime = t; const p = vid.play(); if (p) p.catch(()=>{}); }
+// play() must be called inside the tap itself or phones refuse it; the jump waits until the film's length is known
+function seek(t) {
+  if (t == null) return;
+  const go = () => { vid.currentTime = t; };
+  if (vid.readyState >= 1) go(); else vid.addEventListener('loadedmetadata', go, {once:true});
+  const p = vid.play(); if (p) p.catch(()=>{});
+}
 
 function sidebar(o) {
   $('side-list').innerHTML = OPS.map(x => {
@@ -380,20 +393,13 @@ function sidebar(o) {
   }).join('');
 }
 
-let trackUrl = null;
-const vtime = s => { const h=Math.floor(s/3600), m=Math.floor(s%3600/60), sec=(s%60).toFixed(3).padStart(6,'0'); return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${sec}`; };
-function clearTrack() { vid.querySelectorAll('track').forEach(t => t.remove()); if (trackUrl) { URL.revokeObjectURL(trackUrl); trackUrl = null; } }
+function clearTrack() { vid.querySelectorAll('track').forEach(t => t.remove()); }
 function setTrack(o) {
   clearTrack();
-  const f = FILMS[o.id]; if (!f) return;
-  const cs = chapters(o).filter(c => c.t != null);
-  let vtt = 'WEBVTT\n\n';
-  cs.forEach((c,i) => { const end = i+1 < cs.length ? cs[i+1].t : f.duration; vtt += `${i+1}\n${vtime(c.t)} --> ${vtime(Math.max(c.t+0.5, end-0.05))} line:8%\nStep ${i+1} of ${cs.length}: ${plain(c.title)}\n\n`; });
-  trackUrl = URL.createObjectURL(new Blob([vtt], {type:'text/vtt'}));
+  if (!FILMS[o.id]) return;
   const tr = document.createElement('track');
-  Object.assign(tr, {kind:'captions', srclang:'en', label:'Step labels', src:trackUrl, default:true});
+  Object.assign(tr, {kind:'captions', srclang:'en', label:'Step labels', src:`media/${o.id}.vtt`, default:true});
   vid.appendChild(tr);
-  tr.addEventListener('load', () => { tr.track.mode = 'showing'; });
   tr.track.mode = 'showing';
 }
 function show(o) {
@@ -404,7 +410,12 @@ function show(o) {
   $('d-banner').src = `media/${o.id}.jpg`;
   $('d-h').innerHTML = split(o.name);
   $('d-aka').textContent = o.aka;
-  vid.src = `media/${o.id}.mp4`; vid.poster = `media/${o.id}.jpg`;
+  $('filmerr').hidden = true; $('bigplay').hidden = false;
+  $('filmlink').href = `media/${o.id}.mp4`;
+  vid.poster = `media/${o.id}.jpg`; vid.src = `media/${o.id}.mp4`;
+  const all = chapters(o);
+  $('stepnav-h').textContent = `All ${all.length} steps`;
+  $('stepnav').innerHTML = all.map((c,i) => `<li><button type="button" data-i="${i}"><span class="n">${i+1}</span><span class="s">${esc(c.title)}</span><span class="t">${c.t==null?'':fmt(c.t)}</span></button></li>`).join('');
   vid.setAttribute('aria-label', 'Animation of ' + o.name);
   sidebar(o);
   $('d-sum').innerHTML = cite(o.sum);
@@ -470,13 +481,17 @@ vid.addEventListener('timeupdate', () => {
   if (!cur) return;
   let a = -1; chapters(cur).forEach((c,i) => { if (c.t != null && vid.currentTime >= c.t - 0.05) a = i; });
   document.querySelectorAll('.side-sub li').forEach((li,i) => li.classList.toggle('is-current', i===a));
+  document.querySelectorAll('#stepnav li').forEach((li,i) => { li.classList.toggle('is-current', i===a); if (i===a) li.setAttribute('aria-current','step'); else li.removeAttribute('aria-current'); });
   const cs = chapters(cur), txt = a < 0 ? '' : `Step ${a+1} of ${cs.length}: ${cs[a].title}`;
   if ($('nowstep').textContent !== txt) $('nowstep').textContent = txt;
 });
+$('bigplay').addEventListener('click', () => { const p = vid.play(); if (p) p.catch(()=>{}); });
+vid.addEventListener('play', () => { $('bigplay').hidden = true; });
+vid.addEventListener('error', () => { if (cur && vid.error) { $('filmerr').hidden = false; $('bigplay').hidden = true; } });
 addEventListener('hashchange', route);
 addEventListener('popstate', route);
-renderHome(); route();
-fetch('films.json').then(r => r.ok ? r.json() : {}).catch(() => ({})).then(j => { FILMS = j || {}; const sel = [...document.querySelectorAll('#tablist [role=tab]')].findIndex(t => t.getAttribute('aria-selected')==='true'); renderHome(); selectTab(Math.max(sel,0)); if (cur) { const c = cur; cur = null; show(c); } });
+renderHome();
+fetch('films.json').then(r => r.ok ? r.json() : {}).catch(() => ({})).then(j => { FILMS = j || {}; renderHome(); route(); });
 }
 </script>
 </body>

@@ -45,6 +45,9 @@
   "overrides": {
     "onnxruntime-node": {
       "adm-zip": "0.6.0"
+    },
+    "svgo": {
+      "css-select": "^7.0.0"
     }
   }
 }

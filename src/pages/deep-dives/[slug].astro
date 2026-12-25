@@ -32,6 +32,7 @@ const { Content } = await render(article);
 // Real pixel size of the hero, so the browser reserves its space before it loads.
 const hero = article.data.image ? await sharp(`public${article.data.image}`).metadata() : null;
 const url = `${SITE_URL}/deep-dives/${article.id}/`;
+const byOrganisation = article.data.author === 'UroRef';
 const schema = [
   articleSchema({
     title: article.data.title,
@@ -40,6 +41,7 @@ const schema = [
     url,
     image: article.data.image ?? '/og-image.png',
     tags: article.data.tags,
+    byOrganisation,
   }),
   breadcrumbs([
     { name: 'UroRef', url: `${SITE_URL}/` },
@@ -74,7 +76,10 @@ const schema = [
       {article.data.anchor && (
         <p class="article-anchor">{article.data.anchor}</p>
       )}
-      <p style="color: rgba(255,255,255,0.6); font-size: 0.9rem; margin: 0 0 0.6rem;">{article.data.date} · Written by <a href="/nity/" class="article-author">{article.data.author || 'Nity G, ST5 Urology Registrar'}</a></p>
+      <p style="color: rgba(255,255,255,0.6); font-size: 0.9rem; margin: 0 0 0.6rem;">{article.data.date} · {byOrganisation
+        ? <>Published by <a href="/about/" class="article-author">UroRef</a></>
+        : <>Written by <a href="/nity/" class="article-author">{article.data.author || 'Nity G, ST5 Urology Registrar'}</a></>}</p>
+      {article.data.reviewNote && <p class="article-review-note">{article.data.reviewNote}</p>}
       <p class="article-safety-note">For reference only. Not a substitute for clinical judgement.</p>
     </div>
   </section>
@@ -124,6 +129,12 @@ const schema = [
       letter-spacing: 0.02em;
       margin: 0;
     }
+    .article-review-note {
+      color: rgba(255,255,255,0.85);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      margin: 0 0 0.6rem;
+    }
     .article-author {
       color: rgba(255,255,255,0.85);
       text-decoration: underline;
@@ -157,7 +168,6 @@ const schema = [
     }
     /* Same left edge as the hero above; the measure stays at 680px. */
     .prose { max-width: 680px; }
-    .prose table { display: block; overflow-x: auto; }
     .prose h2 {
       font-size: 1.45rem;
       font-weight: 600;
@@ -221,15 +231,18 @@ const schema = [
       color: var(--text-primary);
       font-style: italic;
     }
+    /* As wide as its content, and scrolls sideways instead of clipping on a narrow screen. */
     .prose table {
-      width: 100%;
+      display: block;
+      width: fit-content;
+      max-width: 100%;
+      overflow-x: auto;
       border-collapse: collapse;
       margin: 1.25rem 0;
       font-size: 0.9rem;
       background: var(--navy-700);
       border: 1px solid var(--border);
       border-radius: var(--r-md);
-      overflow: hidden;
     }
     .prose th {
       background: var(--navy-600);

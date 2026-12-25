@@ -65,9 +65,11 @@ interface ArticleInput {
   url: string;
   image: string;
   tags?: string[];
+  /** Published in UroRef's name, with no named author. */
+  byOrganisation?: boolean;
 }
 
-export const article = ({ title, description, date, url, image, tags = [] }: ArticleInput) => ({
+export const article = ({ title, description, date, url, image, tags = [], byOrganisation = false }: ArticleInput) => ({
   '@context': 'https://schema.org',
   '@type': 'Article',
   headline: title,
@@ -77,7 +79,9 @@ export const article = ({ title, description, date, url, image, tags = [] }: Art
   mainEntityOfPage: url,
   inLanguage: 'en-GB',
   keywords: tags.join(', '),
-  author: { '@type': 'Person', '@id': PERSON_ID, name: 'Nity G', url: `${SITE_URL}/nity/`, jobTitle: 'ST5 Urology Registrar' },
+  author: byOrganisation
+    ? { '@type': 'Organization', '@id': ORG_ID, name: 'UroRef', url: `${SITE_URL}/` }
+    : { '@type': 'Person', '@id': PERSON_ID, name: 'Nity G', url: `${SITE_URL}/nity/`, jobTitle: 'ST5 Urology Registrar' },
   publisher: { '@id': ORG_ID },
 });
 

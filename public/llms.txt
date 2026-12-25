@@ -19,7 +19,7 @@ UroRef is for the education of healthcare professionals. It is not medical advic
 
 ## The website
 
-- [Deep Dives](https://uroref.com/deep-dives/): short summaries of recent urology trials, guideline changes and devices, with their limitations
+- [Deep Dives](https://uroref.com/deep-dives/): short summaries of recent urology trials, guideline changes and devices, with their limitations. Each one names who published it, and says so if no clinician has checked it yet
 - [Hospital contacts](https://uroref.com/hospitals/): switchboard and urology ward numbers for the hospitals listed, each with its NHS source and check date
 - [Mega Hub](https://uroref.com/showcase/): the five UroRef projects and the sources behind them
 - [About UroRef](https://uroref.com/about/)

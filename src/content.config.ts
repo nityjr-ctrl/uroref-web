@@ -9,7 +9,10 @@ const deepDives = defineCollection({
     seoTitle: z.string().optional(),
     description: z.string(),
     date: z.string(),
+    /** Defaults to Nity G. Use "UroRef" for an article published in the organisation's name. */
     author: z.string().optional(),
+    /** How far the article has been checked, shown under the byline when it needs saying. */
+    reviewNote: z.string().optional(),
     tags: z.array(z.string()).optional(),
     anchor: z.string().optional(),
     image: z.string().optional(),

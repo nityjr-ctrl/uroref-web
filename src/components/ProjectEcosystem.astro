@@ -12,12 +12,12 @@ const projects = ecosystemProjects.filter((project) => project.id !== 'uroref');
       <p>
         Start with concise reference, then move into spatial anatomy, deliberate practice and source-labelled teaching, with the route back to the evidence kept in view.
       </p>
-      <a class="project-ecosystem-cta" href="/showcase">Enter the UroRef Mega Hub →</a>
+      <a class="project-ecosystem-cta" href="/showcase/">Enter the UroRef Mega Hub →</a>
     </div>
 
     <div class="project-ecosystem-grid" aria-label="Related UroRef projects">
       {projects.map((project) => (
-        <a class="project-card" style={`--project-accent:${project.accent}`} href={`/showcase#${project.id}`}>
+        <a class="project-card" style={`--project-accent:${project.accent}`} href={`/showcase/#${project.id}`}>
           <span class="project-card-top">
             <span class="project-card-mark" aria-hidden="true">
               <img src={project.logo} alt="" width="38" height="38" loading="lazy" decoding="async" />

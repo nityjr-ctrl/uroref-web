@@ -26,7 +26,7 @@ const stoneJourney = [projectById.uroref, projectById.calyxview, projectById.uro
 ---
 
 <Base
-  title="Mega Hub showcase"
+  title="Mega Hub: urology teaching tools and 3D anatomy"
   description="Explore the connected UroRef ecosystem: source-labelled clinical education, evidence discovery, spatial anatomy and browser-based teaching tools."
 >
   <div class="showcase" data-showcase data-content-version={CONTENT_VERSION}>
@@ -138,7 +138,7 @@ const stoneJourney = [projectById.uroref, projectById.calyxview, projectById.uro
             <li>Does not accept patient-identifiable information.</li>
             <li>Live-model safety is evaluated separately before claims are made.</li>
           </ul>
-          <a href="/privacy">Read how Ask Ariadne handles data →</a>
+          <a href="/privacy/">Read how Ask Ariadne handles data →</a>
         </div>
       </div>
     </section>
@@ -207,7 +207,7 @@ const stoneJourney = [projectById.uroref, projectById.calyxview, projectById.uro
         <div><p class="section-kicker">Latest from UroRef</p><h3 id="latest-title">Fresh thinking, correctly ordered.</h3></div>
         <div class="latest-list">
           {latestArticles.map((article) => (
-            <a href={`/deep-dives/${article.id}`}>
+            <a href={`/deep-dives/${article.id}/`}>
               <span>{article.data.date}</span>
               <strong>{article.data.title}</strong>
               <small>{article.data.description}</small>
@@ -255,7 +255,7 @@ const stoneJourney = [projectById.uroref, projectById.calyxview, projectById.uro
           <h3>OHIF, Cornerstone3D and MONAI have a clearly separated landing zone.</h3>
           <p>The public hub contains no DICOM server, no NHS study and no live inference. The imaging lab documents the future connection boundary and demonstrates only public research teaching assets.</p>
         </div>
-        <a class="u-cta-ghost" href="/imaging-lab">Open the imaging lab →</a>
+        <a class="u-cta-ghost" href="/imaging-lab/">Open the imaging lab →</a>
       </div>
     </section>
 
@@ -275,7 +275,7 @@ const stoneJourney = [projectById.uroref, projectById.calyxview, projectById.uro
         <p class="pilot-boundary"><b>No patient data.</b> No EPR integration. No prescribing or patient-specific recommendation. No claim of BAUS endorsement, clinical competence or improved patient outcomes.</p>
         <div class="pilot-actions">
           <a class="u-cta-primary" href="mailto:nity@uroref.com?subject=UroRef%2090-day%20stone%20pilot">Discuss the 90-day pilot →</a>
-          <a class="u-cta-ghost" href="/nity">Open the presenter profile</a>
+          <a class="u-cta-ghost" href="/nity/">Open the presenter profile</a>
         </div>
       </div>
       <div class="pilot-handoff">

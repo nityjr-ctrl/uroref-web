@@ -218,7 +218,7 @@ try {
     const { posthogRequests } = await instrument(context, origin);
     const pages = [
       // A store link, a plain CTA and an untagged link (which must not be counted).
-      await visit(context, origin, '/app/', ['[data-analytics-id="app-page-app-store"]', '[data-analytics-id="nav-get-app"]', '.site-footer a[href="/privacy"]']),
+      await visit(context, origin, '/app/', ['[data-analytics-id="app-page-app-store"]', '[data-analytics-id="nav-get-app"]', '.site-footer a[href="/privacy/"]']),
       await visit(context, origin, '/', ['[data-analytics-id="home-hero-google-play"]']),
       await visit(context, origin, '/privacy/', []),
     ];

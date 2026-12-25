@@ -36,6 +36,7 @@ jobs:
           PUBLIC_POSTHOG_KEY: ${{ vars.PUBLIC_POSTHOG_KEY }}
       - run: npm run check:logos
       - run: npm run check:links
+      - run: npm run check:seo
       - run: npm run audit:production
       - run: npm run eval:ariadne:fixtures
       - run: npx playwright install --with-deps chromium

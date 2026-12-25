@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Analytics from '../components/Analytics.astro';
 import HubSearch from '../components/HubSearch.astro';
+import { organization, website } from '../data/schema';
 
 interface Props {
   title: string;
@@ -12,6 +13,9 @@ interface Props {
   searchContentType?: string;
   /** Keep the page out of search engines and the site search (unlisted, shared by link only). */
   noindex?: boolean;
+  ogType?: 'website' | 'article';
+  /** Extra schema.org blocks for this page, on top of the site-wide ones. */
+  schema?: object[];
 }
 
 const {
@@ -22,6 +26,8 @@ const {
   searchTopics: suppliedSearchTopics,
   searchContentType: suppliedSearchContentType,
   noindex = false,
+  ogType = 'website',
+  schema = [],
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
@@ -48,23 +54,7 @@ const searchTopics = suppliedSearchTopics
     : pathname.startsWith('/app') ? ['Clinical reference']
     : ['Urology']);
 
-const orgJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: 'UroRef',
-  url: (Astro.site ?? Astro.url).toString().replace(/\/$/, ''),
-  logo: new URL('/icon-512.png', Astro.site ?? Astro.url).toString(),
-  description,
-  sameAs: [],
-};
-
-const siteJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: 'UroRef',
-  url: (Astro.site ?? Astro.url).toString().replace(/\/$/, ''),
-  description,
-};
+const structuredData = [organization, website, ...schema];
 ---
 <!DOCTYPE html>
 <html lang="en-GB">
@@ -87,7 +77,8 @@ const siteJsonLd = {
   {searchTopics.map((topic) => <meta data-pagefind-filter="topic[content]" content={topic} />)}
   <meta data-pagefind-filter="contentType[content]" content={searchContentType} />
 
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content={ogType} />
+  <meta property="og:locale" content="en_GB" />
   <meta property="og:site_name" content="UroRef" />
   <meta property="og:title" content={`${title} | UroRef`} />
   <meta property="og:description" content={description} />
@@ -101,8 +92,7 @@ const siteJsonLd = {
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={ogImage} />
 
-  <script type="application/ld+json" set:html={JSON.stringify(orgJsonLd)} />
-  <script type="application/ld+json" set:html={JSON.stringify(siteJsonLd)} />
+  {structuredData.map((block) => <script is:inline type="application/ld+json" set:html={JSON.stringify(block).replaceAll('<', '\\u003c')} />)}
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -122,11 +112,11 @@ const siteJsonLd = {
       </a>
 
       <nav class="site-nav-links" aria-label="Primary">
-        <a href="/showcase" class:list={{ on: isActive('/showcase') }} aria-current={isActive('/showcase') ? 'page' : undefined}>Mega Hub</a>
-        <a href="/deep-dives" class:list={{ on: isActive('/deep-dives') }} aria-current={isActive('/deep-dives') ? 'page' : undefined}>Deep Dives</a>
-        <a href="/about" class:list={{ on: isActive('/about') }} aria-current={isActive('/about') ? 'page' : undefined}>About</a>
-        <a href="/contact" class:list={{ on: isActive('/contact') }} aria-current={isActive('/contact') ? 'page' : undefined}>Contact</a>
-        <a href="/app" data-analytics-id="nav-get-app" class:list={{ 'site-nav-app': true, on: isActive('/app') }} aria-current={isActive('/app') ? 'page' : undefined}>Get the app</a>
+        <a href="/showcase/" class:list={{ on: isActive('/showcase') }} aria-current={isActive('/showcase') ? 'page' : undefined}>Mega Hub</a>
+        <a href="/deep-dives/" class:list={{ on: isActive('/deep-dives') }} aria-current={isActive('/deep-dives') ? 'page' : undefined}>Deep Dives</a>
+        <a href="/about/" class:list={{ on: isActive('/about') }} aria-current={isActive('/about') ? 'page' : undefined}>About</a>
+        <a href="/contact/" class:list={{ on: isActive('/contact') }} aria-current={isActive('/contact') ? 'page' : undefined}>Contact</a>
+        <a href="/app/" data-analytics-id="nav-get-app" class:list={{ 'site-nav-app': true, on: isActive('/app') }} aria-current={isActive('/app') ? 'page' : undefined}>Get the app</a>
       </nav>
 
       <div class="site-nav-actions">
@@ -138,11 +128,11 @@ const siteJsonLd = {
     </div>
 
     <nav id="site-nav-drawer" class="site-nav-drawer" aria-label="Mobile" data-site-menu hidden>
-      <a href="/showcase">Mega Hub</a>
-      <a href="/deep-dives">Deep Dives</a>
-      <a href="/about">About</a>
-      <a href="/contact">Contact</a>
-      <a href="/app" class="drawer-app" data-analytics-id="nav-drawer-get-app">Get the app</a>
+      <a href="/showcase/">Mega Hub</a>
+      <a href="/deep-dives/">Deep Dives</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+      <a href="/app/" class="drawer-app" data-analytics-id="nav-drawer-get-app">Get the app</a>
     </nav>
   </header>
 
@@ -165,27 +155,27 @@ const siteJsonLd = {
         <div>
           <h4>Read</h4>
           <ul>
-            <li><a href="/showcase">Mega Hub</a></li>
-            <li><a href="/deep-dives">Deep Dives</a></li>
+            <li><a href="/showcase/">Mega Hub</a></li>
+            <li><a href="/deep-dives/">Deep Dives</a></li>
             <li><a href="https://forms.gle/4QTK3MSgMsedJQEw7" target="_blank" rel="noopener">Newsletter</a></li>
           </ul>
         </div>
         <div>
           <h4>Product</h4>
           <ul>
-            <li><a href="/app">iOS app</a></li>
-            <li><a href="/app">Android app</a></li>
-            <li><a href="/imaging-lab">Imaging lab</a></li>
-            <li><a href="/updates">Changelog</a></li>
+            <li><a href="/app/">iOS app</a></li>
+            <li><a href="/app/">Android app</a></li>
+            <li><a href="/imaging-lab/">Imaging lab</a></li>
+            <li><a href="/updates/">Changelog</a></li>
           </ul>
         </div>
         <div>
           <h4>About</h4>
           <ul>
-            <li><a href="/about">The author</a></li>
-            <li><a href="/contact">Contact</a></li>
-            <li><a href="/privacy">Privacy</a></li>
-            <li><a href="/terms">Terms</a></li>
+            <li><a href="/about/">The author</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/privacy/">Privacy</a></li>
+            <li><a href="/terms/">Terms</a></li>
           </ul>
         </div>
       </div>
@@ -200,7 +190,7 @@ const siteJsonLd = {
     <div class="ur-footer-inner">
       <p class="ur-footer-label">UROREF · THE UROREF PROJECT</p>
       <p class="ur-footer-name"><strong>Nity G</strong> &nbsp;·&nbsp; <a href="mailto:nity@uroref.com">nity@uroref.com</a></p>
-      <p class="ur-footer-small ur-footer-links">UroRef projects: <span class="ur-footer-current">UroRef</span> (urology reference for trainees) · <a href="https://prostateview.com/">ProstateView</a> (prostate MRI to 3D) · <a href="https://calyxview.com/">CalyxView</a> (ureter-to-calyx navigation) · <a href="https://uroops3d.com/">UroOps3D</a> (procedure and complications atlas) · <a href="https://cystosight.netlify.app/">CystoSight</a> (cystoscopy and bladder cancer drills)</p>
+      <p class="ur-footer-small ur-footer-links">UroRef projects: <span class="ur-footer-current">UroRef</span> (urology reference for trainees) · <a href="https://prostateview.com/">ProstateView</a> (prostate MRI to 3D) · <a href="https://calyxview.com/">CalyxView</a> (ureter-to-calyx navigation) · <a href="https://uroops3d.com/">UrOops3D</a> (procedure and complications atlas) · <a href="https://cystosight.netlify.app/">Cystosight by UroRef</a> (cystoscopy and bladder cancer drills)</p>
       <p class="ur-footer-small">&copy; 2026 UroRef Ltd. All rights reserved. All content on this site, including its text, bullet points, logos, images and AI-generated imagery, drill cards, 3D models, and underlying code, was created by Nity G and is the property of UroRef Ltd. It may not be reproduced, copied, or used to train AI systems without prior written permission.</p>
       <p class="ur-footer-small">UroRef Ltd is a company registered in England and Wales (company number 17504491). Registered office: 71-75 Shelton Street, Covent Garden, London WC2H 9JQ, United Kingdom.</p>
       <p class="ur-footer-small">Content is provided for professional reference and education only and is not medical advice.</p>

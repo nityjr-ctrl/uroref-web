@@ -3,10 +3,51 @@ import Base from '../layouts/Base.astro';
 
 const changelog = [
   {
+    version: 'v3.4.2',
+    phase: null,
+    date: 'December 2026',
+    status: 'latest',
+    title: 'Practice night shift, paediatrics and a daily paper feed',
+    items: [
+      'Practice night shift: ten fictional on-call calls to work through, marked as awaiting consultant review',
+      'Safety corrections to several emergency and drug entries',
+      'Daily feed of recent urology papers, each with a short summary and a PubMed link',
+      'New paediatric urology section and an expanded paediatrics deep dive',
+      '14 more calculators and classifiers, coded from their published papers',
+      'New pathways for urological trauma, ward and theatre crises, and peri-operative anticoagulation',
+      'Simpler five-tab bar, with the review status shown on every topic',
+    ],
+  },
+  {
+    version: 'v3.3',
+    phase: null,
+    date: 'September to December 2026',
+    status: 'previous',
+    title: 'Primary Care mode and calculator corrections',
+    items: [
+      'Primary Care mode for GPs, with referral pathways, checklists and 87 common questions',
+      'Corrections to several calculators, which now use published figures only and are covered by automated tests',
+      'Operative guides link to the matching 3D scene on UrOops3D',
+    ],
+  },
+  {
+    version: 'v3.2',
+    phase: null,
+    date: 'September 2026',
+    status: 'previous',
+    title: 'Operative Quick Guide',
+    items: [
+      'Operative Quick Guide covering 113 procedures, each with a five-step key sequence',
+      'Clinical review register listing every topic with its reviewer, date and status',
+      'Hospital contacts for major hospitals, with published sources',
+      'Settings for appearance, text size, spacing and motion',
+    ],
+  },
+  {
     version: 'v3.1.1',
     phase: null,
     date: 'July 2026',
-    status: 'latest',
+    status: 'previous',
     title: 'Ask Ariadne upgrade + trust improvements',
     items: [
       'Ask Ariadne educational assistant upgraded',
@@ -87,7 +128,7 @@ const changelog = [
   },
 ];
 ---
-<Base title="Updates — UroRef Changelog" description="UroRef app changelog: version history, new features and upcoming changes.">
+<Base title="App changelog and version history" description="What changed in each version of the UroRef urology app, from the first iOS release to the latest update on the App Store and Google Play.">
 
   <section class="u-hero" style="padding: 5.5rem 1.5rem 4.5rem;">
     <div class="u-hero-bg" aria-hidden="true"></div>

@@ -1,12 +1,23 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { APP_STORE_URL, PLAY_STORE_URL, SITE_URL, article, breadcrumbs } from '../../data/schema';
 
-const APP_STORE_URL = 'https://apps.apple.com/app/uroref/id6761680168';
-const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.nityg.uroref';
+const description = 'What is inside the UroRef app: on-call decision trees, procedure guides, calculators, drug doses, clinic frameworks and BAUS patient information.';
+const url = `${SITE_URL}/deep-dives/inside-the-uroref-app/`;
+const schema = [
+  article({ title: 'Inside the UroRef App', description, date: 'January 2026', url, image: '/og-image.png', tags: ['App', 'Resource'] }),
+  breadcrumbs([
+    { name: 'UroRef', url: `${SITE_URL}/` },
+    { name: 'Deep Dives', url: `${SITE_URL}/deep-dives/` },
+    { name: 'Inside the UroRef App', url },
+  ]),
+];
 ---
 <Base
   title="Inside the UroRef App"
-  description="The on-call companion for urology trainees — decision trees, procedure guides, calculators, drug doses, clinic frameworks and BAUS patient information, all in one place."
+  description={description}
+  ogType="article"
+  schema={schema}
   searchTopics={['Clinical reference', 'Urology']}
   searchContentType="Deep Dive"
 >
@@ -20,7 +31,7 @@ const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.nityg.
 
   <div class="ia-hero-inner">
 
-    <a href="/deep-dives" class="ia-back">← Deep Dives</a>
+    <a href="/deep-dives/" class="ia-back">← Deep Dives</a>
 
     <span class="u-eyebrow-pill">
       <span class="u-live-dot"></span>
@@ -61,7 +72,7 @@ const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.nityg.
     <p class="ia-eval-note">* 527 App Store first-time downloads plus 439 Google Play installs (966 in total), read from App Store Connect and Google Play Console on 25 November 2026. Downloads do not represent verified unique users, active users or trainee status.<br />† Early feedback from a three-site quality-improvement evaluation. This preliminary, self-reported measure did not assess clinical competence, patient safety or patient outcomes.</p>
 
     <div class="ia-cta-row">
-      <a href="/app" class="u-cta-primary">
+      <a href="/app/" class="u-cta-primary">
         Get the app
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
       </a>

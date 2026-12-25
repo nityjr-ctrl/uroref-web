@@ -6,7 +6,7 @@ const dateFormat = new Intl.DateTimeFormat('en-GB', {
   day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'
 });
 ---
-<Base title="Hospital contacts" description="NHS switchboards, urology wards and department numbers for hospitals in UroRef.">
+<Base title="NHS hospital switchboard and urology ward numbers" description={`Switchboard, urology ward and department phone numbers for ${hospitals.length} NHS hospitals, each with its NHS source and the date it was checked.`}>
   <div class="contacts-directory">
     <header>
       <h1>Hospital contacts</h1>

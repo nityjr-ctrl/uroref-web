@@ -62,7 +62,7 @@ articles.sort(
 const items = articles
   .slice(0, LIMIT)
   .map(
-    (a) => `        <a class="log-item" href="/deep-dives/${a.id}">
+    (a) => `        <a class="log-item" href="/deep-dives/${a.id}/">
           <span class="cat" style="color:var(${catColour[a.tag] ?? '--cat-default'})">${escapeHtml(a.tag)}</span>
           <span class="ttl">${escapeHtml(a.title)}</span>
           <span class="meta">${a.month} ${a.year} · ${a.minutes} min read</span>

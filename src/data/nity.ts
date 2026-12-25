@@ -13,7 +13,7 @@ export const identity = {
   creatorLine: 'Creator of the connected UroRef learning ecosystem',
   email: 'nity@uroref.com',
   website: 'https://uroref.com',
-  profileUrl: 'https://uroref.com/nity',
+  profileUrl: 'https://uroref.com/nity/',
   eyebrow: 'Urology · Education · Digital Innovation',
   description:
     'I build practical digital tools that make urology easier to understand, teach and navigate.',

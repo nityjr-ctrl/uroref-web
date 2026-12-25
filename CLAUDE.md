@@ -45,6 +45,7 @@ npm ci
 npm run build
 npm run check:logos
 npm run check:links
+npm run check:seo
 npm run audit:production
 npm run eval:ariadne:fixtures
 npm run check:a11y

@@ -2,35 +2,67 @@
 import Base from '../../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
 import sharp from 'sharp';
+import { SITE_URL, article as articleSchema, breadcrumbs, isoMonth } from '../../data/schema';
 
 export async function getStaticPaths() {
   const articles = await getCollection('deep-dives');
+  // Most shared tags first, then newest, then alphabetical so the build is repeatable.
+  const relatedTo = (current: (typeof articles)[number]) => articles
+    .filter((other) => other.id !== current.id)
+    .map((other) => ({
+      other,
+      shared: (other.data.tags ?? []).filter((tag) => tag !== 'Evidence' && current.data.tags?.includes(tag)).length,
+    }))
+    .filter(({ shared }) => shared > 0)
+    .sort((a, b) => b.shared - a.shared
+      || isoMonth(b.other.data.date).localeCompare(isoMonth(a.other.data.date))
+      || a.other.id.localeCompare(b.other.id))
+    .slice(0, 3)
+    .map(({ other }) => ({ id: other.id, title: other.data.title, date: other.data.date }));
   return articles
     .filter((article) => article.id !== 'inside-the-uroref-app')
     .map(article => ({
     params: { slug: article.id },
-    props: { article },
+    props: { article, related: relatedTo(article) },
     }));
 }
 
-const { article } = Astro.props;
+const { article, related } = Astro.props;
 const { Content } = await render(article);
 // Real pixel size of the hero, so the browser reserves its space before it loads.
 const hero = article.data.image ? await sharp(`public${article.data.image}`).metadata() : null;
+const url = `${SITE_URL}/deep-dives/${article.id}/`;
+const schema = [
+  articleSchema({
+    title: article.data.title,
+    description: article.data.description,
+    date: article.data.date,
+    url,
+    image: article.data.image ?? '/og-image.png',
+    tags: article.data.tags,
+  }),
+  breadcrumbs([
+    { name: 'UroRef', url: `${SITE_URL}/` },
+    { name: 'Deep Dives', url: `${SITE_URL}/deep-dives/` },
+    { name: article.data.title, url },
+  ]),
+];
 ---
 <Base
-  title={article.data.title}
+  title={article.data.seoTitle ?? article.data.title}
   description={article.data.description}
   image="/og-image.png"
   searchTopics={article.data.tags?.length ? article.data.tags : ['Evidence']}
   searchContentType="Deep Dive"
+  ogType="article"
+  schema={schema}
 >
 
   <section class="u-hero" style="padding: 4.5rem 1.5rem 3.25rem;">
     <div class="u-hero-bg" aria-hidden="true"></div>
     <div class="u-hero-grid" aria-hidden="true"></div>
     <div style="max-width: 750px; margin: 0 auto; position: relative;">
-      <a href="/deep-dives" style="color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; margin-bottom: 0.75rem;" onmouseover="this.style.color='rgba(255,255,255,0.95)'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">
+      <a href="/deep-dives/" style="color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; margin-bottom: 0.75rem;" onmouseover="this.style.color='rgba(255,255,255,0.95)'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">
         ← Deep Dives
       </a>
       <div style="display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap;">
@@ -42,7 +74,7 @@ const hero = article.data.image ? await sharp(`public${article.data.image}`).met
       {article.data.anchor && (
         <p class="article-anchor">{article.data.anchor}</p>
       )}
-      <p style="color: rgba(255,255,255,0.6); font-size: 0.9rem; margin: 0 0 0.6rem;">{article.data.date} · Written by {article.data.author || 'Nity G, ST5 Urology Registrar'}</p>
+      <p style="color: rgba(255,255,255,0.6); font-size: 0.9rem; margin: 0 0 0.6rem;">{article.data.date} · Written by <a href="/nity/" class="article-author">{article.data.author || 'Nity G, ST5 Urology Registrar'}</a></p>
       <p class="article-safety-note">For reference only. Not a substitute for clinical judgement.</p>
     </div>
   </section>
@@ -60,6 +92,17 @@ const hero = article.data.image ? await sharp(`public${article.data.image}`).met
       <Content />
     </div>
   </article>
+
+  {related.length > 0 && (
+    <nav class="article-related" aria-labelledby="related-heading">
+      <h2 id="related-heading">Related deep dives</h2>
+      <ul>
+        {related.map((item) => (
+          <li><a href={`/deep-dives/${item.id}/`}>{item.title}</a> <span>{item.date}</span></li>
+        ))}
+      </ul>
+    </nav>
+  )}
 
   <!-- Global on purpose: the MDX body rendered by <Content /> carries no scope attribute,
        so scoped rules never reached the article headings, paragraphs, lists or tables. -->
@@ -81,6 +124,32 @@ const hero = article.data.image ? await sharp(`public${article.data.image}`).met
       letter-spacing: 0.02em;
       margin: 0;
     }
+    .article-author {
+      color: rgba(255,255,255,0.85);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .article-related {
+      max-width: 750px;
+      margin: 0 auto;
+      padding: 0 1.5rem 1rem;
+    }
+    .article-related h2 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin: 0 0 0.5rem;
+    }
+    .article-related ul { list-style: none; margin: 0; padding: 0; }
+    .article-related li {
+      padding: 0.85rem 0;
+      border-top: 1px solid var(--border);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+    .article-related a { color: var(--teal-500); }
+    .article-related a:hover { color: var(--teal-400); text-decoration: underline; }
+    .article-related span { color: var(--text-muted); font-size: 0.82rem; white-space: nowrap; }
     .article-wrap {
       padding: 3.5rem 1.5rem 5rem;
       max-width: 750px;

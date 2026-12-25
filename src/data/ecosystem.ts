@@ -53,8 +53,8 @@ export const ecosystemProjects: EcosystemProject[] = [
     safetyNotice:
       'Follow local policy, senior advice and clinical judgement. Do not enter patient-identifiable information into connected features.',
     demoLinks: [
-      { label: 'Get the UroRef app', href: '/app' },
-      { label: 'Browse evidence-led Deep Dives', href: '/deep-dives' },
+      { label: 'Get the UroRef app', href: '/app/' },
+      { label: 'Browse evidence-led Deep Dives', href: '/deep-dives/' },
     ],
     searchTerms: ['on call', 'guidelines', 'deep dives', 'clinical reference', 'trainee', 'Ariadne'],
   },
@@ -329,7 +329,7 @@ export const technologyCapabilities: TechnologyCapability[] = [
 export const searchFallback = [
   ...ecosystemProjects.map((project) => ({
     title: project.name,
-    url: `/showcase#${project.id}`,
+    url: `/showcase/#${project.id}`,
     excerpt: project.description,
     meta: project.stageLabel,
     audience: ['trainees', 'trainers', 'leaders'],

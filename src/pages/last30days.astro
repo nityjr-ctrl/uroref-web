@@ -45,8 +45,8 @@ const pilotMeasures = [
         <span>Education only</span>
       </div>
       <div class="impact-actions">
-        <a class="impact-primary" href="/showcase#pilot">See the 90-day proposal <span aria-hidden="true">→</span></a>
-        <a class="impact-secondary" href="/showcase#evidence-desk">Open the evidence desk</a>
+        <a class="impact-primary" href="/showcase/#pilot">See the 90-day proposal <span aria-hidden="true">→</span></a>
+        <a class="impact-secondary" href="/showcase/#evidence-desk">Open the evidence desk</a>
       </div>
     </div>
   </section>
@@ -71,7 +71,7 @@ const pilotMeasures = [
       </div>
       {latestDive && (
         <p class="latest-note">
-          Latest dated publication: <a href={`/deep-dives/${latestDive.article.id}`}>{latestDive.article.data.title}</a>
+          Latest dated publication: <a href={`/deep-dives/${latestDive.article.id}/`}>{latestDive.article.data.title}</a>
           <span> · {formatter.format(latestDive.date)}</span>
         </p>
       )}
@@ -127,7 +127,7 @@ const pilotMeasures = [
         <h2>There is no “live impact” claim today.</h2>
         <p>This page reports build facts only. Any aggregate, privacy-first measurement on the site is described in the privacy notice, and no usage figure is shown here until governance and consent choices are agreed.</p>
       </div>
-      <a href="/contact">Discuss measurement governance <span aria-hidden="true">→</span></a>
+      <a href="/contact/">Discuss measurement governance <span aria-hidden="true">→</span></a>
     </div>
   </section>
 

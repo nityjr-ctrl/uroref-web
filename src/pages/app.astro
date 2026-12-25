@@ -1,10 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
-
-const APP_STORE_URL = 'https://apps.apple.com/app/uroref/id6761680168';
-const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.nityg.uroref';
+import { APP_STORE_URL, PLAY_STORE_URL, mobileApp } from '../data/schema';
 ---
-<Base title="Download UroRef" description="UroRef is the urology quick-reference app for trainees. Available on iOS and Android.">
+<Base title="Free urology on-call app for iOS and Android" description="Download UroRef, the free urology reference app for trainees: on-call pathways, procedures, drug doses, calculators and BAUS leaflets. No account needed." schema={[mobileApp]}>
 
   <!-- Hero -->
   <section class="u-hero" style="padding: 5.5rem 1.5rem 4.5rem; text-align: center;">
@@ -125,7 +123,7 @@ const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.nityg.
       }
     </style>
 
-    <p class="get-note">Do not enter patient-identifiable information into connected features. <a href="/privacy">How data is handled</a>.</p>
+    <p class="get-note">Do not enter patient-identifiable information into connected features. <a href="/privacy/">How data is handled</a>.</p>
     <p class="get-more"><a href="/hospitals/" data-analytics-id="app-page-hospital-contacts">Find your hospital’s urology contacts <span aria-hidden="true">→</span></a></p>
   </section>
 

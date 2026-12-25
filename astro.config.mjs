@@ -6,11 +6,15 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   site: 'https://uroref.com',
   redirects: {
-    '/connect': '/nity',
-    '/ecosystem': '/showcase',
-    '/try': '/app',
+    '/connect': '/nity/',
+    '/ecosystem': '/showcase/',
+    '/try': '/app/',
   },
-  integrations: [mdx(), sitemap({ filter: (page) => !page.includes('/contiregistry') && !page.includes('/echolaser') && !page.includes('/perovialregistry') && !page.includes('/gender-surgery') })],
+  integrations: [mdx(), sitemap({
+    // The homepage and /about/ are static files in public/, so the integration cannot find them itself.
+    customPages: ['https://uroref.com/', 'https://uroref.com/about/'],
+    filter: (page) => !page.includes('/contiregistry') && !page.includes('/echolaser') && !page.includes('/perovialregistry') && !page.includes('/gender-surgery'),
+  })],
   vite: {
     plugins: [tailwindcss()],
   },

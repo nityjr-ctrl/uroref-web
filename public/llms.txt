@@ -1,0 +1,40 @@
+# UroRef
+
+> UroRef is a free urology reference app for iOS and Android, and a website of short urology evidence summaries, for UK urology trainees. It is written by Nity G, an ST5 urology registrar in the North West of England, and published by UroRef Ltd.
+
+UroRef is for the education of healthcare professionals. It is not medical advice, not a medical device, and does not replace local guidelines, senior review or clinical judgement. It is not endorsed by the NHS or by BAUS.
+
+## The app
+
+- Price: free. No account is needed for the core reference.
+- Platforms: iPhone and iPad (iOS 15 or later) and Android.
+- Offline: the core reference works without a connection. The AI assistant, Ask Ariadne, and hospital-specific tools need one.
+- Contents: on-call decision trees, emergency guides, 113 procedures, drug doses, calculators and scores, clinic frameworks, a section for GPs, and links to 31 BAUS patient leaflets.
+- Review status: shown on each topic in the app. Not every topic has been reviewed by a consultant.
+- [Download page](https://uroref.com/app/)
+- [App Store](https://apps.apple.com/app/uroref/id6761680168)
+- [Google Play](https://play.google.com/store/apps/details?id=com.nityg.uroref)
+- [What is inside the app](https://uroref.com/deep-dives/inside-the-uroref-app/)
+- [Changelog](https://uroref.com/updates/)
+
+## The website
+
+- [Deep Dives](https://uroref.com/deep-dives/): short summaries of recent urology trials, guideline changes and devices, with their limitations
+- [Hospital contacts](https://uroref.com/hospitals/): switchboard and urology ward numbers for the hospitals listed, each with its NHS source and check date
+- [Mega Hub](https://uroref.com/showcase/): the five UroRef projects and the sources behind them
+- [About UroRef](https://uroref.com/about/)
+- [About the author](https://uroref.com/nity/)
+
+## Related projects by the same author
+
+- [ProstateView](https://prostateview.com/v2/): prostate MRI and 3D anatomy, teaching prototype
+- [CalyxView](https://calyxview.com/): kidney collecting-system anatomy, teaching prototype
+- [UrOops3D](https://uroops3d.com/): 3D operative and complications atlas, teaching only
+- [Cystosight by UroRef](https://cystosight.netlify.app/): cystoscopy exercises, teaching prototype
+
+## Contact and copyright
+
+- Email: nity@uroref.com
+- [Terms of use](https://uroref.com/terms/)
+- [Privacy](https://uroref.com/privacy/)
+- Copyright UroRef Ltd. Please quote briefly and link to the page. Reproduction, or use for training AI systems, needs written permission.

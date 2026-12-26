@@ -174,7 +174,44 @@ const changelog = [
     </div>
   </section>
 
+  <section class="notice-changes" aria-labelledby="notice-changes-h">
+    <h2 id="notice-changes-h">Privacy notice changes</h2>
+    <p>
+      <strong>26 December 2026.</strong> The <a href="/privacy/">privacy notice</a> was out of date
+      about the app. It now describes the app's usage counts, including those sent to PostHog, and
+      how to switch them off. It also says which AI services write Ask Ariadne's answers. This is a
+      correction to the notice, not a change in what the app does.
+    </p>
+  </section>
+
   <style>
+    .notice-changes {
+      max-width: 750px;
+      margin: 0 auto;
+      padding: 0 1.5rem 4rem;
+    }
+    .notice-changes h2 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin: 0 0 0.6rem;
+      letter-spacing: -0.015em;
+    }
+    .notice-changes p {
+      font-family: var(--font-serif);
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.65;
+      margin: 0;
+    }
+    .notice-changes a {
+      color: var(--teal-500);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+    .notice-changes a:hover { color: var(--teal-400); }
+    .notice-changes strong { color: var(--text-primary); font-weight: 600; }
     .changelog { padding: 4rem 1.5rem; max-width: 750px; margin: 0 auto; }
     .changelog-stack { display: flex; flex-direction: column; gap: 0; position: relative; }
     .entry { display: flex; gap: 1.5rem; padding-bottom: 2.5rem; }

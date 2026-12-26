@@ -158,10 +158,10 @@ const hasUmami = Boolean(import.meta.env.PUBLIC_UMAMI_SRC && import.meta.env.PUB
       </p>
       <p>
         Some common responses are produced within that service. Most others are written by AI
-        models that run on Cloudflare's servers (Workers AI). Google Gemini is used only when
-        those models are busy or fail. The prompt sent to a model may include your question, recent
-        chat messages, relevant guidance and selected-hospital operational context, but not the
-        device or session identifier. A Cloudflare model is also used to match your question to
+        models that run on Cloudflare's servers (Workers AI). If those models are busy or fail, you
+        get a fixed safety reply instead. The prompt sent to a model may include your question,
+        recent chat messages, relevant guidance and selected-hospital operational context, but not
+        the device or session identifier. A Cloudflare model is also used to match your question to
         guidance passages. Creating an SBAR also sends the question, answer, recent history and
         selected site to the UroRef service; the SBAR is generated there without an AI model.
       </p>
@@ -209,10 +209,10 @@ const hasUmami = Boolean(import.meta.env.PUBLIC_UMAMI_SRC && import.meta.env.PUB
         </li>
       </ul>
       <p>
-        Cloudflare and Google may process network, security, abuse-prevention and diagnostic data
-        under their own terms and the service's account settings. Their infrastructure-level
-        retention cannot be established from the app code alone. UroRef does not use Ariadne
-        conversations for advertising. Do not assume the service has zero provider-side retention.
+        Cloudflare may process network, security, abuse-prevention and diagnostic data under its
+        own terms and the service's account settings. Its infrastructure-level retention cannot be
+        established from the app code alone. UroRef does not use Ariadne conversations for
+        advertising. Do not assume the service has zero provider-side retention.
       </p>
 
       <h2>My Hospital and site-aware tools</h2>
@@ -233,8 +233,8 @@ const hasUmami = Boolean(import.meta.env.PUBLIC_UMAMI_SRC && import.meta.env.PUB
       <h2>Diagnostics and external services</h2>
       <p data-app-usage-notice>
         UroRef does not include a dedicated crash-reporting SDK. If a screen fails while usage
-        counts are on, only the fact that it failed is counted. Apple, Google, Cloudflare, PostHog
-        or Google Gemini may nevertheless process platform, network, diagnostic, security or
+        counts are on, only the fact that it failed is counted. Apple, Google, Cloudflare or
+        PostHog may nevertheless process platform, network, diagnostic, security or
         abuse-prevention data under their own settings and privacy terms.
       </p>
       <p>
@@ -262,7 +262,6 @@ const hasUmami = Boolean(import.meta.env.PUBLIC_UMAMI_SRC && import.meta.env.PUB
           answers, live hospital data, the daily list of papers, app usage counts, rate limiting and
           site requests.
         </li>
-        <li>Google Gemini: backup for some Ariadne answers.</li>
         <li data-app-usage-notice>PostHog (EU cloud): app usage counts, while they are switched on.</li>
         <li>Google and Apple speech services: turning speech into text, only when you use Ariadne's optional voice input.</li>
         <li>Google Apps Script, Gmail and Google Forms: site-request notification and feedback.</li>

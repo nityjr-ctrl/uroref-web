@@ -177,6 +177,10 @@ const changelog = [
   <section class="notice-changes" aria-labelledby="notice-changes-h">
     <h2 id="notice-changes-h">Privacy notice changes</h2>
     <p>
+      <strong>26 December 2026.</strong> Ask Ariadne no longer uses Google Gemini. Its AI answers now
+      come only from models that run on Cloudflare's servers.
+    </p>
+    <p>
       <strong>26 December 2026.</strong> The <a href="/privacy/">privacy notice</a> was out of date
       about the app. It now describes the app's usage counts, including those sent to PostHog, and
       how to switch them off. It also says which AI services write Ask Ariadne's answers. This is a
@@ -204,6 +208,7 @@ const changelog = [
       line-height: 1.65;
       margin: 0;
     }
+    .notice-changes p + p { margin-top: 0.9rem; }
     .notice-changes a {
       color: var(--teal-500);
       text-decoration: underline;

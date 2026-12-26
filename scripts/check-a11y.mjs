@@ -41,6 +41,8 @@ const routes = (await walk(distRoot))
   .filter((relative) => !relative.split('/').includes('app-demo'))
   .map((relative) => relative === 'index.html' ? '/' : `/${relative.replace(/index\.html$/, '')}`)
   .sort((a, b) => a.localeCompare(b));
+// The gender surgery page shows each operation at its own # address.
+routes.push(...['vaginoplasty', 'vulvoplasty', 'nullification', 'pullthrough'].map((id) => `/gender-surgery/#${id}`));
 const staticServer = createServer(async (request, response) => {
   try {
     const requestUrl = new URL(request.url ?? '/', `http://${host}`);

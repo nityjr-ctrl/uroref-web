@@ -62,7 +62,7 @@
     <div id="nojs"><p><b>Still loading.</b> If nothing more appears here, you can watch each animation directly:</p><ul class="dot-list">
       <li><a href="media/vaginoplasty.mp4">Penile inversion vaginoplasty (1 min 48 s)</a></li>
       <li><a href="media/vulvoplasty.mp4">Vulvoplasty (1 min 32 s)</a></li>
-      <li><a href="media/nullification.mp4">Penile nullification (48 s)</a></li>
+      <li><a href="media/nullification.mp4">Penile nullification (56 s)</a></li>
       <li><a href="media/pullthrough.mp4">Peritoneal pull-through vaginoplasty (2 min 6 s)</a></li></ul></div>
     <div class="ops-note">
       <p><b>Not sure?</b> You do not have to have surgery. Some people have hormones only, or have only their testicles removed. None of these operations can be undone. Talk it through with your gender clinic. Your surgeon will help you decide what is safe and possible for you.</p>
@@ -218,7 +218,7 @@
 
 <footer class="site-foot">
   <div class="wrap">
-    <p class="foot-draft"><b>Draft for clinical review.</b> Version <span id="ver">0.8, 26 December 2026</span>.</p>
+    <p class="foot-draft"><b>Draft for clinical review.</b> Version <span id="ver">0.9, 26 December 2026</span>.</p>
     <div class="foot-cols">
       <div><h2 class="foot-h">Operations</h2><ul class="foot-links" id="footlinks"></ul></div>
       <div><h2 class="foot-h">About this site</h2><p>General information only. It does not replace advice from your own surgical team. Surgeons vary the details of each operation, and your team will tell you what applies to you. <a href="#sources">Where the figures come from</a>.</p></div>
@@ -337,7 +337,7 @@ const OPS = [
     S4:['Making the clitoris','A small part of the glans is lifted off on its nerves and blood vessels to become the clitoris. [2]'],
     S5:['Shortening the urethra and removing the erectile bodies','The urethra is cut shorter and the erectile bodies are removed back to the pubic bone. Some surgeons also open out the end of the urethra to line part of the area around its opening. [2]'],
     S8:['Shaping the vulva','The clitoris and the urethral opening are brought out through the skin, and the labia are shaped from the remaining skin. [2]'],
-    Z1:['No canal is made','The animation first shows a vaginoplasty, for comparison. Then the canal fades away. In a vulvoplasty no space is opened between the prostate and the rectum, and no skin is turned inwards. [8,10]'],
+    Z1:['No canal is made','The animation turns to the side and the skin becomes see-through. The prostate and the rectum (back passage) still lie next to each other. In a vulvoplasty no space is opened between them, and no skin is turned inwards. [8,10]'],
     Z2:['The result','A vulva with a clitoris, labia and a urethral opening. There may be a shallow dimple where a vaginal opening would be. [31]']},
   riskintro:'Problems are common. Many are small, but some need another operation. [31,32]',
   risks:[
@@ -357,7 +357,8 @@ const OPS = [
   steps:{
     A2:['Before surgery',BEFORE + NERVES],
     N1:['Removing the testicles','Both testicles are removed (orchidectomy) and the cords are tied off, unless this was done at an earlier operation. [36]'],
-    N2:['Removing the penis, keeping the urethra','The skin and erectile bodies are removed. The urethra is kept and cut shorter. The scrotum is removed too, although the animation does not show this as its own step. [36]'],
+    S2:['Removing the scrotal skin','The spare skin of the scrotum is removed. [36]'],
+    N2:['Removing the penis, keeping the urethra','The skin and erectile bodies are removed. The urethra is kept and cut shorter. [36]'],
     N3:['Making the new urethral opening and closing the skin','The urethra is brought out low between the legs as a new opening, called a perineal urethrostomy. Spare skin from the penis and scrotum is removed, and the rest is closed flat over the area. [36]'],
     N4:['The result','The skin is closed to a smooth, flat area with a small opening to pee through.']},
   riskintro:'Very few results have been published, so nobody can say how often these problems happen. [36]',
@@ -386,7 +387,7 @@ const OPS = [
     P2:['Raising the peritoneal flaps','Inside the pelvis, the peritoneum is the thin lining over the bladder and rectum (back passage). One flap of it is cut free from the back of the bladder and one from the front of the rectum, staying attached at one end so it keeps its blood supply. [11,15]'],
     P3:['Opening the space from above and below','The space between the bladder and prostate in front and the rectum behind is opened from above by the robot and from below by the second team, until they meet. [11]'],
     P4:['Lining the canal','The 2 peritoneal flaps (the brighter blue-green strips behind the bladder) are drawn down into the new space and stitched into a tube that lines the top of the canal. The far end is closed. The penile skin tube lines the bottom, and the two are stitched together. [11,39]'],
-    V8:['Shaping the vulva','The clitoris and the urethral opening are brought out through the skin, and the labia are shaped from the remaining skin. [2]'],
+    P8:['Shaping the vulva','The clitoris and the urethral opening are brought out through the skin, and the labia are shaped from the remaining skin. [2]'],
     P5:['The result','The outside looks the same as after penile inversion. Inside, the peritoneal flaps (the blue-green tube at the top of the canal) form the top and penile skin forms the bottom, between the bladder and the rectum. [11]']},
   riskintro:'In the largest study, about 4 in 100 people needed a procedure to treat a complication. [38]',
   risks:[
@@ -426,7 +427,7 @@ const PREP = [
   ['Hair removal','Skin that will line a vagina usually needs permanent hair removal first. This can take many months. A pull-through needs less, and vulvoplasty and nullification need little or none. Do not pay for it until you have seen your surgeon. On the NHS, the surgical team decides if you need it and can ask for it to be funded. [2,13,20,25]'],
   ['Support at home','Plan for help with shopping, lifting and getting to appointments for the first few weeks, and for time off work. One UK hospital gives a fit note (sick note) for 2.5 to 3 months after vaginoplasty. [3]']];
 
-const FILMS = /* films:start */{"vaginoplasty": {"duration": 108.0, "chapters": {"A2": 0.0, "V1": 10.0, "V2": 20.0, "V3": 28.0, "V4": 38.0, "V5": 48.0, "V6": 58.0, "V7": 70.0, "V8": 84.0, "V9": 96.0}, "v": "e8628c73"}, "vulvoplasty": {"duration": 92.0, "chapters": {"A2": 0.0, "V1": 10.0, "S2": 20.0, "S3": 28.0, "S4": 38.0, "S5": 48.0, "S8": 58.0, "Z1": 70.0, "Z2": 82.0}, "v": "10235062"}, "nullification": {"duration": 48.0, "chapters": {"A2": 0.0, "N1": 10.0, "N2": 18.0, "N3": 28.0, "N4": 38.0}, "v": "91ec067a"}, "pullthrough": {"duration": 126.0, "chapters": {"A2": 0.0, "V1": 10.0, "S2": 20.0, "S3": 28.0, "S4": 38.0, "S5": 48.0, "P1": 58.0, "P2": 66.0, "P3": 76.0, "P4": 88.0, "V8": 102.0, "P5": 114.0}, "v": "0314f570"}}/* films:end */;
+const FILMS = /* films:start */{"vaginoplasty": {"duration": 108.0, "chapters": {"A2": 0.0, "V1": 10.0, "V2": 20.0, "V3": 28.0, "V4": 38.0, "V5": 48.0, "V6": 58.0, "V7": 70.0, "V8": 84.0, "V9": 96.0}, "v": "bbaf9f80"}, "vulvoplasty": {"duration": 92.0, "chapters": {"A2": 0.0, "V1": 10.0, "S2": 20.0, "S3": 28.0, "S4": 38.0, "S5": 48.0, "S8": 58.0, "Z1": 70.0, "Z2": 82.0}, "v": "3da98d3c"}, "nullification": {"duration": 56.0, "chapters": {"A2": 0.0, "N1": 10.0, "S2": 18.0, "N2": 26.0, "N3": 36.0, "N4": 46.0}, "v": "ecf2cc92"}, "pullthrough": {"duration": 126.0, "chapters": {"A2": 0.0, "V1": 10.0, "S2": 20.0, "S3": 28.0, "S4": 38.0, "S5": 48.0, "P1": 58.0, "P2": 66.0, "P3": 76.0, "P4": 88.0, "P8": 102.0, "P5": 114.0}, "v": "1c87ef8d"}}/* films:end */;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cite = s => esc(s).replace(/(\S*)\s*\[(\d+(?:,\d+)*)\]/g, (m, word, g) => `<span${g.split(',').length < 3 ? ' class="nb"' : ''}>` + word + '<sup class="cite">' + g.split(',').map(n => `<a href="#sources" data-ref="${n}" aria-label="Source ${n}">${n}</a>`).join(',') + '</sup></span>'); // the number stays on the same line as the word before it

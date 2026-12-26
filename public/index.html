@@ -346,16 +346,16 @@
       <span class="scene-frame-ghost ghost-l"></span>
       <div class="scene-frame ariadne-frame">
         <iframe class="ariadne-embed" data-ariadne-src="assets/ariadne/ariadne-thread.html" title="Ariadne: an interactive scene where a golden thread finds its way past the minotaur" loading="lazy"></iframe>
-        <span class="frame-cap frame-cap-photo">Optional · online · off by default</span>
+        <span class="frame-cap frame-cap-photo">Optional · online only</span>
       </div>
     </figure>
     <div class="scene-head" data-reveal style="--d:0s">
-      <div class="idx"><span class="cat">Inside UroRef</span><span class="status status-live"><span class="sdot"></span>Optional · off by default</span></div>
+      <div class="idx"><span class="cat">Inside UroRef</span><span class="status status-live"><span class="sdot"></span>Optional · online only</span></div>
       <h3 id="sc6-h">Ariadne</h3>
       <p class="tagline voice">A thread through the pathway.</p>
-      <p class="scene-body">A retrieval-augmented assistant built into UroRef. Each query is routed through a Cloudflare Worker and combined with curated UroRef guidance, recent chat context and the selected hospital profile when available. Common requests are handled directly by the service; others use Google Gemini to return source-linked educational navigation, with pseudonymous rate limiting and explicit safety boundaries.</p>
-      <div class="pills ariadne-tech" aria-label="Ariadne technical architecture"><span class="pill">RAG</span><span class="pill">Source citations</span><span class="pill">Site-aware context</span><span class="pill">Cloudflare Worker</span><span class="pill">Google Gemini</span></div>
-      <div class="callout" style="max-width:46ch"><b>Do not enter patient-identifiable information.</b> Ariadne is optional, online, and off unless you turn it on.</div>
+      <p class="scene-body">A retrieval-augmented assistant built into UroRef. Each query is routed through a Cloudflare Worker and combined with curated UroRef guidance, recent chat context and the selected hospital profile when available. Common requests are handled directly by the service; others use AI models running on Cloudflare, with Google Gemini as a backup, to return source-linked educational navigation, with pseudonymous rate limiting and explicit safety boundaries.</p>
+      <div class="pills ariadne-tech" aria-label="Ariadne technical architecture"><span class="pill">RAG</span><span class="pill">Source citations</span><span class="pill">Site-aware context</span><span class="pill">Cloudflare Worker</span><span class="pill">Cloudflare Workers AI</span></div>
+      <div class="callout" style="max-width:46ch"><b>Do not enter patient-identifiable information.</b> Ariadne is optional and needs a connection. Nothing is sent until you ask a question.</div>
     </div>
   </div>
 </section>

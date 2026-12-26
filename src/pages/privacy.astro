@@ -1,12 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
-const lastUpdated = '20 December 2026';
+const lastUpdated = '26 December 2026';
 // Both flags are fixed when the site is built, so the wording below always matches what the
 // published pages actually load. See src/components/Analytics.astro and src/lib/analytics.ts.
 const hasPosthog = Boolean(import.meta.env.PUBLIC_POSTHOG_KEY?.trim());
 const hasUmami = Boolean(import.meta.env.PUBLIC_UMAMI_SRC && import.meta.env.PUBLIC_UMAMI_WEBSITE_ID);
 ---
-<Base title="Privacy" description="UroRef privacy notice: how the website, offline reference library, Ask Ariadne and site-aware tools handle data.">
+<Base title="Privacy" description="UroRef privacy notice: what the website, the app's usage counts and Ask Ariadne send, who handles it, how long it is kept and how to switch it off.">
 
   <section class="u-hero" style="padding: 5rem 1.5rem 4rem;">
     <div class="u-hero-bg" aria-hidden="true"></div>
@@ -24,9 +24,10 @@ const hasUmami = Boolean(import.meta.env.PUBLIC_UMAMI_SRC && import.meta.env.PUB
       <p>
         UroRef is an educational urology reference app built by Nity G (Urology SpR, North
         West Deanery). Its core reference content is bundled with the app and can be used
-        offline. Optional online features include Ask Ariadne, live hospital-profile updates,
-        hospital requests, externally hosted QR images and links to third-party websites. This
-        notice explains what those features process and why.
+        offline. Optional online features include Ask Ariadne, a daily list of new urology
+        papers, live hospital-profile updates, hospital requests and links to third-party
+        websites. The app also sends usage counts, which you can switch off. This notice
+        explains what the website and the app process, and why.
       </p>
 
       <h2>Who we are</h2>
@@ -95,30 +96,82 @@ const hasUmami = Boolean(import.meta.env.PUBLIC_UMAMI_SRC && import.meta.env.PUB
       <p>
         The app does not require an account. Core reference content works offline. Preferences,
         recent searches, pinned items, review-prompt state and your selected hospital are kept
-        on your device. UroRef does not include advertising SDKs or third-party app-analytics
-        SDKs, does not use cross-app tracking and does not sell personal data.
+        on your device. <em>Clear on-device data</em> in the app's Settings deletes them. UroRef
+        does not include advertising SDKs, does not use cross-app tracking and does not sell
+        personal data.
       </p>
+
+      {/* scripts/check-analytics.mjs reads data-app-usage-notice: it marks what the app sends to
+          PostHog, which is true whether or not this website's own measurement is switched on. */}
+      <div data-app-usage-notice>
+        <h2>Usage counts in the app</h2>
+        <p>
+          The app counts how it is used, so that UroRef can be improved. This is on when you
+          install the app. To switch it off, open Settings and turn off{' '}
+          <em>Anonymous usage counts</em>. While it is on, counts go to two places:
+        </p>
+        <ul>
+          <li>
+            <strong>UroRef's own service on Cloudflare:</strong> when the app was opened, which
+            screens, topics, calculators, guides and papers were opened, which hospital or setting
+            was chosen, that something was pinned or shared, that a search found nothing, that Ask
+            Ariadne was used or failed, and how the feedback card was answered. Each count has the
+            date, hour, app version and platform. They are stored for 120 days, without your IP
+            address.
+          </li>
+          <li>
+            <strong>PostHog, on servers in the EU, since December 2026:</strong> similar counts,
+            plus how long a topic was open, how far a page was scrolled, which button was tapped
+            (by its name or its place on the page), where on the screen it was and its general
+            colour, when an on-call pathway was started and how long it took to reach the plan,
+            Yes or No feedback votes, that a screen failed, your selected hospital, time of day,
+            screen size, theme, text size, whether you were online, and which version of a layout
+            you were shown. They are kept for about 12 months.
+          </li>
+        </ul>
+        <p>
+          Buttons inside calculators and pathways are counted in the same way, so a tap count can
+          show which option was pressed. The words and numbers you type, calculator results and
+          Ask Ariadne questions and answers are not sent, and there is no screen recording. If a
+          search finds nothing, PostHog may get its rough length and a fixed urology topic tag,
+          but not your words.
+        </p>
+        <p>
+          Both carry a random install ID made by the app and, if you first opened UroRef from a
+          tagged link or QR code, the tag naming that link. They do not carry your name or email
+          address. As with any web request, PostHog's servers receive your IP address when a count
+          arrives, and UroRef asks PostHog not to work out your location from it. Switching the
+          counts off stops both, discards anything waiting to be sent and deletes the install ID.
+          In version 3.4.2 and earlier, <em>Clear on-device data</em> also turns the counts back
+          on, so check the switch afterwards.
+        </p>
+      </div>
 
       <h2>Ask Ariadne (optional online feature)</h2>
       <p>
         Ariadne requires an internet connection. When you submit a question, the app sends the
-        text you enter, up to six recent chat messages, a persistent random pseudonymous device identifier,
-        a session identifier, your selected hospital (if any), and identifiers for hospital
-        contacts already shown in that chat to a UroRef service hosted on Cloudflare. The device
-        identifier is used for service security and rate limiting, not advertising.
+        text you enter, recent messages from the same chat (up to six, and the first message about
+        the current patient), a persistent random pseudonymous device identifier, a session
+        identifier, your selected hospital (if any), and identifiers for hospital contacts already
+        shown in that chat to a UroRef service hosted on Cloudflare. The device identifier is used
+        for service security and rate limiting, not advertising.
       </p>
       <p>
-        Some common responses are produced within that service. Other requests are processed
-        using Google Gemini. The prompt sent to Gemini may include your question, recent chat
-        context, relevant guidance and selected-hospital operational context. Creating an SBAR
-        also sends the question, answer, recent history and selected site to the UroRef service;
-        the SBAR is generated there without a further Gemini request.
+        Some common responses are produced within that service. Most others are written by AI
+        models that run on Cloudflare's servers (Workers AI). Google Gemini is used only when
+        those models are busy or fail. The prompt sent to a model may include your question, recent
+        chat messages, relevant guidance and selected-hospital operational context, but not the
+        device or session identifier. A Cloudflare model is also used to match your question to
+        guidance passages. Creating an SBAR also sends the question, answer, recent history and
+        selected site to the UroRef service; the SBAR is generated there without an AI model.
       </p>
       <p>
         <strong>Never enter patient-identifiable or confidential information</strong>, including
         names, NHS or hospital numbers, exact dates of birth, addresses or contact details. The
-        app displays this warning, but it does not automatically detect or remove identifiers.
-        If you enter them, they may be transmitted to and processed by the services above.
+        app displays this warning. The service also tries to remove some obvious identifiers before
+        a question reaches a model, such as valid NHS numbers, labelled dates of birth and names
+        that follow a title. It misses others, so do not rely on it. If you enter identifiers, they
+        may be transmitted to and processed by the services above.
       </p>
 
       <h3>Voice input (optional)</h3>
@@ -137,8 +190,9 @@ const hasUmami = Boolean(import.meta.env.PUBLIC_UMAMI_SRC && import.meta.env.PUB
       <ul>
         <li>
           <strong>On your device:</strong> up to 30 chat messages and related session state are
-          kept for eight hours so an accidentally closed chat can be resumed. Choose{' '}
-          <em>New patient</em> to delete them sooner, or clear the app's data.
+          saved so an accidentally closed chat can be resumed. A saved chat more than eight hours
+          old is deleted the next time the app starts. Choose <em>New patient</em> to delete it
+          sooner, or clear the app's data.
         </li>
         <li>
           <strong>Temporary service memory:</strong> the UroRef service keeps a shortened copy of
@@ -147,7 +201,9 @@ const hasUmami = Boolean(import.meta.env.PUBLIC_UMAMI_SRC && import.meta.env.PUB
         </li>
         <li>
           <strong>Security counters and logs:</strong> hashed rate-limit counters are retained for
-          up to one hour and one day. UroRef's custom service logs record metadata such as session
+          up to one hour and one day, and counters based on a daily hash of your IP address for up
+          to two days. UroRef's service does not store the address itself. Its custom logs record
+          metadata such as session
           and selected-site identifiers, response mode, errors, and hashes and lengths of questions
           and answers; they are designed not to place raw question or answer text in those logs.
         </li>
@@ -175,37 +231,52 @@ const hasUmami = Boolean(import.meta.env.PUBLIC_UMAMI_SRC && import.meta.env.PUB
       </p>
 
       <h2>Diagnostics and external services</h2>
-      <p>
-        UroRef does not include a dedicated crash-reporting SDK. Apple, Google, Cloudflare or
-        Google Gemini may nevertheless process platform, network, diagnostic, security or
+      <p data-app-usage-notice>
+        UroRef does not include a dedicated crash-reporting SDK. If a screen fails while usage
+        counts are on, only the fact that it failed is counted. Apple, Google, Cloudflare, PostHog
+        or Google Gemini may nevertheless process platform, network, diagnostic, security or
         abuse-prevention data under their own settings and privacy terms.
       </p>
       <p>
-        Tapping an external resource may open BAUS, MDCalc, BURST, Google Forms or an app store.
-        Some QR images are generated by api.qrserver.com. These services receive ordinary network
-        information such as an IP address and apply their own privacy policies.
+        The app checks for updates with the app store and with uroref.com. Tapping an external
+        resource may open BAUS, MDCalc, BURST, PubMed, UrOops3D, Google Forms or an app store.
+        Versions before 3.4.2 fetched some QR images from api.qrserver.com; newer versions make
+        them on your device. These services receive ordinary network information such as an IP
+        address and apply their own privacy policies.
       </p>
 
       <h2>Cookies</h2>
       <p>
         UroRef does not set advertising or cross-site tracking cookies. The site's own
         measurement, when it is switched on, is cookieless and stores nothing in your browser.
-        Embedded and external services you choose to open may process
-        ordinary request information under their own terms.
+        The app keeps its settings and the random identifiers described above in its own storage,
+        not in cookies. Embedded and external services you choose to open may process ordinary
+        request information under their own terms.
       </p>
 
       <h2>Third-party services</h2>
       <ul>
         <li>GitHub Pages: website hosting and ordinary web-request processing needed to serve the site.</li>
-        <li>Cloudflare Workers and KV: Ariadne, live hospital data, rate limiting and site requests.</li>
-        <li>Google Gemini: generation of some Ariadne responses.</li>
+        <li>
+          Cloudflare Workers, KV and Workers AI: Ariadne and the AI models that write most of its
+          answers, live hospital data, the daily list of papers, app usage counts, rate limiting and
+          site requests.
+        </li>
+        <li>Google Gemini: backup for some Ariadne answers.</li>
+        <li data-app-usage-notice>PostHog (EU cloud): app usage counts, while they are switched on.</li>
         <li>Google and Apple speech services: turning speech into text, only when you use Ariadne's optional voice input.</li>
         <li>Google Apps Script, Gmail and Google Forms: site-request notification and feedback.</li>
         <li>Google Fonts: website typefaces; system fonts provide an offline fallback.</li>
-        <li>api.qrserver.com and linked clinical websites: QR images and external resources.</li>
+        <li>Linked clinical websites, such as BAUS, MDCalc and PubMed: external resources you choose to open.</li>
         <li>Apple and Google: app distribution and any platform diagnostics you permit.</li>
-        {hasPosthog && <li>PostHog (EU cloud): cookieless page and button counts, as described above.</li>}
-        {hasUmami && <li>Umami: aggregate site measurement, as described above.</li>}
+        {hasPosthog && (
+          <li data-analytics-notice="posthog">
+            PostHog (EU cloud): cookieless page and button counts on this website, as described above.
+          </li>
+        )}
+        {hasUmami && (
+          <li data-analytics-notice="umami">Umami: aggregate site measurement, as described above.</li>
+        )}
       </ul>
 
       <h2>Security</h2>
@@ -219,6 +290,12 @@ const hasUmami = Boolean(import.meta.env.PUBLIC_UMAMI_SRC && import.meta.env.PUB
         Under UK GDPR you may have rights of access, rectification, erasure, restriction,
         portability and objection. To exercise a right, email{' '}
         <a href="mailto:nity@uroref.com">nity@uroref.com</a>. We aim to respond within one month.
+        You can object to the app's usage counts at any time by switching them off in Settings.
+        They are not stored with a name or email address, so we may not be able to find yours.
+      </p>
+      <p>
+        You can also complain to the Information Commissioner's Office at{' '}
+        <a href="https://ico.org.uk/make-a-complaint/">ico.org.uk/make-a-complaint</a>.
       </p>
 
       <h2>Changes</h2>

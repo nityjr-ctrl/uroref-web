@@ -6,7 +6,9 @@
 //   2. with a key only the allowlisted events and properties are sent, no query string or
 //      hash from the address bar is in any payload, and nothing is written to cookies,
 //      localStorage or sessionStorage;
-//   3. Do Not Track switches it off.
+//   3. Do Not Track switches it off;
+//   4. the privacy notice says this website uses PostHog only in a build that does, and
+//      describes the app's own usage counts in every build.
 // Every non-local request is intercepted, so nothing leaves the machine.
 import { createServer } from 'node:http';
 import { spawnSync } from 'node:child_process';
@@ -164,6 +166,16 @@ const storageState = async (page, context) => ({
   session: await page.evaluate(() => Object.keys(window.sessionStorage)),
 });
 
+// The privacy notice covers this website and the app. The app always describes its own use of
+// PostHog, in parts marked data-app-usage-notice, so what the notice says about the website is
+// read without those parts.
+const websiteNotice = (page) => page.locator('main').evaluate((main) => {
+  const copy = main.cloneNode(true);
+  for (const part of copy.querySelectorAll('[data-app-usage-notice]')) part.remove();
+  return copy.textContent ?? '';
+});
+const appNotice = async (page) => (await page.locator('main [data-app-usage-notice]').allInnerTexts()).join('\n');
+
 const visit = async (context, origin, route, clicks) => {
   const page = await context.newPage();
   await page.goto(`${origin}${route}${QUERY}`, { waitUntil: 'load' });
@@ -203,7 +215,8 @@ try {
     for (const [name, page] of [['/', home], ['/app/', app], ['/privacy/', privacy]]) {
       expect(await page.locator('meta[name="uroref-analytics"]').count() === 0, `no key: ${name} carries the analytics marker`);
     }
-    expect(!/PostHog/i.test(await privacy.locator('main').innerText()), 'no key: the privacy notice mentions PostHog although it is not running');
+    expect(!/PostHog/i.test(await websiteNotice(privacy)), 'no key: the privacy notice says this website uses PostHog although it is not running');
+    expect(/PostHog/.test(await appNotice(privacy)), 'no key: the privacy notice does not describe the usage counts the app sends to PostHog');
     const state = await storageState(app, context);
     expect(state.cookies.length === 0 && !state.documentCookie, `no key: cookies were set (${state.cookies.join(', ')})`);
     await context.close();
@@ -288,7 +301,8 @@ try {
       expect(state.local.length === 0, `with key: localStorage was written (${state.local.join(', ')})`);
       expect(state.session.length === 0, `with key: sessionStorage was written (${state.session.join(', ')})`);
     }
-    expect(/PostHog/.test(await pages[2].locator('main').innerText()), 'with key: the privacy notice does not describe the PostHog measurement that is running');
+    expect(/PostHog/.test(await websiteNotice(pages[2])), 'with key: the privacy notice does not describe the PostHog measurement that is running');
+    expect(/PostHog/.test(await appNotice(pages[2])), 'with key: the privacy notice does not describe the usage counts the app sends to PostHog');
     await context.close();
     console.log(`Dummy key: ${posthogRequests.length} intercepted request(s), ${events.length} event(s): ${seen.join(' | ')}`);
   }
